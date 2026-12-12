@@ -1,1712 +1,1712 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مكرك (MKRK) — استوديو أبو عمر وشباب فالكونز</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #07070c;
-      --bg-card: #11111d;
-      --bg-card-2: #171728;
-      --bg-input: #0b0b14;
-      --border: rgba(168, 85, 247, 0.24);
-      --border-strong: rgba(34, 211, 238, 0.42);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --purple: #a855f7;
-      --purple-dark: #7e22ce;
-      --cyan: #22d3ee;
-      --gold: #facc15;
-      --pink: #ec4899;
-      --green: #22c55e;
-      --red: #ef4444;
-      --team1: #38bdf8;
-      --team2: #f43f5e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text);
-      min-height: 100vh;
-      background-image:
-        radial-gradient(circle at 15% 12%, rgba(168, 85, 247, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 18%, rgba(34, 211, 238, 0.13), transparent 42%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      padding-bottom: 48px;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(17, 17, 29, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 10px;
-      z-index: 40;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--purple), var(--cyan));
-      color: #07070c;
-      font-weight: 900;
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-title {
-      font-weight: 900;
-      font-size: 1.15rem;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-code {
-      border-color: var(--gold);
-      color: var(--gold);
-      cursor: pointer;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 9px 15px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--purple), #6366f1);
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
-    }
-
-    .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #061018;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #f59e0b);
-      color: #141003;
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, var(--green), #15803d);
-      color: #fff;
-    }
-
-    .btn-red {
-      background: linear-gradient(135deg, var(--red), #b91c1c);
-      color: #fff;
-    }
-
-    .btn-ghost {
-      background: var(--bg-card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 10px;
-    }
-
-    /* Scoreboard */
-    .scoreboard {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 14px;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 760px) {
-      .scoreboard {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-
-    .team-box {
-      background: var(--bg-card-2);
-      border-radius: 16px;
-      padding: 14px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .team-box.t1 {
-      border-right: 4px solid var(--team1);
-    }
-
-    .team-box.t2 {
-      border-right: 4px solid var(--team2);
-    }
-
-    .team-name {
-      font-size: 1.05rem;
-      font-weight: 900;
-    }
-
-    .team-players {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .score-val {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--gold);
-      line-height: 1.1;
-      min-width: 52px;
-      text-align: center;
-    }
-
-    .score-adjust {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .center-meta {
-      text-align: center;
-      padding: 6px 14px;
-    }
-
-    .host-tag {
-      font-size: 0.78rem;
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    .role-tag {
-      margin-top: 6px;
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      background: rgba(168, 85, 247, 0.18);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.4);
-    }
-
-    /* Quick Role Switcher Bar */
-    .role-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      background: rgba(17, 17, 29, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-    }
-
-    .role-switcher-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-left: 4px;
-    }
-
-    /* Games Strip */
-    .games-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
-      scrollbar-width: thin;
-    }
-
-    .game-chip {
-      flex: 0 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 14px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .game-chip.active {
-      background: linear-gradient(135deg, var(--purple), var(--cyan));
-      color: #07070c;
-      border-color: transparent;
-      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
-    }
-
-    /* Cards & Inputs */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .game-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--cyan);
-    }
-
-    .game-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--cyan);
-    }
-
-    /* Timer Box */
-    .timer-box {
-      background: var(--bg-input);
-      border: 2px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 14px 20px;
-      text-align: center;
-      min-width: 170px;
-    }
-
-    .timer-num {
-      font-size: 2.3rem;
-      font-weight: 900;
-      color: var(--gold);
-      line-height: 1.1;
-    }
-
-    .timer-status {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--cyan);
-      margin-top: 4px;
-    }
-
-    /* Secret / Host Box */
-    .secret-box {
-      background: rgba(168, 85, 247, 0.1);
-      border: 1px dashed rgba(168, 85, 247, 0.55);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin: 12px 0;
-    }
-
-    .secret-label {
-      font-size: 0.78rem;
-      color: #d8b4fe;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .secret-value {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .tv-notice {
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: 14px;
-      padding: 12px 16px;
-      color: #bae6fd;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    /* Hints & Options */
-    .hints-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .hint-tile {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .hint-tile.revealed {
-      background: rgba(34, 211, 238, 0.12);
-      border-color: var(--cyan);
-    }
-
-    .hint-num {
-      font-size: 0.78rem;
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .hint-text {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .chips-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .tag-item {
-      background: var(--bg-card-2);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .buzzer-btn {
-      width: 100%;
-      padding: 18px;
-      border-radius: 18px;
-      font-size: 1.25rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #ef4444, #f97316);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e1b4b;
-      color: #fff;
-      border: 1px solid var(--cyan);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      z-index: 99;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      display: none;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 22px;
-    }
-
-    .rule-item {
-      background: var(--bg-card-2);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      border-right: 3px solid var(--purple);
-    }
-
-    .rule-item strong {
-      color: var(--cyan);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .sync-box {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 14px;
-    }
-
-    .badge-live {
-      color: var(--green);
-      font-weight: 800;
-      font-size: 0.8rem;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مكرك (MKRK) — استوديو أبو عمر وشباب فالكونز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-dark: #07070c;
+--bg-card: #11111d;
+--bg-card-2: #171728;
+--bg-input: #0b0b14;
+--border: rgba(168, 85, 247, 0.24);
+--border-strong: rgba(34, 211, 238, 0.42);
+--text: #f8fafc;
+--muted: #94a3b8;
+--purple: #a855f7;
+--purple-dark: #7e22ce;
+--cyan: #22d3ee;
+--gold: #facc15;
+--pink: #ec4899;
+--green: #22c55e;
+--red: #ef4444;
+--team1: #38bdf8;
+--team2: #f43f5e;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+body {
+background-color: var(--bg-dark);
+color: var(--text);
+min-height: 100vh;
+background-image:
+radial-gradient(circle at 15% 12%, rgba(168, 85, 247, 0.16), transparent 40%),
+radial-gradient(circle at 85% 18%, rgba(34, 211, 238, 0.13), transparent 42%),
+linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+padding-bottom: 48px;
+}
+
+.container {
+max-width: 1220px;
+margin: 0 auto;
+padding: 16px;
+}
+
+/* Top Bar */
+.topbar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+background: rgba(17, 17, 29, 0.9);
+border: 1px solid var(--border);
+border-radius: 18px;
+padding: 12px 18px;
+margin-bottom: 18px;
+backdrop-filter: blur(10px);
+position: sticky;
+top: 10px;
+z-index: 40;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.brand-badge {
+background: linear-gradient(135deg, var(--purple), var(--cyan));
+color: #07070c;
+font-weight: 900;
+padding: 6px 12px;
+border-radius: 12px;
+font-size: 1.05rem;
+letter-spacing: 0.5px;
+}
+
+.brand-title {
+font-weight: 900;
+font-size: 1.15rem;
+}
+
+.brand-sub {
+font-size: 0.78rem;
+color: var(--gold);
+font-weight: 700;
+}
+
+.top-controls {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+}
+
+.pill {
+background: var(--bg-input);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 6px 12px;
+border-radius: 999px;
+font-size: 0.82rem;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+
+.pill-code {
+border-color: var(--gold);
+color: var(--gold);
+cursor: pointer;
+}
+
+.btn {
+border: none;
+border-radius: 12px;
+padding: 9px 15px;
+font-weight: 800;
+font-size: 0.88rem;
+cursor: pointer;
+transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+}
+
+.btn:active {
+transform: scale(0.97);
+}
+
+.btn-primary {
+background: linear-gradient(135deg, var(--purple), #6366f1);
+color: #fff;
+box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
+}
+
+.btn-cyan {
+background: linear-gradient(135deg, var(--cyan), #0284c7);
+color: #061018;
+}
+
+.btn-gold {
+background: linear-gradient(135deg, var(--gold), #f59e0b);
+color: #141003;
+}
+
+.btn-green {
+background: linear-gradient(135deg, var(--green), #15803d);
+color: #fff;
+}
+
+.btn-red {
+background: linear-gradient(135deg, var(--red), #b91c1c);
+color: #fff;
+}
+
+.btn-ghost {
+background: var(--bg-card-2);
+color: var(--text);
+border: 1px solid var(--border);
+}
+
+.btn-sm {
+padding: 6px 11px;
+font-size: 0.78rem;
+border-radius: 10px;
+}
+
+/* Scoreboard */
+.scoreboard {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+gap: 14px;
+align-items: center;
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 22px;
+padding: 16px 20px;
+margin-bottom: 18px;
+}
+
+@media (max-width: 760px) {
+.scoreboard {
+grid-template-columns: 1fr;
+text-align: center;
+}
+}
+
+.team-box {
+background: var(--bg-card-2);
+border-radius: 16px;
+padding: 14px 16px;
+border: 1px solid rgba(255, 255, 255, 0.06);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.team-box.t1 {
+border-right: 4px solid var(--team1);
+}
+
+.team-box.t2 {
+border-right: 4px solid var(--team2);
+}
+
+.team-name {
+font-size: 1.05rem;
+font-weight: 900;
+}
+
+.team-players {
+font-size: 0.8rem;
+color: var(--muted);
+margin-top: 2px;
+}
+
+.score-val {
+font-size: 2rem;
+font-weight: 900;
+color: var(--gold);
+line-height: 1.1;
+min-width: 52px;
+text-align: center;
+}
+
+.score-adjust {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.center-meta {
+text-align: center;
+padding: 6px 14px;
+}
+
+.host-tag {
+font-size: 0.78rem;
+color: var(--cyan);
+font-weight: 700;
+}
+
+.role-tag {
+margin-top: 6px;
+display: inline-block;
+padding: 4px 12px;
+border-radius: 999px;
+font-size: 0.8rem;
+font-weight: 800;
+background: rgba(168, 85, 247, 0.18);
+color: #e9d5ff;
+border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+/* Quick Role Switcher Bar */
+.role-switcher {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+background: rgba(17, 17, 29, 0.75);
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 16px;
+padding: 10px 14px;
+margin-bottom: 18px;
+}
+
+.role-switcher-label {
+font-size: 0.8rem;
+color: var(--muted);
+font-weight: 700;
+margin-left: 4px;
+}
+
+/* Games Strip */
+.games-strip {
+display: flex;
+gap: 8px;
+overflow-x: auto;
+padding-bottom: 8px;
+margin-bottom: 18px;
+scrollbar-width: thin;
+}
+
+.game-chip {
+flex: 0 0 auto;
+background: var(--bg-card);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 8px 14px;
+border-radius: 14px;
+font-size: 0.84rem;
+font-weight: 800;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.15s ease;
+}
+
+.game-chip.active {
+background: linear-gradient(135deg, var(--purple), var(--cyan));
+color: #07070c;
+border-color: transparent;
+box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
+}
+
+/* Cards & Inputs */
+.card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 22px;
+padding: 20px;
+margin-bottom: 18px;
+}
+
+.card-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 16px;
+padding-bottom: 12px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.game-title {
+font-size: 1.35rem;
+font-weight: 900;
+color: var(--cyan);
+}
+
+.game-desc {
+font-size: 0.9rem;
+color: var(--muted);
+margin-top: 4px;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 14px;
+}
+
+.grid-3 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 12px;
+}
+
+label {
+display: block;
+font-size: 0.82rem;
+font-weight: 700;
+color: var(--muted);
+margin-bottom: 5px;
+}
+
+input, select, textarea {
+width: 100%;
+background: var(--bg-input);
+border: 1px solid rgba(255, 255, 255, 0.12);
+color: var(--text);
+border-radius: 12px;
+padding: 10px 12px;
+font-size: 0.92rem;
+outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+border-color: var(--cyan);
+}
+
+/* Timer Box */
+.timer-box {
+background: var(--bg-input);
+border: 2px solid var(--border-strong);
+border-radius: 18px;
+padding: 14px 20px;
+text-align: center;
+min-width: 170px;
+}
+
+.timer-num {
+font-size: 2.3rem;
+font-weight: 900;
+color: var(--gold);
+line-height: 1.1;
+}
+
+.timer-status {
+font-size: 0.78rem;
+font-weight: 800;
+color: var(--cyan);
+margin-top: 4px;
+}
+
+/* Secret / Host Box */
+.secret-box {
+background: rgba(168, 85, 247, 0.1);
+border: 1px dashed rgba(168, 85, 247, 0.55);
+border-radius: 16px;
+padding: 14px 16px;
+margin: 12px 0;
+}
+
+.secret-label {
+font-size: 0.78rem;
+color: #d8b4fe;
+font-weight: 800;
+margin-bottom: 4px;
+}
+
+.secret-value {
+font-size: 1.25rem;
+font-weight: 900;
+color: #fff;
+}
+
+.tv-notice {
+background: rgba(34, 211, 238, 0.08);
+border: 1px solid rgba(34, 211, 238, 0.25);
+border-radius: 14px;
+padding: 12px 16px;
+color: #bae6fd;
+font-size: 0.88rem;
+font-weight: 700;
+}
+
+/* Hints & Options */
+.hints-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+gap: 10px;
+margin: 14px 0;
+}
+
+.hint-tile {
+background: var(--bg-card-2);
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 12px;
+text-align: center;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+
+.hint-tile.revealed {
+background: rgba(34, 211, 238, 0.12);
+border-color: var(--cyan);
+}
+
+.hint-num {
+font-size: 0.78rem;
+color: var(--gold);
+font-weight: 800;
+}
+
+.hint-text {
+font-size: 0.95rem;
+font-weight: 800;
+margin-top: 4px;
+}
+
+.chips-list {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-top: 10px;
+}
+
+.tag-item {
+background: var(--bg-card-2);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 10px;
+padding: 6px 11px;
+font-size: 0.85rem;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+
+.buzzer-btn {
+width: 100%;
+padding: 18px;
+border-radius: 18px;
+font-size: 1.25rem;
+font-weight: 900;
+background: linear-gradient(135deg, #ef4444, #f97316);
+color: #fff;
+border: none;
+cursor: pointer;
+box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35);
+}
+
+.toast {
+position: fixed;
+bottom: 18px;
+left: 50%;
+transform: translateX(-50%);
+background: #1e1b4b;
+color: #fff;
+border: 1px solid var(--cyan);
+padding: 10px 18px;
+border-radius: 999px;
+font-size: 0.88rem;
+font-weight: 800;
+z-index: 99;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+display: none;
+}
+
+/* Modal */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.78);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 80;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+.modal-card {
+background: var(--bg-card);
+border: 1px solid var(--border-strong);
+border-radius: 22px;
+max-width: 680px;
+width: 100%;
+max-height: 85vh;
+overflow-y: auto;
+padding: 22px;
+}
+
+.rule-item {
+background: var(--bg-card-2);
+border-radius: 14px;
+padding: 12px 14px;
+margin-bottom: 10px;
+border-right: 3px solid var(--purple);
+}
+
+.rule-item strong {
+color: var(--cyan);
+display: block;
+margin-bottom: 3px;
+}
+
+.sync-box {
+background: rgba(15, 23, 42, 0.75);
+border: 1px solid rgba(148, 163, 184, 0.2);
+border-radius: 16px;
+padding: 14px;
+margin-top: 14px;
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">MKRK</div>
-        <div>
-          <div class="brand-title">مكرك — استوديو أبو عمر</div>
-          <div class="brand-sub">أفضل لعبة في تاريخ اليوتيوب • 11 لعبة تفاعلية</div>
-        </div>
-      </div>
-
-      <div class="top-controls">
-        <button class="pill pill-code" id="roomCodePill" title="نسخ كود الغرفة">
-          الغرفة: <span id="topRoomCode">MK26</span> 📋
-        </button>
-        <span class="pill" id="syncBadge">🔄 مزامنة محلية نشطة</span>
-        <button class="btn btn-ghost btn-sm" id="btnOpenRules">📖 القوانين</button>
-        <button class="btn btn-ghost btn-sm" id="btnOpenLobby">🚪 الغرفة والأدوار</button>
-        <button class="btn btn-cyan btn-sm" id="btnToggleHostPeek">👁️ كشف الهوست: مخفي</button>
-      </div>
-    </header>
-
-    <!-- Quick Role Switcher -->
-    <div class="role-switcher">
-      <span class="role-switcher-label">تبديل الدور الفوري على هذا الجهاز:</span>
-      <button class="btn btn-sm btn-primary" data-role="host">🎙️ المضيف (أبو عمر)</button>
-      <button class="btn btn-sm btn-ghost" data-role="tv">📺 شاشة العرض (TV)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p1">🔵 لاعب 1 (مكسيكي)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p2">🔵 لاعب 2 (عزيز)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p3">🔴 لاعب 3 (عادل)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p4">🔴 لاعب 4 (كعيب)</button>
-    </div>
-
-    <!-- Scoreboard -->
-    <section class="scoreboard">
-      <div class="team-box t1">
-        <div>
-          <div class="team-name" id="sbTeam1Name">فريق الديرة</div>
-          <div class="team-players" id="sbTeam1Players">مكسيكي • عزيز</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="score-val" id="sbScore1">0</div>
-          <div class="score-adjust">
-            <button class="btn btn-green btn-sm" id="s1Plus">+1</button>
-            <button class="btn btn-red btn-sm" id="s1Minus">-1</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="center-meta">
-        <div class="host-tag">المضيف: <span id="sbHostName">أبو عمر</span></div>
-        <div class="role-tag" id="currentRoleBadge">الدور الحالي: المضيف</div>
-      </div>
-
-      <div class="team-box t2">
-        <div>
-          <div class="team-name" id="sbTeam2Name">فريق حبشتكات</div>
-          <div class="team-players" id="sbTeam2Players">عادل • كعيب</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="score-val" id="sbScore2">0</div>
-          <div class="score-adjust">
-            <button class="btn btn-green btn-sm" id="s2Plus">+1</button>
-            <button class="btn btn-red btn-sm" id="s2Minus">-1</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11 Games Selector Strip -->
-    <nav class="games-strip" id="gamesStrip"></nav>
-
-    <!-- Main Dynamic Area -->
-    <main id="mainStage"></main>
-  </div>
-
-  <!-- Lobby / Room & Roles Modal -->
-  <div class="modal-backdrop" id="lobbyModal">
-    <div class="modal-card">
-      <div class="card-header">
-        <div>
-          <div class="game-title">إعداد الغرفة والأدوار والمزامنة</div>
-          <div class="game-desc">أنشئ غرفة أو ادخل بكود من 4 أحرف واختر دورك على جهازك</div>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="closeLobbyModal">✕ إغلاق</button>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label>اسم المضيف (Host)</label>
-          <input type="text" id="inputHostName" value="أبو عمر" />
-        </div>
-        <div>
-          <label>كود الغرفة (4 أحرف)</label>
-          <div style="display:flex;gap:8px;">
-            <input type="text" id="inputRoomCode" value="MK26" maxlength="6" style="text-transform:uppercase;" />
-            <button class="btn btn-gold btn-sm" id="btnRandomCode">عشوائي</button>
-          </div>
-        </div>
-        <div>
-          <label>اسم الفريق الأول</label>
-          <input type="text" id="inputTeam1Name" value="فريق الديرة" />
-        </div>
-        <div>
-          <label>اسم الفريق الثاني</label>
-          <input type="text" id="inputTeam2Name" value="فريق حبشتكات" />
-        </div>
-        <div>
-          <label>لاعب 1 (الفريق الأول)</label>
-          <input type="text" id="inputP1Name" value="مكسيكي" />
-        </div>
-        <div>
-          <label>لاعب 2 (الفريق الأول)</label>
-          <input type="text" id="inputP2Name" value="عزيز" />
-        </div>
-        <div>
-          <label>لاعب 3 (الفريق الثاني)</label>
-          <input type="text" id="inputP3Name" value="عادل" />
-        </div>
-        <div>
-          <label>لاعب 4 (الفريق الثاني)</label>
-          <input type="text" id="inputP4Name" value="كعيب" />
-        </div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <label>دور هذا الجهاز في الغرفة</label>
-        <select id="selectDeviceRole">
-          <option value="host">المضيف (تحكم كامل، إجابات، مؤقتات، نقاط)</option>
-          <option value="tv">الشاشة الرئيسية (عرض مرئي بدون حرق الإجابات السرية)</option>
-          <option value="p1">لاعب 1 — الفريق الأول</option>
-          <option value="p2">لاعب 2 — الفريق الأول</option>
-          <option value="p3">لاعب 3 — الفريق الثاني</option>
-          <option value="p4">لاعب 4 — الفريق الثاني</option>
-        </select>
-      </div>
-
-      <div class="sync-box">
-        <div style="font-weight:800;color:var(--cyan);margin-bottom:6px;">
-          🌐 المزامنة الحية بين الأجهزة المختلفة (Firebase Firestore اختياري)
-        </div>
-        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
-          على نفس الجهاز/المتصفح تعمل المزامنة تلقائياً فوراً. إذا أردت مزامنة حية بين جوالات متصلة بالإنترنت عبر غرفة مشتركة، يمكنك لصق كائن <code>firebaseConfig</code> بصيغة JSON هنا ثم الضغط على تفعيل:
-        </p>
-        <textarea id="firebaseConfigInput" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-          <button class="btn btn-cyan btn-sm" id="btnConnectFirebase">🔌 ربط Firebase</button>
-          <button class="btn btn-ghost btn-sm" id="btnDisconnectFirebase">📴 العودة للمزامنة المحلية</button>
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap;">
-        <button class="btn btn-ghost" id="btnCopyInvite">🔗 نسخ رابط الدعوة</button>
-        <button class="btn btn-primary" id="btnSaveRoom">✅ حفظ وتحديث الغرفة</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Rules Modal -->
-  <div class="modal-backdrop" id="rulesModal">
-    <div class="modal-card">
-      <div class="card-header">
-        <div>
-          <div class="game-title">دليل قوانين الألعاب الـ 11 في «مكرك»</div>
-          <div class="game-desc">ملخص سريع لقواعد كل تحدٍّ كما ورد في السلسلة</div>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="closeRulesModal">✕ إغلاق</button>
-      </div>
-      <div id="rulesContent"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toastBox"></div>
-
-  <script>
-    // ==========================================
-    // 1. QUESTION & CHALLENGE BANK (11 GAMES)
-    // ==========================================
-    const GAMES = [
-      { id: 1, name: "1. الأسماء السريعة", short: "الأسماء السريعة", rule: "40 ثانية للاعب لتعداد أكبر عدد ممكن من عناصر الفئة. زر (باس) يجمّد 3 ثوانٍ قبل الانتقال للعنصر التالي." },
-      { id: 2, name: "2. اقشط واخسر", short: "اقشط واخسر", rule: "رصيد الجولة 70 نقطة؛ فتح كل تلميح يخصم 10 نقاط، ولديك 3 محاولات تخمين كحد أقصى قبل خسارة الجولة." },
-      { id: 3, name: "3. ورّط خويك", short: "ورّط خويك", rule: "تزايدون على عدد العناصر المطلوبة في 30 ثانية؛ أعلى رقم يلتزم بإتمام التحدي أو يخسر النقطة." },
-      { id: 4, name: "4. الشفرة", short: "الشفرة", rule: "السباي ماستر يعطي تلميحاً من كلمة واحدة فقط في 30 ثانية لزميله لاكتشاف الكلمة السرية." },
-      { id: 5, name: "5. الأوسكاري", short: "الأوسكاري", rule: "60 ثانية لشرح 5 كلمات تمثيلاً بدون كلام، مع إمكانية التخطي (سكيب) والعودة للكلمات المؤجلة." },
-      { id: 6, name: "6. الجو المستخبي", short: "الجو المستخبي", rule: "تُكشف أدلة متتالية تقود لمثل أو عمل شهير، وأول فريق يضغط الجرس (Buzzer) يجاوب." },
-      { id: 7, name: "7. التخاطر", short: "التخاطر", rule: "جولات (معي = تشابه) وجولات (ضدي = اختلاف)؛ يكتب اللاعبان سراً ثم يُكشف الجوابان معاً." },
-      { id: 8, name: "8. وزّع يا ذيبان", short: "وزّع يا ذيبان", rule: "معك 10 قروش توزعها على 7 خيارات حسب ثقتك، وتُحتسب قروش الخيار الصحيح فقط." },
-      { id: 9, name: "9. عون أو فرعون", short: "عون أو فرعون", rule: "لاعب يكتب رقماً تقديرياً سراً والزميل يقرر (تثبيت أو تعديل) لتقليل الفارق عن الرقم الحقيقي." },
-      { id: 10, name: "10. شخلل", short: "شخلل", rule: "سؤال تفضيلي من 5 خيارات؛ يختار لاعب خياراً ويوزع شريكه 4 عملات (25% لكل عملة) لقراءة تفكيره." },
-      { id: 11, name: "11. بدون كلام (المخاطرة)", short: "بدون كلام", rule: "تمثيل صامت في 45 ثانية بنقطة واحدة، أو (مخاطرة) في 20 ثانية بنقطتين تذهب للخصم إذا أخفقت." }
-    ];
-
-    const BANK = {
-      g1: [
-        { cat: "تطبيقات جوال", samples: ["واتساب", "تيك توك", "يوتيوب", "نتفليكس", "سناب شات", "انستغرام", "خرائط قوقل", "توكلنا", "أبشر", "تيليجرام", "سبوتيفاي", "أمازون"] },
-        { cat: "مطاعم وكافيهات شهيرة", samples: ["البيك", "هرفي", "ماكدونالدز", "برجر كينج", "دومينوز بيتزا", "كودو", "الطازج", "مايسترو بيتزا", "شاورمر", "دانكن", "ستاربكس", "كانتاكي"] },
-        { cat: "لاعبون في الدوري السعودي", samples: ["كريستيانو رونالدو", "سالم الدوسري", "كريم بنزيما", "رياض محرز", "ساديو ماني", "ميتروفيتش", "نيمار", "فابينيو", "كانسيلو", "إيفان توني", "موسى ديابي", "علي البليهي"] },
-        { cat: "أندية كرة قدم عالمية", samples: ["ريال مدريد", "برشلونة", "مانشستر سيتي", "ليفربول", "بايرن ميونخ", "آرسنال", "إنتر ميلان", "يوفنتوس", "ميلان", "باريس سان جيرمان", "أتلتيكو مدريد", "تشيلسي"] }
-      ],
-      g2: [
-        { cat: "مدينة عالمية", answer: "لاس فيغاس", hints: ["تقع وسط صحراء", "تشتهر بالأضواء ليلاً", "في ولاية نيفادا الأمريكية", "تستضيف نزالات قتالية كبرى", "تُلقب بمدينة الخطيئة", "رمزها الشهير لافتة مضيئة"] },
-        { cat: "أكلة شعبية", answer: "منسف", hints: ["أكلة شعبية شهيرة", "تُطهى باللبن الجميد", "تُقدم غالباً مع اللحم والأرز", "مرتبطة بالمطبخ الأردني", "تُؤكل غالباً باليد في المناسبات", "تُزين باللوز والصنوبر والبقدونس"] },
-        { cat: "فطور شعبي سعودي", answer: "عريكة", hints: ["طبق فطور شعبي", "تُصنع من الدقيق والماء والملح", "مرتبطة بالمطبخ الجنوبي في السعودية", "تُقدم مع العسل والسمن", "تُضاف إليها التمر أحياناً", "تُضغط وتُشكل على شكل قرص"] },
-        { cat: "فنانة / مغنية", answer: "أديل", hints: ["مغنية عالمية شهيرة", "من بريطانيا", "ذات صوت أوبرالي قوي", "من أغانيها Hello و Someone Like You", "فازت بعدة جوائز غرامي", "ألبوماتها تحمل أعمارها مثل 21 و 25"] }
-      ],
-      g3: [
-        { prompt: "اذكر أكبر عدد ممكن من الدول العربية في 30 ثانية", minTarget: 5 },
-        { prompt: "اذكر أكبر عدد ممكن من أنواع الفواكه في 30 ثانية", minTarget: 6 },
-        { prompt: "اذكر أكبر عدد ممكن من الألعاب الإلكترونية في 30 ثانية", minTarget: 5 },
-        { prompt: "اذكر أكبر عدد ممكن من العواصم العالمية في 30 ثانية", minTarget: 5 }
-      ],
-      g4: [
-        { secret: "بنشري", forbidden: ["إطار", "كفر", "سيارة", "هواء", "رقعة"] },
-        { secret: "شيك مصرفي", forbidden: ["بنك", "فلوس", "تحويل", "توقيع", "صراف"] },
-        { secret: "مسرح المفتاحة", forbidden: ["أبها", "عسير", "مسرح", "حفلة", "الجنوب"] },
-        { secret: "مكعب روبيك", forbidden: ["ألوان", "لعبة", "مكعب", "ذكي", "لف"] }
-      ],
-      g5: {
-        title: "قائمة الأوسكاري (5 كلمات للتمثيل الصامت)",
-        words: ["حلاق يقص الشعر", "طبيب جراح", "برج الساعة", "شاطئ البحر", "بينوكيو"]
-      },
-      g6: [
-        {
-          target: "المثل: اللي ما يعرف الصقر يشويه",
-          clues: [
-            "الدليل 1: يرتبط بصيد الطيور والخبرة",
-            "الدليل 2: يُقال لمن يجهل قيمة الشيء أو طريقة التعامل معه",
-            "الدليل 3: يذكر طائراً جارحاً وطهيه على النار"
-          ]
-        },
-        {
-          target: "المثل: الشق أكبر من الرقعة",
-          clues: [
-            "الدليل 1: يُضرب عندما تتفاقم المشكلة ويصعب إصلاحها",
-            "الدليل 2: مستوحى من خياطة الملابس والتمزق",
-            "الدليل 3: يتكون من كلمتين متقابلتين (شق / رقعة)"
-          ]
-        },
-        {
-          target: "العمل الشهير: طاش ما طاش",
-          clues: [
-            "الدليل 1: مسلسل كوميدي سعودي تاريخي",
-            "الدليل 2: ارتبط بالثنائي ناصر القصبي وعبدالله السدحان",
-            "الدليل 3: استمر لسنوات طويلة في رمضان"
-          ]
-        }
-      ],
-      g7: [
-        { question: "أفضل وجبة سريعة عند الجوع المتأخر؟", mode: "معي (تشابه)" },
-        { question: "أفضل دولة للسفر والطبيعة؟", mode: "ضدي (اختلاف)" },
-        { question: "أشهر أكلة شعبية لا تُمل؟", mode: "معي (تشابه)" },
-        { question: "أفضل مشروب بارد في الصيف؟", mode: "ضدي (اختلاف)" }
-      ],
-      g8: [
-        {
-          question: "ما هي عاصمة المملكة العربية السعودية؟",
-          options: ["جدة", "الرياض", "الدمام", "مكة المكرمة", "أبها", "الخبر", "المدينة المنورة"],
-          correctIndex: 1
-        },
-        {
-          question: "أي من هذه الأندية يلعب في الدوري الإنجليزي الممتاز؟",
-          options: ["إنتر ميلان", "آرسنال", "ليون", "إشبيلية", "بورتو", "مارسيليا", "فلامنغو"],
-          correctIndex: 1
-        },
-        {
-          question: "ما هو أسرع حيوان بري؟",
-          options: ["الأسد", "الفهد الصياد", "الحصان", "الذئب", "الغزال", "النمر", "الكنغر"],
-          correctIndex: 1
-        }
-      ],
-      g9: [
-        { question: "في أي عام تأسس موقع يوتيوب (YouTube)؟", answerNum: 2005 },
-        { question: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب من كل فريق؟", answerNum: 11 },
-        { question: "في أي عام أُقيمت أول بطولة كأس عالم لكرة القدم؟", answerNum: 1930 }
-      ],
-      g10: [
-        {
-          question: "لو بتهدي زميلك هدية الآن، وش تختار؟",
-          options: ["عطر فخم", "ساعة", "جوال / إلكترونيات", "شماغ / ثوب", "وجبة من مطعمه المفضل"]
-        },
-        {
-          question: "لو بتسافر رحلة سريعة، وش الأولوية بالنسبة لك؟",
-          options: ["الأكل والتجارب", "الطبيعة والأجواء", "الترفيه والألعاب", "الاسترخاء والهدوء", "التسوق"]
-        }
-      ],
-      g11: [
-        { word: "نسيم الليل", category: "أغنية / إحساس", hint: "نسيم + ليل" },
-        { word: "رائد فضاء", category: "شخصية / مجال", hint: "بدلة فضاء + قمر" },
-        { word: "السنافر", category: "كرتون / مسلسل", hint: "شخصيات صغيرة زرقاء" },
-        { word: "تغميسة باذنجان", category: "أكلة / حركة", hint: "غمس الخبز في صحن" }
-      ]
-    };
-
-    // ==========================================
-    // 2. STATE & SYNC ENGINE
-    // ==========================================
-    const STORAGE_KEY = "mkrk_abu_omar_state_v1";
-    const CHANNEL_NAME = "mkrk_sync_channel_v1";
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
-
-    let state = {
-      roomCode: "MK26",
-      role: "host",
-      hostPeek: false,
-      hostName: "أبو عمر",
-      team1Name: "فريق الديرة",
-      team2Name: "فريق حبشتكات",
-      p1Name: "مكسيكي",
-      p2Name: "عزيز",
-      p3Name: "عادل",
-      p4Name: "كعيب",
-      score1: 0,
-      score2: 0,
-      activeGame: 1,
-      timerSeconds: 40,
-      timerRunning: false,
-      frozenSeconds: 0,
-      // Game states
-      g1Idx: 0, g1Count: 0,
-      g2Idx: 0, g2Points: 70, g2Wrong: 0, g2HintsOpen: [],
-      g3Idx: 0, g3Bid: 5, g3Bidder: "فريق الديرة", g3DoneCount: 0,
-      g4Idx: 0, g4Clues: [], g4Rejected: false,
-      g5Revealed: [true, false, false, false, false], g5Solved: [false, false, false, false, false],
-      g6Idx: 0, g6CluesShown: 1, g6BuzzerTeam: null,
-      g7Idx: 0, g7AnsA: "", g7AnsB: "", g7Revealed: false,
-      g8Idx: 0, g8Alloc: [0,0,0,0,0,0,0], g8Revealed: false,
-      g9Idx: 0, g9BaseNum: "", g9FinalNum: "", g9Decision: "تثبيت", g9Revealed: false,
-      g10Idx: 0, g10PickIdx: 0, g10Coins: [0,0,0,0,0], g10Revealed: false,
-      g11Idx: 0, g11Risk: false, g11Stolen: false
-    };
-
-    let localTimerId = null;
-
-    function loadInitialState() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-        }
-        if (params.get("room")) state.roomCode = params.get("room").toUpperCase().slice(0, 6);
-        if (params.get("role") && ["host","tv","p1","p2","p3","p4"].includes(params.get("role"))) {
-          state.role = params.get("role");
-        }
-      } catch (e) {}
-    }
-
-    function saveAndBroadcast(source = "local") {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-      if (source !== "remote" && channel) {
-        channel.postMessage({ type: "STATE_UPDATE", payload: state });
-      }
-      renderAll();
-    }
-
-    if (channel) {
-      channel.onmessage = (ev) => {
-        if (ev.data && ev.data.type === "STATE_UPDATE") {
-          const keepRole = state.role;
-          const keepPeek = state.hostPeek;
-          state = { ...state, ...ev.data.payload, role: keepRole, hostPeek: keepPeek };
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          renderAll();
-        }
-      };
-    }
-
-    // Optional Firebase Firestore integration
-    let dbRef = null;
-    let unsubFirestore = null;
-
-    async function connectFirebase(configStr) {
-      try {
-        const cfg = JSON.parse(configStr);
-        const [{ initializeApp }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
-        ]);
-        const app = initializeApp(cfg, "mkrk_" + state.roomCode);
-        const db = getFirestore(app);
-        const roomDoc = doc(db, "mkrk_rooms", state.roomCode);
-        dbRef = { db, roomDoc, setDoc };
-
-        if (unsubFirestore) unsubFirestore();
-        unsubFirestore = onSnapshot(roomDoc, (snap) => {
-          if (snap.exists()) {
-            const remote = snap.data();
-            const keepRole = state.role;
-            const keepPeek = state.hostPeek;
-            state = { ...state, ...remote, role: keepRole, hostPeek: keepPeek };
-            renderAll();
-          }
-        });
-        await setDoc(roomDoc, state, { merge: true });
-        document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
-        showToast("تم ربط الغرفة بـ Firebase بنجاح");
-      } catch (err) {
-        showToast("تعذر الاتصال بـ Firebase: تأكد من صيغة JSON");
-      }
-    }
-
-    function disconnectFirebase() {
-      if (unsubFirestore) {
-        unsubFirestore();
-        unsubFirestore = null;
-      }
-      dbRef = null;
-      document.getElementById("syncBadge").textContent = "🔄 مزامنة محلية نشطة";
-      showToast("تمت العودة للمزامنة المحلية");
-    }
-
-    // ==========================================
-    // 3. HELPERS & ROLE VISIBILITY
-    // ==========================================
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { box.style.display = "none"; }, 2400);
-    }
-
-    function canSeeHostSecrets() {
-      return state.role === "host" || state.hostPeek === true;
-    }
-
-    function getRoleLabel(role) {
-      const map = {
-        host: `المضيف (${state.hostName})`,
-        tv: "الشاشة الرئيسية (TV)",
-        p1: `${state.p1Name} — ${state.team1Name}`,
-        p2: `${state.p2Name} — ${state.team1Name}`,
-        p3: `${state.p3Name} — ${state.team2Name}`,
-        p4: `${state.p4Name} — ${state.team2Name}`
-      };
-      return map[role] || role;
-    }
-
-    function defaultSecondsForGame(gId) {
-      if (gId === 1) return 40;
-      if (gId === 3 || gId === 4) return 30;
-      if (gId === 5) return 60;
-      if (gId === 11) return state.g11Risk ? 20 : 45;
-      return 30;
-    }
-
-    function startTimer() {
-      if (localTimerId) clearInterval(localTimerId);
-      state.timerRunning = true;
-      saveAndBroadcast();
-      localTimerId = setInterval(() => {
-        if (!state.timerRunning) {
-          clearInterval(localTimerId);
-          return;
-        }
-        if (state.frozenSeconds > 0) {
-          state.frozenSeconds -= 1;
-          saveAndBroadcast();
-          return;
-        }
-        if (state.timerSeconds > 0) {
-          state.timerSeconds -= 1;
-          saveAndBroadcast();
-        } else {
-          state.timerRunning = false;
-          saveAndBroadcast();
-          showToast("⏰ انتهى الوقت!");
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      state.timerRunning = false;
-      if (localTimerId) clearInterval(localTimerId);
-      saveAndBroadcast();
-    }
-
-    function resetTimer(sec) {
-      state.timerRunning = false;
-      state.frozenSeconds = 0;
-      if (localTimerId) clearInterval(localTimerId);
-      state.timerSeconds = typeof sec === "number" ? sec : defaultSecondsForGame(state.activeGame);
-      saveAndBroadcast();
-    }
-
-    function renderTimerWidget(showFreezeBtn = false) {
-      const statusText = state.frozenSeconds > 0
-        ? `❄️ تجميد باس (${state.frozenSeconds}ث)`
-        : (state.timerRunning ? "▶️ شغال" : "⏸️ متوقف");
-      return `
-        <div class="timer-box">
-          <div class="timer-num">${state.timerSeconds}s</div>
-          <div class="timer-status">${statusText}</div>
-          <div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
-            <button class="btn btn-green btn-sm" onclick="startTimer()">تشغيل</button>
-            <button class="btn btn-ghost btn-sm" onclick="pauseTimer()">إيقاف</button>
-            <button class="btn btn-ghost btn-sm" onclick="resetTimer()">إعادة</button>
-            ${showFreezeBtn ? `<button class="btn btn-cyan btn-sm" onclick="triggerPassFreeze()">باس 3ث</button>` : ""}
-          </div>
-        </div>
-      `;
-    }
-
-    function triggerPassFreeze() {
-      state.frozenSeconds = 3;
-      if (!state.timerRunning) startTimer();
-      else saveAndBroadcast();
-      showToast("❄️ تجميد 3 ثوانٍ (باس)");
-    }
-
-    // ==========================================
-    // 4. RENDERING HEADER, SCOREBOARD & GAMES
-    // ==========================================
-    function renderHeaderAndScoreboard() {
-      document.getElementById("topRoomCode").textContent = state.roomCode;
-      document.getElementById("sbTeam1Name").textContent = state.team1Name;
-      document.getElementById("sbTeam2Name").textContent = state.team2Name;
-      document.getElementById("sbTeam1Players").textContent = `${state.p1Name} • ${state.p2Name}`;
-      document.getElementById("sbTeam2Players").textContent = `${state.p3Name} • ${state.p4Name}`;
-      document.getElementById("sbScore1").textContent = state.score1;
-      document.getElementById("sbScore2").textContent = state.score2;
-      document.getElementById("sbHostName").textContent = state.hostName;
-      document.getElementById("currentRoleBadge").textContent = "الدور الحالي: " + getRoleLabel(state.role);
-
-      const peekBtn = document.getElementById("btnToggleHostPeek");
-      peekBtn.textContent = state.hostPeek ? "👁️ كشف الهوست: ظاهر" : "👁️ كشف الهوست: مخفي";
-
-      document.querySelectorAll(".role-switcher button[data-role]").forEach((btn) => {
-        const r = btn.getAttribute("data-role");
-        btn.className = "btn btn-sm " + (state.role === r ? "btn-primary" : "btn-ghost");
-      });
-
-      const strip = document.getElementById("gamesStrip");
-      strip.innerHTML = GAMES.map((g) => `
-        <button class="game-chip ${state.activeGame === g.id ? "active" : ""}" onclick="selectGame(${g.id})">
-          ${g.name}
-        </button>
-      `).join("");
-    }
-
-    function selectGame(id) {
-      state.activeGame = id;
-      state.timerRunning = false;
-      state.frozenSeconds = 0;
-      if (localTimerId) clearInterval(localTimerId);
-      state.timerSeconds = defaultSecondsForGame(id);
-      saveAndBroadcast();
-    }
-
-    function renderGameStage() {
-      const g = GAMES.find((x) => x.id === state.activeGame) || GAMES[0];
-      const stage = document.getElementById("mainStage");
-      const seeHost = canSeeHostSecrets();
-
-      let bodyHtml = "";
-
-      // GAME 1: الأسماء السريعة
-      if (g.id === 1) {
-        const item = BANK.g1[state.g1Idx % BANK.g1.length];
-        bodyHtml = `
-          <div class="grid-2">
-            <div>
-              <div class="secret-box">
-                <div class="secret-label">الفئة المطلوبة</div>
-                <div class="secret-value">${item.cat}</div>
-                ${seeHost ? `
-                  <div style="margin-top:10px;font-size:0.8rem;color:var(--cyan);font-weight:700;">أمثلة سريعة للمضيف:</div>
-                  <div class="chips-list">${item.samples.map((s) => `<span class="tag-item">${s}</span>`).join("")}</div>
-                ` : `<div class="tv-notice" style="margin-top:8px;">أمثلة المضيف مخفية في وضع العرض الحالي</div>`}
-              </div>
-              <div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
-                <div class="pill">العدّاد الصحيح: <strong style="color:var(--green);font-size:1.1rem;">${state.g1Count}</strong></div>
-                <button class="btn btn-green" onclick="state.g1Count++;saveAndBroadcast();">+1 إجابة صحيحة</button>
-                <button class="btn btn-ghost" onclick="state.g1Count=Math.max(0,state.g1Count-1);saveAndBroadcast();">-1</button>
-                <button class="btn btn-gold" onclick="state.g1Idx=(state.g1Idx+1)%BANK.g1.length;state.g1Count=0;resetTimer(40);">🎲 فئة جديدة</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:center;align-items:flex-start;">
-              ${renderTimerWidget(true)}
-            </div>
-          </div>
-        `;
-      }
-
-      // GAME 2: اقشط واخسر
-      else if (g.id === 2) {
-        const item = BANK.g2[state.g2Idx % BANK.g2.length];
-        bodyHtml = `
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;">
-            <span class="pill">الفئة: <strong style="color:var(--cyan);">${item.cat}</strong></span>
-            <span class="pill">رصيد الجولة: <strong style="color:var(--gold);">${state.g2Points} نقطة</strong></span>
-            <span class="pill">الأخطاء: <strong style="color:var(--red);">${state.g2Wrong} / 3</strong></span>
-            <button class="btn btn-red btn-sm" onclick="wrongGuessG2()">❌ تخمين خاطئ</button>
-            <button class="btn btn-gold btn-sm" onclick="nextG2()">🔄 سؤال جديد</button>
-          </div>
-          ${seeHost ? `
-            <div class="secret-box">
-              <div class="secret-label">الإجابة الصحيحة (للمضيف)</div>
-              <div class="secret-value">${item.answer}</div>
-            </div>
-          ` : ""}
-          <div class="hints-grid">
-            ${item.hints.map((h, idx) => {
-              const opened = state.g2HintsOpen.includes(idx);
-              return `
-                <div class="hint-tile ${opened ? "revealed" : ""}" onclick="openHintG2(${idx})">
-                  <div class="hint-num">تلميح #${idx + 1} (-10 نقاط)</div>
-                  <div class="hint-text">${opened ? h : "اضغط للقشط والكشف"}</div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `;
-      }
-
-      // GAME 3: ورّط خويك
-      else if (g.id === 3) {
-        const item = BANK.g3[state.g3Idx % BANK.g3.length];
-        bodyHtml = `
-          <div class="secret-box">
-            <div class="secret-label">تحدي المزايدة</div>
-            <div class="secret-value">${item.prompt}</div>
-          </div>
-          <div class="grid-2" style="margin-top:12px;">
-            <div>
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="pill">أعلى مزايدة: <strong style="color:var(--gold);font-size:1.15rem;">${state.g3Bid}</strong></span>
-                <button class="btn btn-gold btn-sm" onclick="state.g3Bid++;saveAndBroadcast();">+1 مزايدة</button>
-                <button class="btn btn-ghost btn-sm" onclick="state.g3Bid=Math.max(1,state.g3Bid-1);saveAndBroadcast();">-1</button>
-                <select style="max-width:190px;" onchange="state.g3Bidder=this.value;saveAndBroadcast();">
-                  <option ${state.g3Bidder === state.team1Name ? "selected" : ""}>${state.team1Name}</option>
-                  <option ${state.g3Bidder === state.team2Name ? "selected" : ""}>${state.team2Name}</option>
-                </select>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
-                <span class="pill">المنجز: <strong style="color:var(--green);">${state.g3DoneCount} / ${state.g3Bid}</strong></span>
-                <button class="btn btn-green btn-sm" onclick="state.g3DoneCount++;saveAndBroadcast();">+1 عنصر</button>
-                <button class="btn btn-cyan btn-sm" onclick="state.g3Idx=(state.g3Idx+1)%BANK.g3.length;state.g3DoneCount=0;resetTimer(30);">🎲 تحدٍّ جديد</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:center;">
-              ${renderTimerWidget(false)}
-            </div>
-          </div>
-        `;
-      }
-
-      // GAME 4: الشفرة
-      else if (g.id === 4) {
-        const item = BANK.g4[state.g4Idx % BANK.g4.length];
-        const canSeeWord = seeHost || state.role === "p1" || state.role === "p3";
-        bodyHtml = `
-          <div class="grid-2">
-            <div>
-              ${canSeeWord ? `
-                <div class="secret-box">
-                  <div class="secret-label">الكلمة السرية</div>
-                  <div class="secret-value">${item.secret}</div>
-                  <div style="margin-top:8px;font-size:0.8rem;color:#fca5a5;font-weight:700;">
-                    كلمات ممنوعة: ${item.forbidden.join(" • ")}
-                  </div>
-                </div>
-              ` : `<div class="tv-notice">الكلمة السرية مخصصة للسباي ماستر والمضيف فقط.</div>`}
-              <div style="display:flex;gap:8px;margin-top:12px;">
-                <input type="text" id="clueInputG4" placeholder="اكتب تلميحاً من كلمة واحدة..." />
-                <button class="btn btn-primary btn-sm" onclick="addClueG4()">إرسال</button>
-              </div>
-              <div class="chips-list">
-                ${state.g4Clues.map((c, i) => `<span class="tag-item">#${i + 1} ${c}</span>`).join("")}
-              </div>
-              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-                <button class="btn btn-red btn-sm" onclick="state.g4Rejected=true;saveAndBroadcast();showToast('تم رفض التلميح لمخالفته القواعد')">🚫 رفض آخر تلميح</button>
-                <button class="btn btn-gold btn-sm" onclick="state.g4Idx=(state.g4Idx+1)%BANK.g4.length;state.g4Clues=[];state.g4Rejected=false;resetTimer(30);">🎲 كلمة جديدة</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:center;">
-              ${renderTimerWidget(false)}
-            </div>
-          </div>
-        `;
-      }
-
-      // GAME 5: الأوسكاري
-      else if (g.id === 5) {
-        const canSeeWords = seeHost || state.role === "p1" || state.role === "p2" || state.role === "p3" || state.role === "p4";
-        bodyHtml = `
-          <div class="grid-2">
-            <div>
-              ${canSeeWords ? `
-                <div class="hints-grid" style="grid-template-columns:1fr;">
-                  ${BANK.g5.words.map((w, idx) => {
-                    const solved = state.g5Solved[idx];
-                    return `
-                      <div class="hint-tile ${solved ? "revealed" : ""}" style="display:flex;justify-content:space-between;align-items:center;text-align:right;">
-                        <div>
-                          <div class="hint-num">كلمة #${idx + 1}</div>
-                          <div class="hint-text">${w}</div>
-                        </div>
-                        <div style="display:flex;gap:6px;">
-                          <button class="btn btn-green btn-sm" onclick="state.g5Solved[${idx}]=true;saveAndBroadcast();">✓ صح</button>
-                          <button class="btn btn-ghost btn-sm" onclick="state.g5Solved[${idx}]=false;saveAndBroadcast();">↩</button>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              ` : `<div class="tv-notice">كلمات التمثيل مخفية عن شاشة TV حتى لا يراها الجمهور أو الممثل أثناء العرض.</div>`}
-              <button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="state.g5Solved=[false,false,false,false,false];resetTimer(60);">🔄 جولة جديدة (60ث)</button>
-            </div>
-            <div style="display:flex;justify-content:center;">
-              ${renderTimerWidget(false)}
-            </div>
-          </div>
-        `;
-      }
-
-      // GAME 6: الجو المستخبي
-      else if (g.id === 6) {
-        const item = BANK.g6[state.g6Idx % BANK.g6.length];
-        bodyHtml = `
-          ${seeHost ? `
-            <div class="secret-box">
-              <div class="secret-label">الإجابة المستهدفة</div>
-              <div class="secret-value">${item.target}</div>
-            </div>
-          ` : ""}
-          <div style="margin:12px 0;">
-            ${item.clues.slice(0, state.g6CluesShown).map((c) => `
-              <div class="rule-item"><strong>${c}</strong></div>
-            `).join("")}
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <button class="btn btn-cyan btn-sm" onclick="state.g6CluesShown=Math.min(item.clues.length,state.g6CluesShown+1);saveAndBroadcast();" ${state.g6CluesShown >= item.clues.length ? "disabled" : ""}>💡 كشف دليل إضافي</button>
-            <button class="btn btn-gold btn-sm" onclick="state.g6Idx=(state.g6Idx+1)%BANK.g6.length;state.g6CluesShown=1;state.g6BuzzerTeam=null;saveAndBroadcast();">🎲 سؤال جديد</button>
-          </div>
-          <button class="buzzer-btn" onclick="pressBuzzerG6()">🚨 اضغط الجرس (BUZZER)</button>
-          ${state.g6BuzzerTeam ? `<div class="secret-box" style="margin-top:12px;text-align:center;"><div class="secret-value" style="color:var(--gold);">🔔 ضغط الجرس أولاً: ${state.g6BuzzerTeam}</div></div>` : ""}
-        `;
-      }
-
-      // GAME 7: التخاطر
-      else if (g.id === 7) {
-        const item = BANK.g7[state.g7Idx % BANK.g7.length];
-        bodyHtml = `
-          <div class="secret-box">
-            <div class="secret-label">نمط الجولة: ${item.mode}</div>
-            <div class="secret-value">${item.question}</div>
-          </div>
-          <div class="grid-2" style="margin-top:12px;">
-            <div>
-              <label>إجابة اللاعب الأول (${state.p1Name})</label>
-              <input type="text" value="${state.g7AnsA}" oninput="state.g7AnsA=this.value;saveAndBroadcast();" placeholder="اكتب إجابتك..." />
-            </div>
-            <div>
-              <label>إجابة اللاعب الثاني (${state.p2Name})</label>
-              <input type="text" value="${state.g7AnsB}" oninput="state.g7AnsB=this.value;saveAndBroadcast();" placeholder="اكتب إجابتك..." />
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="state.g7Revealed=!state.g7Revealed;saveAndBroadcast();">👁️ كشف / إخفاء الإجابتين</button>
-            <button class="btn btn-gold btn-sm" onclick="state.g7Idx=(state.g7Idx+1)%BANK.g7.length;state.g7AnsA='';state.g7AnsB='';state.g7Revealed=false;saveAndBroadcast();">🎲 سؤال جديد</button>
-          </div>
-          ${(state.g7Revealed || seeHost) ? `
-            <div class="secret-box" style="margin-top:12px;">
-              <div class="secret-label">الإجابات المسجلة</div>
-              <div style="font-weight:800;">${state.p1Name}: <span style="color:var(--cyan);">${state.g7AnsA || "—"}</span> | ${state.p2Name}: <span style="color:var(--gold);">${state.g7AnsB || "—"}</span></div>
-            </div>
-          ` : ""}
-        `;
-      }
-
-      // GAME 8: وزّع يا ذيبان
-      else if (g.id === 8) {
-        const item = BANK.g8[state.g8Idx % BANK.g8.length];
-        const used = state.g8Alloc.reduce((a, b) => a + b, 0);
-        const rem = 10 - used;
-        bodyHtml = `
-          <div class="secret-box">
-            <div class="secret-label">القروش المتبقية للتوزيع: <span style="color:var(--gold);">${rem} من 10</span></div>
-            <div class="secret-value">${item.question}</div>
-          </div>
-          <div class="grid-3">
-            ${item.options.map((opt, i) => {
-              const isRight = i === item.correctIndex;
-              return `
-                <div class="hint-tile ${state.g8Revealed && isRight ? "revealed" : ""}">
-                  <div class="hint-text">${opt} ${state.g8Revealed && isRight ? "✅" : ""}</div>
-                  <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;">
-                    <button class="btn btn-ghost btn-sm" onclick="adjCoinG8(${i},-1)">-</button>
-                    <span class="pill" style="color:var(--gold);">${state.g8Alloc[i]} قرش</span>
-                    <button class="btn btn-cyan btn-sm" onclick="adjCoinG8(${i},1)">+</button>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-            <button class="btn btn-green btn-sm" onclick="state.g8Revealed=true;saveAndBroadcast();">🔓 كشف الإجابة الصحيحة</button>
-            <button class="btn btn-gold btn-sm" onclick="state.g8Idx=(state.g8Idx+1)%BANK.g8.length;state.g8Alloc=[0,0,0,0,0,0,0];state.g8Revealed=false;saveAndBroadcast();">🎲 سؤال جديد</button>
-          </div>
-        `;
-      }
-
-      // GAME 9: عون أو فرعون
-      else if (g.id === 9) {
-        const item = BANK.g9[state.g9Idx % BANK.g9.length];
-        bodyHtml = `
-          <div class="secret-box">
-            <div class="secret-label">سؤال التقدير الرقمي</div>
-            <div class="secret-value">${item.question}</div>
-            ${seeHost ? `<div style="margin-top:8px;color:var(--green);font-weight:800;">الرقم الصحيح: ${item.answerNum}</div>` : ""}
-          </div>
-          <div class="grid-3" style="margin-top:12px;">
-            <div>
-              <label>تقدير اللاعب الأول</label>
-              <input type="number" value="${state.g9BaseNum}" oninput="state.g9BaseNum=this.value;saveAndBroadcast();" placeholder="مثال: 2005" />
-            </div>
-            <div>
-              <label>قرار الزميل (تثبيت أو تعديل)</label>
-              <select onchange="state.g9Decision=this.value;saveAndBroadcast();">
-                <option ${state.g9Decision === "تثبيت" ? "selected" : ""}>تثبيت</option>
-                <option ${state.g9Decision === "تعديل" ? "selected" : ""}>تعديل</option>
-              </select>
-            </div>
-            <div>
-              <label>الرقم النهائي بعد التعديل (إن وُجد)</label>
-              <input type="number" value="${state.g9FinalNum}" oninput="state.g9FinalNum=this.value;saveAndBroadcast();" placeholder="الرقم النهائي" />
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="state.g9Revealed=true;saveAndBroadcast();">🔓 كشف النتيجة والرقم الحقيقي</button>
-            <button class="btn btn-gold btn-sm" onclick="state.g9Idx=(state.g9Idx+1)%BANK.g9.length;state.g9BaseNum='';state.g9FinalNum='';state.g9Revealed=false;saveAndBroadcast();">🎲 سؤال جديد</button>
-          </div>
-          ${state.g9Revealed ? `
-            <div class="secret-box" style="margin-top:12px;">
-              <div class="secret-value">الرقم الصحيح: ${item.answerNum} • القرار: ${state.g9Decision} • الرقم النهائي: ${state.g9FinalNum || state.g9BaseNum || "—"}</div>
-            </div>
-          ` : ""}
-        `;
-      }
-
-      // GAME 10: شخلل
-      else if (g.id === 10) {
-        const item = BANK.g10[state.g10Idx % BANK.g10.length];
-        const coinsSum = state.g10Coins.reduce((a, b) => a + b, 0);
-        bodyHtml = `
-          <div class="secret-box">
-            <div class="secret-label">سؤال قراءة الأفكار (4 عملات = 25% لكل عملة، المجموع الآن: ${coinsSum}/4)</div>
-            <div class="secret-value">${item.question}</div>
-          </div>
-          <div class="grid-2" style="margin-top:12px;">
-            <div>
-              <label>اختيار اللاعب الأساسي (سري حتى الكشف)</label>
-              <select onchange="state.g10PickIdx=Number(this.value);saveAndBroadcast();">
-                ${item.options.map((o, idx) => `<option value="${idx}" ${state.g10PickIdx === idx ? "selected" : ""}>${o}</option>`).join("")}
-              </select>
-              ${seeHost ? `<div style="margin-top:8px;color:var(--cyan);font-weight:800;">اختيار اللاعب: ${item.options[state.g10PickIdx]}</div>` : ""}
-            </div>
-            <div>
-              <label>توزيع الشريك لـ 4 عملات (كل عملة = 25%)</label>
-              ${item.options.map((o, idx) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;background:var(--bg-card-2);padding:6px 10px;border-radius:10px;">
-                  <span style="font-size:0.85rem;font-weight:700;">${o}</span>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <button class="btn btn-ghost btn-sm" onclick="adjCoinG10(${idx},-1)">-</button>
-                    <strong style="color:var(--gold);">${state.g10Coins[idx]} (${state.g10Coins[idx]*25}%)</strong>
-                    <button class="btn btn-cyan btn-sm" onclick="adjCoinG10(${idx},1)">+</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
-            <button class="btn btn-green btn-sm" onclick="state.g10Revealed=true;saveAndBroadcast();">🔓 كشف التطابق والنسبة</button>
-            <button class="btn btn-gold btn-sm" onclick="state.g10Idx=(state.g10Idx+1)%BANK.g10.length;state.g10Coins=[0,0,0,0,0];state.g10Revealed=false;saveAndBroadcast();">🎲 سؤال جديد</button>
-          </div>
-          ${state.g10Revealed ? `
-            <div class="secret-box" style="margin-top:12px;">
-              <div class="secret-value">الخيار الصحيح: ${item.options[state.g10PickIdx]} • نسبة التوقع: ${state.g10Coins[state.g10PickIdx]*25}%</div>
-            </div>
-          ` : ""}
-        `;
-      }
-
-      // GAME 11: بدون كلام (المخاطرة)
-      else if (g.id === 11) {
-        const item = BANK.g11[state.g11Idx % BANK.g11.length];
-        const canSeeWord = seeHost || state.role === "p1" || state.role === "p2" || state.role === "p3" || state.role === "p4";
-        bodyHtml = `
-          <div class="grid-2">
-            <div>
-              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
-                <button class="btn ${!state.g11Risk ? "btn-cyan" : "btn-ghost"} btn-sm" onclick="state.g11Risk=false;resetTimer(45);">عادي (45ث • 1 نقطة)</button>
-                <button class="btn ${state.g11Risk ? "btn-red" : "btn-ghost"} btn-sm" onclick="state.g11Risk=true;resetTimer(20);">🔥 مخاطرة (20ث • نقطتان)</button>
-              </div>
-              ${canSeeWord ? `
-                <div class="secret-box">
-                  <div class="secret-label">الكلمة / العبارة (${item.category})</div>
-                  <div class="secret-value">${item.word}</div>
-                  <div style="margin-top:6px;font-size:0.82rem;color:var(--muted);">ملاحظة التمثيل: ${item.hint}</div>
-                </div>
-              ` : `<div class="tv-notice">الكلمة مخفية عن شاشة العرض الرئيسية أثناء التمثيل الصامت.</div>`}
-              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-                <button class="btn btn-green btn-sm" onclick="awardG11(1)">✓ فوز الفريق الأول (+${state.g11Risk?2:1})</button>
-                <button class="btn btn-red btn-sm" onclick="awardG11(2)">✓ فوز الفريق الثاني (+${state.g11Risk?2:1})</button>
-                <button class="btn btn-gold btn-sm" onclick="state.g11Idx=(state.g11Idx+1)%BANK.g11.length;resetTimer(state.g11Risk?20:45);">🎲 كلمة جديدة</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:center;">
-              ${renderTimerWidget(false)}
-            </div>
-          </div>
-        `;
-      }
-
-      stage.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="game-title">${g.name}</div>
-              <div class="game-desc">${g.rule}</div>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-ghost btn-sm" onclick="selectGame(Math.max(1, state.activeGame - 1))">→ السابق</button>
-              <button class="btn btn-primary btn-sm" onclick="selectGame(Math.min(11, state.activeGame + 1))">التالي ←</button>
-            </div>
-          </div>
-          ${bodyHtml}
-        </div>
-      `;
-    }
-
-    // Game action helpers
-    function openHintG2(idx) {
-      if (!state.g2HintsOpen.includes(idx)) {
-        state.g2HintsOpen.push(idx);
-        state.g2Points = Math.max(0, state.g2Points - 10);
-        saveAndBroadcast();
-      }
-    }
-
-    function wrongGuessG2() {
-      state.g2Wrong += 1;
-      if (state.g2Wrong >= 3) {
-        state.g2Points = 0;
-        showToast("انتهت المحاولات الثلاث وخُسرت نقاط الجولة!");
-      }
-      saveAndBroadcast();
-    }
-
-    function nextG2() {
-      state.g2Idx = (state.g2Idx + 1) % BANK.g2.length;
-      state.g2Points = 70;
-      state.g2Wrong = 0;
-      state.g2HintsOpen = [];
-      saveAndBroadcast();
-    }
-
-    function addClueG4() {
-      const inp = document.getElementById("clueInputG4");
-      if (!inp) return;
-      const val = inp.value.trim();
-      if (!val) return;
-      state.g4Clues.push(val);
-      inp.value = "";
-      saveAndBroadcast();
-    }
-
-    function pressBuzzerG6() {
-      if (state.g6BuzzerTeam) return;
-      const who = state.role === "p3" || state.role === "p4" ? state.team2Name : state.team1Name;
-      state.g6BuzzerTeam = who;
-      saveAndBroadcast();
-      showToast("🚨 الجرس: " + who);
-    }
-
-    function adjCoinG8(idx, delta) {
-      const cur = state.g8Alloc[idx];
-      const next = cur + delta;
-      if (next < 0) return;
-      const sumOthers = state.g8Alloc.reduce((a, b, i) => i === idx ? a : a + b, 0);
-      if (sumOthers + next > 10) {
-        showToast("الحد الأقصى للتوزيع هو 10 قروش");
-        return;
-      }
-      state.g8Alloc[idx] = next;
-      saveAndBroadcast();
-    }
-
-    function adjCoinG10(idx, delta) {
-      const cur = state.g10Coins[idx];
-      const next = cur + delta;
-      if (next < 0) return;
-      const sumOthers = state.g10Coins.reduce((a, b, i) => i === idx ? a : a + b, 0);
-      if (sumOthers + next > 4) {
-        showToast("الحد الأقصى 4 عملات (100%)");
-        return;
-      }
-      state.g10Coins[idx] = next;
-      saveAndBroadcast();
-    }
-
-    function awardG11(teamNum) {
-      const pts = state.g11Risk ? 2 : 1;
-      if (teamNum === 1) state.score1 += pts;
-      else state.score2 += pts;
-      saveAndBroadcast();
-      showToast(`+${pts} نقطة للفريق ${teamNum === 1 ? state.team1Name : state.team2Name}`);
-    }
-
-    function renderAll() {
-      renderHeaderAndScoreboard();
-      renderGameStage();
-    }
-
-    // ==========================================
-    // 5. MODALS & UI EVENTS
-    // ==========================================
-    function populateRulesModal() {
-      document.getElementById("rulesContent").innerHTML = GAMES.map((g) => `
-        <div class="rule-item">
-          <strong>${g.name}</strong>
-          <div style="font-size:0.88rem;color:var(--text);">${g.rule}</div>
-        </div>
-      `).join("");
-    }
-
-    function syncLobbyInputs() {
-      document.getElementById("inputHostName").value = state.hostName;
-      document.getElementById("inputRoomCode").value = state.roomCode;
-      document.getElementById("inputTeam1Name").value = state.team1Name;
-      document.getElementById("inputTeam2Name").value = state.team2Name;
-      document.getElementById("inputP1Name").value = state.p1Name;
-      document.getElementById("inputP2Name").value = state.p2Name;
-      document.getElementById("inputP3Name").value = state.p3Name;
-      document.getElementById("inputP4Name").value = state.p4Name;
-      document.getElementById("selectDeviceRole").value = state.role;
-    }
-
-    document.getElementById("s1Plus").onclick = () => { state.score1 += 1; saveAndBroadcast(); };
-    document.getElementById("s1Minus").onclick = () => { state.score1 -= 1; saveAndBroadcast(); };
-    document.getElementById("s2Plus").onclick = () => { state.score2 += 1; saveAndBroadcast(); };
-    document.getElementById("s2Minus").onclick = () => { state.score2 -= 1; saveAndBroadcast(); };
-
-    document.getElementById("btnToggleHostPeek").onclick = () => {
-      state.hostPeek = !state.hostPeek;
-      saveAndBroadcast();
-    };
-
-    document.querySelectorAll(".role-switcher button[data-role]").forEach((btn) => {
-      btn.onclick = () => {
-        state.role = btn.getAttribute("data-role");
-        saveAndBroadcast();
-      };
-    });
-
-    document.getElementById("roomCodePill").onclick = () => {
-      navigator.clipboard?.writeText(state.roomCode);
-      showToast("تم نسخ كود الغرفة: " + state.roomCode);
-    };
-
-    document.getElementById("btnOpenLobby").onclick = () => {
-      syncLobbyInputs();
-      document.getElementById("lobbyModal").classList.add("open");
-    };
-    document.getElementById("closeLobbyModal").onclick = () => {
-      document.getElementById("lobbyModal").classList.remove("open");
-    };
-
-    document.getElementById("btnOpenRules").onclick = () => {
-      populateRulesModal();
-      document.getElementById("rulesModal").classList.add("open");
-    };
-    document.getElementById("closeRulesModal").onclick = () => {
-      document.getElementById("rulesModal").classList.remove("open");
-    };
-
-    document.getElementById("btnRandomCode").onclick = () => {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
-      document.getElementById("inputRoomCode").value = code;
-    };
-
-    document.getElementById("btnSaveRoom").onclick = () => {
-      state.hostName = document.getElementById("inputHostName").value.trim() || "أبو عمر";
-      state.roomCode = (document.getElementById("inputRoomCode").value.trim().toUpperCase() || "MK26").slice(0, 6);
-      state.team1Name = document.getElementById("inputTeam1Name").value.trim() || "فريق الديرة";
-      state.team2Name = document.getElementById("inputTeam2Name").value.trim() || "فريق حبشتكات";
-      state.p1Name = document.getElementById("inputP1Name").value.trim() || "مكسيكي";
-      state.p2Name = document.getElementById("inputP2Name").value.trim() || "عزيز";
-      state.p3Name = document.getElementById("inputP3Name").value.trim() || "عادل";
-      state.p4Name = document.getElementById("inputP4Name").value.trim() || "كعيب";
-      state.role = document.getElementById("selectDeviceRole").value;
-      document.getElementById("lobbyModal").classList.remove("open");
-      saveAndBroadcast();
-      showToast("تم حفظ إعدادات الغرفة والدور");
-    };
-
-    document.getElementById("btnCopyInvite").onclick = () => {
-      const code = (document.getElementById("inputRoomCode").value.trim().toUpperCase() || state.roomCode);
-      const url = new URL(window.location.href);
-      url.searchParams.set("room", code);
-      navigator.clipboard?.writeText(url.toString());
-      showToast("تم نسخ رابط الغرفة: " + code);
-    };
-
-    document.getElementById("btnConnectFirebase").onclick = () => {
-      const txt = document.getElementById("firebaseConfigInput").value.trim();
-      if (!txt) return showToast("الصق firebaseConfig أولاً");
-      connectFirebase(txt);
-    };
-
-    document.getElementById("btnDisconnectFirebase").onclick = () => {
-      disconnectFirebase();
-    };
-
-    // Init
-    loadInitialState();
-    renderAll();
-  </script>
+<div class="container">
+<!-- Top Bar -->
+<header class="topbar">
+<div class="brand">
+<div class="brand-badge">MKRK</div>
+<div>
+<div class="brand-title">مكرك — استوديو أبو عمر</div>
+<div class="brand-sub">أفضل لعبة في تاريخ اليوتيوب • 16 لعبة وتصنيف تفاعلي</div>
+</div>
+</div>
+
+<div class="top-controls">
+<button class="pill pill-code" id="roomCodePill" title="نسخ كود الغرفة">
+الغرفة: <span id="topRoomCode">MK26</span> 📋
+</button>
+<span class="pill" id="syncBadge">🔄 مزامنة محلية نشطة</span>
+<button class="btn btn-ghost btn-sm" id="btnOpenRules">📖 القوانين</button>
+<button class="btn btn-ghost btn-sm" id="btnOpenLobby">🚪 الغرفة والأدوار</button>
+<button class="btn btn-cyan btn-sm" id="btnToggleHostPeek">👁️ كشف الهوست: مخفي</button>
+</div>
+</header>
+
+<!-- Quick Role Switcher -->
+<div class="role-switcher">
+<span class="role-switcher-label">تبديل الدور الفوري على هذا الجهاز:</span>
+<button class="btn btn-sm btn-primary" data-role="host">🎙️ المضيف (أبو عمر)</button>
+<button class="btn btn-sm btn-ghost" data-role="tv">📺 شاشة العرض (TV)</button>
+<button class="btn btn-sm btn-ghost" data-role="p1">🔵 لاعب 1 (مكسيكي)</button>
+<button class="btn btn-sm btn-ghost" data-role="p2">🔵 لاعب 2 (عزيز)</button>
+<button class="btn btn-sm btn-ghost" data-role="p3">🔴 لاعب 3 (عادل)</button>
+<button class="btn btn-sm btn-ghost" data-role="p4">🔴 لاعب 4 (كعيب)</button>
+</div>
+
+<!-- Scoreboard -->
+<section class="scoreboard">
+<div class="team-box t1">
+<div>
+<div class="team-name" id="sbTeam1Name">فريق الديرة</div>
+<div class="team-players" id="sbTeam1Players">مكسيكي • عزيز</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;">
+<div class="score-val" id="sbScore1">0</div>
+<div class="score-adjust">
+<button class="btn btn-green btn-sm" id="s1Plus">+1</button>
+<button class="btn btn-red btn-sm" id="s1Minus">-1</button>
+</div>
+</div>
+</div>
+
+<div class="center-meta">
+<div class="host-tag">المضيف: <span id="sbHostName">أبو عمر</span></div>
+<div class="role-tag" id="currentRoleBadge">الدور الحالي: المضيف</div>
+</div>
+
+<div class="team-box t2">
+<div>
+<div class="team-name" id="sbTeam2Name">فريق حبشتكات</div>
+<div class="team-players" id="sbTeam2Players">عادل • كعيب</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;">
+<div class="score-val" id="sbScore2">0</div>
+<div class="score-adjust">
+<button class="btn btn-green btn-sm" id="s2Plus">+1</button>
+<button class="btn btn-red btn-sm" id="s2Minus">-1</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Games Selector Strip -->
+<nav class="games-strip" id="gamesStrip"></nav>
+
+<!-- Main Dynamic Area -->
+<main id="mainStage"></main>
+</div>
+
+<!-- Lobby / Room & Roles Modal -->
+<div class="modal-backdrop" id="lobbyModal">
+<div class="modal-card">
+<div class="card-header">
+<div>
+<div class="game-title">إعداد الغرفة والأدوار والمزامنة</div>
+<div class="game-desc">أنشئ غرفة أو ادخل بكود من 4 أحرف واختر دورك على جهازك</div>
+</div>
+<button class="btn btn-ghost btn-sm" id="closeLobbyModal">✕ إغلاق</button>
+</div>
+
+<div class="grid-2">
+<div>
+<label>اسم المضيف (Host)</label>
+<input type="text" id="inputHostName" value="أبو عمر" />
+</div>
+<div>
+<label>كود الغرفة (4 أحرف)</label>
+<div style="display:flex;gap:8px;">
+<input type="text" id="inputRoomCode" value="MK26" maxlength="6" style="text-transform:uppercase;" />
+<button class="btn btn-gold btn-sm" id="btnRandomCode">عشوائي</button>
+</div>
+</div>
+<div>
+<label>اسم الفريق الأول</label>
+<input type="text" id="inputTeam1Name" value="فريق الديرة" />
+</div>
+<div>
+<label>اسم الفريق الثاني</label>
+<input type="text" id="inputTeam2Name" value="فريق حبشتكات" />
+</div>
+<div>
+<label>لاعب 1 (الفريق الأول)</label>
+<input type="text" id="inputP1Name" value="مكسيكي" />
+</div>
+<div>
+<label>لاعب 2 (الفريق الأول)</label>
+<input type="text" id="inputP2Name" value="عزيز" />
+</div>
+<div>
+<label>لاعب 3 (الفريق الثاني)</label>
+<input type="text" id="inputP3Name" value="عادل" />
+</div>
+<div>
+<label>لاعب 4 (الفريق الثاني)</label>
+<input type="text" id="inputP4Name" value="كعيب" />
+</div>
+</div>
+
+<div style="margin-top:14px;">
+<label>دور هذا الجهاز في الغرفة</label>
+<select id="selectDeviceRole">
+<option value="host">المضيف (تحكم كامل، إجابات، مؤقتات، نقاط)</option>
+<option value="tv">الشاشة الرئيسية (عرض مرئي بدون حرق الإجابات السرية)</option>
+<option value="p1">لاعب 1 — الفريق الأول</option>
+<option value="p2">لاعب 2 — الفريق الأول</option>
+<option value="p3">لاعب 3 — الفريق الثاني</option>
+<option value="p4">لاعب 4 — الفريق الثاني</option>
+</select>
+</div>
+
+<div class="sync-box">
+<div style="font-weight:800;color:var(--cyan);margin-bottom:6px;">
+🌐 المزامنة الحية بين الأجهزة المختلفة (Firebase Firestore اختياري)
+</div>
+<p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
+على نفس الجهاز/المتصفح تعمل المزامنة تلقائياً فوراً. إذا أردت مزامنة حية بين جوالات متصلة بالإنترنت عبر غرفة مشتركة، يمكنك لصق كائن <code>firebaseConfig</code> بصيغة JSON هنا ثم الضغط على تفعيل:
+</p>
+<textarea id="firebaseConfigInput" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+<button class="btn btn-cyan btn-sm" id="btnConnectFirebase">🔌 ربط Firebase</button>
+<button class="btn btn-ghost btn-sm" id="btnDisconnectFirebase">📴 العودة للمزامنة المحلية</button>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap;">
+<button class="btn btn-ghost" id="btnCopyInvite">🔗 نسخ رابط الدعوة</button>
+<button class="btn btn-primary" id="btnSaveRoom">✅ حفظ وتحديث الغرفة</button>
+</div>
+</div>
+</div>
+
+<!-- Rules Modal -->
+<div class="modal-backdrop" id="rulesModal">
+<div class="modal-card">
+<div class="card-header">
+<div>
+<div class="game-title">دليل قوانين الألعاب والتصنيفات في «مكرك»</div>
+<div class="game-desc">ملخص سريع لقواعد الألعاب الـ 11 الأصلية والتصنيفات المضافة</div>
+</div>
+<button class="btn btn-ghost btn-sm" id="closeRulesModal">✕ إغلاق</button>
+</div>
+<div id="rulesContent"></div>
+</div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+// ==========================================
+// 1. EXPANDED QUESTION & CHALLENGE BANK
+// (No sports, singers, series, or movies in new content)
+// ==========================================
+const GAMES = [
+{ id: 1, name: "1. الأسماء السريعة", short: "الأسماء السريعة", rule: "40 ثانية للاعب لتعداد أكبر عدد ممكن من عناصر الفئة. زر (باس) يجمّد 3 ثوانٍ قبل الانتقال للعنصر التالي." },
+{ id: 2, name: "2. اقشط واخسر", short: "اقشط واخسر", rule: "رصيد الجولة 70 نقطة؛ فتح كل تلميح يخصم 10 نقاط، ولديك 3 محاولات تخمين كحد أقصى قبل خسارة الجولة." },
+{ id: 3, name: "3. ورّط خويك", short: "ورّط خويك", rule: "تزايدون على عدد العناصر المطلوبة في 30 ثانية؛ أعلى رقم يلتزم بإتمام التحدي أو يخسر النقطة." },
+{ id: 4, name: "4. الشفرة", short: "الشفرة", rule: "السباي ماستر يعطي تلميحاً من كلمة واحدة فقط في 30 ثانية لزميله لاكتشاف الكلمة السرية." },
+{ id: 5, name: "5. الأوسكاري", short: "الأوسكاري", rule: "60 ثانية لشرح 5 كلمات تمثيلاً بدون كلام، مع إمكانية التخطي (سكيب) والعودة للكلمات المؤجلة." },
+{ id: 6, name: "6. الجو المستخبي", short: "الجو المستخبي", rule: "تُكشف أدلة متتالية تقود لمثل أو عمل شهير، وأول فريق يضغط الجرس (Buzzer) يجاوب." },
+{ id: 7, name: "7. التخاطر", short: "التخاطر", rule: "جولات (معي = تشابه) وجولات (ضدي = اختلاف)؛ يكتب اللاعبان سراً ثم يُكشف الجوابان معاً." },
+{ id: 8, name: "8. وزّع يا ذيبان", short: "وزّع يا ذيبان", rule: "معك 10 قروش توزعها على 7 خيارات حسب ثقتك، وتُحتسب قروش الخيار الصحيح فقط." },
+{ id: 9, name: "9. عون أو فرعون", short: "عون أو فرعون", rule: "لاعب يكتب رقماً تقديرياً سراً والزميل يقرر (تثبيت أو تعديل) لتقليل الفارق عن الرقم الحقيقي." },
+{ id: 10, name: "10. شخلل", short: "شخلل", rule: "سؤال تفضيلي من 5 خيارات؛ يختار لاعب خياراً ويوزع شريكه 4 عملات (25% لكل عملة) لقراءة تفكيره." },
+{ id: 11, name: "11. بدون كلام (المخاطرة)", short: "بدون كلام", rule: "تمثيل صامت في 45 ثانية بنقطة واحدة، أو (مخاطرة) في 20 ثانية بنقطتين تذهب للخصم إذا أخفقت." },
+{ id: 12, name: "12. مواقف وحيرة (وش تسوي لو؟)", short: "مواقف وحيرة", rule: "موقف يومي أو محرج بـ 30 ثانية؛ اختر تصرفك وادافع عنه أمام الفريق الآخر." },
+{ id: 13, name: "13. أمثال وعادات سعودية", short: "أمثال وعادات", rule: "خمن المثل أو العبارة الشعبية أو معناها قبل كشف التلميحات." },
+{ id: 14, name: "14. أكل ومطبخ ونكهات", short: "أكل ومطبخ", rule: "أسئلة سريعة عن الأطباق والمشروبات والمكونات والتوابل." },
+{ id: 15, name: "15. علوم وغرائب الحياة", short: "علوم وغرائب", rule: "حقائق ومعلومات علمية وغريبة من الطبيعة والفضاء والحياة اليومية." },
+{ id: 16, name: "16. تحديات السرعة والمنطق", short: "سرعة ومنطق", rule: "ألغاز قصيرة وأسئلة تفكير سريع في 25 ثانية؛ الجواب الدقيق يربح الجولة." }
+ ];
+
+const BANK = {
+g1: [
+{ cat: "تطبيقات جوال", samples: ["واتساب", "تيك توك", "يوتيوب", "نتفليكس", "سناب شات", "انستغرام", "خرائط قوقل", "توكلنا", "أبشر", "تيليجرام", "سبوتيفاي", "أمازون"] },
+{ cat: "مطاعم وكافيهات شهيرة", samples: ["البيك", "هرفي", "ماكدونالدز", "برجر كينج", "دومينوز بيتزا", "كودو", "الطازج", "مايسترو بيتزا", "شاورمر", "دانكن", "ستاربكس", "كانتاكي"] },
+{ cat: "لاعبون في الدوري السعودي", samples: ["كريستيانو رونالدو", "سالم الدوسري", "كريم بنزيما", "رياض محرز", "ساديو ماني", "ميتروفيتش", "نيمار", "فابينيو", "كانسيلو", "إيفان توني", "موسى ديابي", "علي البليهي"] },
+{ cat: "أندية كرة قدم عالمية", samples: ["ريال مدريد", "برشلونة", "مانشستر سيتي", "ليفربول", "بايرن ميونخ", "آرسنال", "إنتر ميلان", "يوفنتوس", "ميلان", "باريس سان جيرمان", "أتلتيكو مدريد", "تشيلسي"] },
+{ cat: "مدن ومناطق في السعودية", samples: ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام", "الخبر", "أبها", "الطائف", "حائل", "تبوك", "العلا", "حريملاء"] },
+{ cat: "أشياء تلقاها في المطبخ", samples: ["قدر", "ملعقة", "سكين", "خلاط", "فرن", "مقلاة", "صحن", "كوب", "لوح تقطيع", "مصفاة", "غلاية", "ثلاجة"] },
+{ cat: "حيوانات تعيش في الصحراء أو البر", samples: ["جمل", "ثعلب", "ضب", "غزال", "صقر", "مها", "أرنب بري", "عقرب", "ذئب", "ورل", "حبارى", "يربوع"] },
+{ cat: "أدوات مدرسية ومكتبية", samples: ["قلم رصاص", "دفتر", "ممحاة", "مسطرة", "مبراة", "دباسة", "حاسبة", "ملف", "مقص", "لاصق", "سبورة", "حقيبة"] },
+{ cat: "مشروبات ساخنة وباردة", samples: ["قهوة سعودية", "شاي", "كركديه", "عصير برتقال", "حليب", "ليمون نعناع", "موكا", "عصير رمان", "شاي مثلج", "لبن", "ماتشا", "كاكاو"] },
+{ cat: "وسائل نقل ومواصلات", samples: ["سيارة", "قطار", "طائرة", "دراجة هوائية", "باص", "سفينة", "مترو", "دراجة نارية", "قارب", "تلفريك", "شاحنة", "غواصة"] }
+],
+g2: [
+{ cat: "مدينة عالمية", answer: "لاس فيغاس", hints: ["تقع وسط صحراء", "تشتهر بالأضواء ليلاً", "في ولاية نيفادا الأمريكية", "تستضيف نزالات قتالية كبرى", "تُلقب بمدينة الخطيئة", "رمزها الشهير لافتة مضيئة"] },
+{ cat: "أكلة شعبية", answer: "منسف", hints: ["أكلة شعبية شهيرة", "تُطهى باللبن الجميد", "تُقدم غالباً مع اللحم والأرز", "مرتبطة بالمطبخ الأردني", "تُؤكل غالباً باليد في المناسبات", "تُزين باللوز والصنوبر والبقدونس"] },
+{ cat: "فطور شعبي سعودي", answer: "عريكة", hints: ["طبق فطور شعبي", "تُصنع من الدقيق والماء والملح", "مرتبطة بالمطبخ الجنوبي في السعودية", "تُقدم مع العسل والسمن", "تُضاف إليها التمر أحياناً", "تُضغط وتُشكل على شكل قرص"] },
+{ cat: "فنانة / مغنية", answer: "أديل", hints: ["مغنية عالمية شهيرة", "من بريطانيا", "ذات صوت أوبرالي قوي", "من أغانيها Hello و Someone Like You", "فازت بعدة جوائز غرامي", "ألبوماتها تحمل أعمارها مثل 21 و 25"] },
+{ cat: "ظاهرة طبيعية", answer: "قوس المطر", hints: ["يظهر في السماء بعد المطر", "يتكون من 7 ألوان متدرجة", "ينتج عن انكسار ضوء الشمس في قطرات الماء", "غالباً يظهر على شكل قوس", "يُرى أوضح عندما تكون الشمس خلف المشاهد", "يُسمى أحياناً قوس قزح"] },
+{ cat: "اختراع يومي", answer: "الميكروويف", hints: ["جهاز كهربائي شائع في المطبخ", "يسخّن الطعام بسرعة كبيرة", "يعتمد على موجات كهرومغناطيسية", "لا يناسب وضع المعادن داخله", "له مؤقت ودوران داخلي غالباً", "يوفر وقت تسخين الوجبات"] },
+{ cat: "كوكب في المجموعة الشمسية", answer: "المريخ", hints: ["رابع كوكب من حيث البعد عن الشمس", "يُعرف بالكوكب الأحمر", "لونه مائل للحمرة بسبب أكسيد الحديد", "له قمران صغيران هما فوبوس وديموس", "محور اهتمام كبير لمركبات الاستكشاف الفضائية", "أصغر حجماً من الأرض"] },
+{ cat: "عنصر غذائي أساسي", answer: "العسل", hints: ["مادة طبيعية حلوة المذاق", "تنتجه النحل من رحيق الأزهار", "يختلف لونه ونكهته حسب الزهرة", "يُستخدم في الطعام والوصفات الشعبية", "لا يفسد بسهولة عند حفظه جيداً", "مرتبط بالشفاء والغذاء"] }
+],
+g3: [
+{ prompt: "اذكر أكبر عدد ممكن من الدول العربية في 30 ثانية", minTarget: 5 },
+{ prompt: "اذكر أكبر عدد ممكن من أنواع الفواكه في 30 ثانية", minTarget: 6 },
+{ prompt: "اذكر أكبر عدد ممكن من الألعاب الإلكترونية في 30 ثانية", minTarget: 5 },
+{ prompt: "اذكر أكبر عدد ممكن من العواصم العالمية في 30 ثانية", minTarget: 5 },
+{ prompt: "اذكر أكبر عدد ممكن من التوابل أو البهارات في 30 ثانية", minTarget: 5 },
+{ prompt: "اذكر أكبر عدد ممكن من الأشهر الميلادية أو الهجرية في 30 ثانية", minTarget: 6 },
+{ prompt: "اذكر أكبر عدد ممكن من الأشياء التي تُشحن بالكهرباء في 30 ثانية", minTarget: 6 },
+{ prompt: "اذكر أكبر عدد ممكن من الكلمات التي تبدأ بحرف (س) في 30 ثانية", minTarget: 6 }
+ ],
+g4: [
+{ secret: "بنشري", forbidden: ["إطار", "كفر", "سيارة", "هواء", "رقعة"] },
+{ secret: "شيك مصرفي", forbidden: ["بنك", "فلوس", "تحويل", "توقيع", "صراف"] },
+{ secret: "مسرح المفتاحة", forbidden: ["أبها", "عسير", "مسرح", "حفلة", "الجنوب"] },
+{ secret: "مكعب روبيك", forbidden: ["ألوان", "لعبة", "مكعب", "ذكي", "لف"] },
+{ secret: "بطارية خارجية", forbidden: ["شاحن", "جوال", "طاقة", "كهرباء", "باوربانك"] },
+{ secret: "منبه الفجر", forbidden: ["ساعة", "نوم", "صوت", "موبايل", "يصحى"] },
+{ secret: "سجادة صلاة", forbidden: ["مسجد", "سجود", "صلاة", "مفرش", "قبلة"] },
+{ secret: "قارورة ماء", forbidden: ["موية", "شرب", "بلاستيك", "عطش", "ماء"] }
+],
+g5: {
+title: "قائمة الأوسكاري (كلمات للتمثيل الصامت)",
+words: [
+"حلاق يقص الشعر", "طبيب جراح", "برج الساعة", "شاطئ البحر", "بينوكيو",
+"إطفائي يرش الماء", "مصور فوتوغرافي", "طباخ يقلّب مقلاة", "غواص تحت الماء", "راكب دراجة هوائية"
+ ]
+},
+g6: [
+{
+target: "المثل: اللي ما يعرف الصقر يشويه",
+clues: [
+"الدليل 1: يرتبط بصيد الطيور والخبرة",
+"الدليل 2: يُقال لمن يجهل قيمة الشيء أو طريقة التعامل معه",
+"الدليل 3: يذكر طائراً جارحاً وطهيه على النار"
+ ]
+},
+{
+target: "المثل: الشق أكبر من الرقعة",
+clues: [
+"الدليل 1: يُضرب عندما تتفاقم المشكلة ويصعب إصلاحها",
+"الدليل 2: مستوحى من خياطة الملابس والتمزق",
+"الدليل 3: يتكون من كلمتين متقابلتين (شق / رقعة)"
+ ]
+},
+{
+target: "العمل الشهير: طاش ما طاش",
+clues: [
+"الدليل 1: مسلسل كوميدي سعودي تاريخي",
+"الدليل 2: ارتبط بالثنائي ناصر القصبي وعبدالله السدحان",
+"الدليل 3: استمر لسنوات طويلة في رمضان"
+ ]
+},
+{
+target: "المثل: في التأني السلامة وفي العجلة الندامة",
+clues: [
+"الدليل 1: نصيحة مشهورة ضد التسرع في القرارات",
+"الدليل 2: يوازن بين الهدوء والنتيجة الآمنة",
+"الدليل 3: يجمع بين كلمة (السلامة) و(الندامة)"
+ ]
+},
+{
+target: "الظاهرة: الكسوف والخسوف",
+clues: [
+"الدليل 1: يحدث بسبب اصطفاف الشمس والأرض والقمر",
+"الدليل 2: يغيّر الإضاءة مؤقتاً في السماء",
+"الدليل 3: يرتبط بحجب الضوء عن الشمس أو القمر"
+ ]
+}
+],
+g7: [
+{ question: "أفضل وجبة سريعة عند الجوع المتأخر؟", mode: "معي (تشابه)" },
+{ question: "أفضل دولة للسفر والطبيعة؟", mode: "ضدي (اختلاف)" },
+{ question: "أشهر أكلة شعبية لا تُمل؟", mode: "معي (تشابه)" },
+{ question: "أفضل مشروب بارد في الصيف؟", mode: "ضدي (اختلاف)" },
+{ question: "أكثر وقت تحب فيه الإنجاز أو المذاكرة؟", mode: "معي (تشابه)" },
+{ question: "أفضل مكان للتمشية آخر الليل؟", mode: "ضدي (اختلاف)" },
+{ question: "أكثر نكهة آيسكريم أو عصير تفضلها؟", mode: "معي (تشابه)" }
+ ],
+g8: [
+{
+question: "ما هي عاصمة المملكة العربية السعودية؟",
+options: ["جدة", "الرياض", "الدمام", "مكة المكرمة", "أبها", "الخبر", "المدينة المنورة"],
+correctIndex: 1
+},
+{
+question: "أي من هذه الأندية يلعب في الدوري الإنجليزي الممتاز؟",
+options: ["إنتر ميلان", "آرسنال", "ليون", "إشبيلية", "بورتو", "مارسيليا", "فلامنغو"],
+correctIndex: 1
+},
+{
+question: "ما هو أسرع حيوان بري؟",
+options: ["الأسد", "الفهد الصياد", "الحصان", "الذئب", "الغزال", "النمر", "الكنغر"],
+correctIndex: 1
+},
+{
+question: "ما هو الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",
+options: ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيدروجين", "الأرجون", "الهيليوم", "الميثان"],
+correctIndex: 1
+},
+{
+question: "كم عدد أضلاع الشكل المثمن المنتظم؟",
+options: ["6", "8", "10", "5", "7", "9", "12"],
+correctIndex: 1
+},
+{
+question: "ما هو أعمق محيط على سطح الأرض؟",
+options: ["المحيط الأطلسي", "المحيط الهادئ", "المحيط الهندي", "المحيط المتجمد الشمالي", "المحيط المتجمد الجنوبي", "البحر الأحمر", "الخليج العربي"],
+correctIndex: 1
+}
+],
+g9: [
+{ question: "في أي عام تأسس موقع يوتيوب (YouTube)؟", answerNum: 2005 },
+{ question: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب من كل فريق؟", answerNum: 11 },
+{ question: "في أي عام أُقيمت أول بطولة كأس عالم لكرة القدم؟", answerNum: 1930 },
+{ question: "كم عدد ساعات اليوم الواحد بالساعات؟", answerNum: 24 },
+{ question: "في أي عام هبط الإنسان لأول مرة على سطح القمر؟", answerNum: 1969 },
+{ question: "كم عدد أيام شهر فبراير في السنة العادية؟", answerNum: 28 }
+ ],
+g10: [
+{
+question: "لو بتهدي زميلك هدية الآن، وش تختار؟",
+options: ["عطر فخم", "ساعة", "جوال / إلكترونيات", "شماغ / ثوب", "وجبة من مطعمه المفضل"]
+},
+{
+question: "لو بتسافر رحلة سريعة، وش الأولوية بالنسبة لك؟",
+options: ["الأكل والتجارب", "الطبيعة والأجواء", "الترفيه والألعاب", "الاسترخاء والهدوء", "التسوق"]
+},
+{
+question: "إذا انقطع الإنترنت ساعتين في البيت، وش تسوي؟",
+options: ["أنام أو أرتاح", "أقرأ أو أذاكر", "أسولف وألعب مع اللي بالبيت", "أرتب أغراضي أو أطبخ", "أتمشى شوي"]
+},
+{
+question: "وش أكثر شي يرفع مزاجك وقت التعب؟",
+options: ["مشروب بارد أو قهوة", "دش دافئ وهدوء", "جلسة مع الأصدقاء", "أكل لذيذ", "مشي خفيف"]
+}
+],
+g11: [
+{ word: "نسيم الليل", category: "أغنية / إحساس", hint: "نسيم + ليل" },
+{ word: "رائد فضاء", category: "شخصية / مجال", hint: "بدلة فضاء + قمر" },
+{ word: "السنافر", category: "كرتون / مسلسل", hint: "شخصيات صغيرة زرقاء" },
+{ word: "تغميسة باذنجان", category: "أكلة / حركة", hint: "غمس الخبز في صحن" },
+{ word: "طباخ يذوق الشوربة", category: "موقف يومي", hint: "ملعقة + نفخ لتبريدها" },
+{ word: "مظلة في مطر غزير", category: "طقس وحركة", hint: "فتح مظلة + تفادي قطرات" },
+{ word: "مفتاح ضائع في البيت", category: "موقف محرج", hint: "تفتيش الجيوب والكنب" }
+ ],
+// NEW CATEGORY 12: مواقف وحيرة
+g12: [
+{ situation: "نسيت جوالك في البيت ووصلت مشوار يبعد 25 دقيقة؛ ترجع تجيبه ولا تكمل بدونه؟", note: "وضّح سبب قرارك في 30 ثانية" },
+{ situation: "عازم أخوياك على عشا وتأخر الطلب 40 دقيقة وهم جوعانين؛ وش خطتك؟", note: "كيف تهدّي الوضع وتتصرف؟" },
+{ situation: "صحيت قبل الدوام أو الاختبار بـ 15 دقيقة فقط؛ وش أول شي تسويه؟", note: "رتّب أولوياتك بسرعة" },
+{ situation: "أحد طلب منك خدمة في وقت مزحوم جداً؛ تقول لا مباشرة ولا تحاول توفّق؟", note: "دافع عن أسلوبك" },
+{ situation: "جربت أكلة جديدة وطلعت سيئة جداً وأنت في مطعم؛ تسكت ولا تنبّه؟", note: "اذكر موقفك بوضوح" }
+ ],
+// NEW CATEGORY 13: أمثال وعادات سعودية
+g13: [
+{ proverb: "مد رجولك على قد لحافك", meaning: "صرّف أمورك ومصاريفك حسب إمكانياتك ولا تكلّف نفسك فوق طاقتها." },
+{ proverb: "اللي فات مات", meaning: "تجاوز الماضي وما حصل فيه ولا تشغل بالك بشيء انتهى." },
+{ proverb: "الجود من الموجود", meaning: "أعطِ وأكرم بما يتوفر لديك دون تكلّف أو تأخير." },
+{ proverb: "عصفور في اليد خير من عشرة على الشجرة", meaning: "المضمون القليل أفضل من الموعود الكثير غير المؤكد." },
+{ proverb: "من شبّ على شيء شاب عليه", meaning: "العادات التي يتربى عليها الإنسان وتلازمه منذ الصغر غالباً تستمر معه." }
+ ],
+// NEW CATEGORY 14: أكل ومطبخ ونكهات
+g14: [
+{ q: "ما هو المكون الأساسي الذي يُصنع منه الجبن العادي؟", a: "الحليب" },
+{ q: "أي التوابل تُعطي الرز أو الأكل لوناً أصفراً ذهبياً مميزاً وتُعرف بـ (زعفران الفقراء)؟", a: "الكركم" },
+{ q: "ما الفرق الأساسي بين السلق السريع والقلي العميق؟", a: "السلق يكون في ماء أو سائل ساخن، والقلي يكون بغمر الطعام في زيت ساخن." },
+{ q: "أي فاكهة تُعرف بأنها غنية جداً بالبوتاسيوم وتُؤكل غالباً طازجة أو في العصائر؟", a: "الموز" },
+{ q: "ما هو المشروب الساخن الذي يُحضّر غالباً مع النعناع أو الهيل أو الليمون؟", a: "الشاي" }
+ ],
+// NEW CATEGORY 15: علوم وغرائب الحياة
+g15: [
+{ q: "لماذا نرى البرق قبل سماع صوت الرعد رغم حدوثهما معاً؟", a: "لأن سرعة الضوء أكبر بكثير من سرعة الصوت في الهواء." },
+{ q: "ما هو العضو الذي يضخ الدم إلى جميع أنحاء جسم الإنسان؟", a: "القلب" },
+{ q: "لماذا تبدو السماء زرقاء في النهار الصافي؟", a: "بسبب تشتت ضوء الشمس في الغلاف الجوي، حيث يتشتت الضوء الأزرق أكثر." },
+{ q: "كم عدد الكواكب في مجموعتنا الشمسية؟", a: "8 كواكب" },
+{ q: "لماذا تطفو بعض الأجسام الخشبية فوق الماء بينما تغرق الحجارة؟", a: "لأن كثافة الخشب أقل من كثافة الماء وكثافة الحجر أعلى من كثافة الماء." }
+ ],
+// NEW CATEGORY 16: تحديات السرعة والمنطق
+g16: [
+{ q: "شيء كلما أخذت منه كبر، وكلما زدت فيه صغر؛ ما هو؟", a: "الحفرة" },
+{ q: "ما هو الشيء الذي يمشي بلا أرجل ويدخل الأذنين بلا استئذان؟", a: "الصوت" },
+{ q: "إذا كان لديك 3 تفاحات وأخذت منها تفاحتين، كم تفاحة معك الآن؟", a: "تفاحتان (اللتان أخذتهما)" },
+{ q: "ما هو الشهر الذي إذا حذفت أول حرف منه أصبح اسم فاكهة أو شيء معروف؟", a: "أبريل / أي شهر تختاره بحذف حرف" },
+{ q: "كتاب به 100 صفحة، كم مرة يظهر الرقم 9 في ترقيم الصفحات من 1 إلى 100؟", a: "20 مرة" }
+ ]
+};
+
+// ==========================================
+// 2. STATE & SYNC ENGINE
+// ==========================================
+const STORAGE_KEY = "mkrk_abu_omar_state_v2";
+const CHANNEL_NAME = "mkrk_sync_channel_v2";
+const channel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+let state = {
+roomCode: "MK26",
+role: "host",
+hostPeek: false,
+hostName: "أبو عمر",
+team1Name: "فريق الديرة",
+team2Name: "فريق حبشتكات",
+p1Name: "مكسيكي",
+p2Name: "عزيز",
+p3Name: "عادل",
+p4Name: "كعيب",
+score1: 0,
+score2: 0,
+activeGame: 1,
+timerSeconds: 40,
+timerRunning: false,
+frozenSeconds: 0,
+// Game states
+g1Idx: 0, g1Count: 0,
+g2Idx: 0, g2Points: 70, g2Wrong: 0, g2HintsOpen: [],
+g3Idx: 0, g3Bid: 5, g3Bidder: "فريق الديرة", g3DoneCount: 0,
+g4Idx: 0, g4Clues: [], g4Rejected: false,
+g5Revealed: [true, false, false, false, false], g5Solved: [false, false, false, false, false],
+g6Idx: 0, g6CluesShown: 1, g6BuzzerTeam: null,
+g7Idx: 0, g7AnsA: "", g7AnsB: "", g7Revealed: false,
+g8Idx: 0, g8Alloc: [0,0,0,0,0,0,0], g8Revealed: false,
+g9Idx: 0, g9BaseNum: "", g9FinalNum: "", g9Decision: "تثبيت", g9Revealed: false,
+g10Idx: 0, g10PickIdx: 0, g10Coins: [0,0,0,0,0], g10Revealed: false,
+g11Idx: 0, g11Risk: false, g11Stolen: false,
+g12Idx: 0,
+g13Idx: 0, g13ShowMeaning: false,
+g14Idx: 0, g14ShowAns: false,
+g15Idx: 0, g15ShowAns: false,
+g16Idx: 0, g16ShowAns: false
+};
+
+let localTimerId = null;
+
+// Optional Firebase Firestore integration
+let dbRef = null;
+let unsubFirestore = null;
+
+function loadInitialState() {
+try {
+const params = new URLSearchParams(window.location.search);
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+const parsed = JSON.parse(raw);
+state = { ...state, ...parsed };
+}
+if (params.get("room")) state.roomCode = params.get("room").toUpperCase().slice(0, 6);
+if (params.get("role") && ["host","tv","p1","p2","p3","p4"].includes(params.get("role"))) {
+state.role = params.get("role");
+}
+} catch (e) {}
+}
+
+function saveAndBroadcast(source = "local") {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+} catch (e) {}
+if (source !== "remote" && channel) {
+channel.postMessage({ type: "STATE_UPDATE", payload: state });
+}
+if (source !== "remote" && dbRef && dbRef.setDoc && dbRef.roomDoc) {
+const { role, hostPeek, ...sharedState } = state;
+dbRef.setDoc(dbRef.roomDoc, sharedState, { merge: true }).catch(() => {});
+}
+renderAll();
+}
+
+if (channel) {
+channel.onmessage = (ev) => {
+if (ev.data && ev.data.type === "STATE_UPDATE") {
+const keepRole = state.role;
+const keepPeek = state.hostPeek;
+state = { ...state, ...ev.data.payload, role: keepRole, hostPeek: keepPeek };
+try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+renderAll();
+}
+};
+}
+
+async function connectFirebase(configStr) {
+try {
+const cfg = JSON.parse(configStr);
+const [{ initializeApp }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
+import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+ ]);
+const app = initializeApp(cfg, "mkrk_" + state.roomCode + "_" + Date.now());
+const db = getFirestore(app);
+const roomDoc = doc(db, "mkrk_rooms", state.roomCode);
+dbRef = { db, roomDoc, setDoc };
+
+if (unsubFirestore) unsubFirestore();
+unsubFirestore = onSnapshot(roomDoc, (snap) => {
+if (snap.exists()) {
+const remote = snap.data();
+const keepRole = state.role;
+const keepPeek = state.hostPeek;
+state = { ...state, ...remote, role: keepRole, hostPeek: keepPeek };
+renderAll();
+}
+});
+const { role, hostPeek, ...sharedState } = state;
+await setDoc(roomDoc, sharedState, { merge: true });
+document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
+showToast("تم ربط الغرفة بـ Firebase بنجاح");
+} catch (err) {
+showToast("تعذر الاتصال بـ Firebase: تأكد من صيغة JSON");
+}
+}
+
+function disconnectFirebase() {
+if (unsubFirestore) {
+unsubFirestore();
+unsubFirestore = null;
+}
+dbRef = null;
+document.getElementById("syncBadge").textContent = "🔄 مزامنة محلية نشطة";
+showToast("تمت العودة للمزامنة المحلية");
+}
+
+// ==========================================
+// 3. HELPERS & ROLE VISIBILITY
+// ==========================================
+function showToast(msg) {
+const box = document.getElementById("toastBox");
+box.textContent = msg;
+box.style.display = "block";
+clearTimeout(showToast._t);
+showToast._t = setTimeout(() => { box.style.display = "none"; }, 2400);
+}
+
+function canSeeHostSecrets() {
+return state.role === "host" || state.hostPeek === true;
+}
+
+function getRoleLabel(role) {
+const map = {
+host: المضيف (${state.hostName}), tv: "الشاشة الرئيسية (TV)", p1: ``${state.p1Name} — ${state.team1Name}, p2: ``${state.p2Name} — ${state.team1Name}, p3: ``${state.p3Name} — ${state.team2Name}, p4: ``${state.p4Name} — ${state.team2Name}`
+};
+return map[role] || role;
+}
+
+function defaultSecondsForGame(gId) {
+if (gId === 1) return 40;
+if (gId === 3 || gId === 4) return 30;
+if (gId === 5) return 60;
+if (gId === 11) return state.g11Risk ? 20 : 45;
+if (gId === 12 || gId === 13 || gId === 14 || gId === 15) return 30;
+if (gId === 16) return 25;
+return 30;
+}
+
+function startTimer() {
+if (localTimerId) clearInterval(localTimerId);
+state.timerRunning = true;
+saveAndBroadcast();
+localTimerId = setInterval(() => {
+if (!state.timerRunning) {
+clearInterval(localTimerId);
+return;
+}
+if (state.frozenSeconds > 0) {
+state.frozenSeconds -= 1;
+saveAndBroadcast();
+return;
+}
+if (state.timerSeconds > 0) {
+state.timerSeconds -= 1;
+saveAndBroadcast();
+} else {
+state.timerRunning = false;
+saveAndBroadcast();
+showToast("⏰ انتهى الوقت!");
+}
+}, 1000);
+}
+
+function pauseTimer() {
+state.timerRunning = false;
+if (localTimerId) clearInterval(localTimerId);
+saveAndBroadcast();
+}
+
+function resetTimer(sec) {
+state.timerRunning = false;
+state.frozenSeconds = 0;
+if (localTimerId) clearInterval(localTimerId);
+state.timerSeconds = typeof sec === "number" ? sec : defaultSecondsForGame(state.activeGame);
+saveAndBroadcast();
+}
+
+function renderTimerWidget(showFreezeBtn = false) {
+const statusText = state.frozenSeconds > 0
+? ❄️ تجميد باس (${state.frozenSeconds}ث): (state.timerRunning ? "▶️ شغال" : "⏸️ متوقف"); return
+<div class="timer-box">
+<div class="timer-num">{statusText}</div>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+<button class="btn btn-green btn-sm" onclick="startTimer()">تشغيل</button>
+<button class="btn btn-ghost btn-sm" onclick="pauseTimer()">إيقاف</button>
+<button class="btn btn-ghost btn-sm" onclick="resetTimer()">إعادة</button>
+${showFreezeBtn ?<button class="btn btn-cyan btn-sm" onclick="triggerPassFreeze()">باس 3ث</button>: ""} &lt;/div&gt; &lt;/div&gt;;
+}
+
+function triggerPassFreeze() {
+state.frozenSeconds = 3;
+if (!state.timerRunning) startTimer();
+else saveAndBroadcast();
+showToast("❄️ تجميد 3 ثوانٍ (باس)");
+}
+
+// ==========================================
+// 4. RENDERING HEADER, SCOREBOARD & GAMES
+// ==========================================
+function renderHeaderAndScoreboard() {
+document.getElementById("topRoomCode").textContent = state.roomCode;
+document.getElementById("sbTeam1Name").textContent = state.team1Name;
+document.getElementById("sbTeam2Name").textContent = state.team2Name;
+document.getElementById("sbTeam1Players").textContent = ${state.p1Name} • $`{state.p2Name}`; document.getElementById("sbTeam2Players").textContent =${state.p3Name} • ${state.p4Name};
+document.getElementById("sbScore1").textContent = state.score1;
+document.getElementById("sbScore2").textContent = state.score2;
+document.getElementById("sbHostName").textContent = state.hostName;
+document.getElementById("currentRoleBadge").textContent = "الدور الحالي: " + getRoleLabel(state.role);
+
+const peekBtn = document.getElementById("btnToggleHostPeek");
+peekBtn.textContent = state.hostPeek ? "👁️ كشف الهوست: ظاهر" : "👁️ كشف الهوست: مخفي";
+
+document.querySelectorAll(".role-switcher button[data-role]").forEach((btn) => {
+const r = btn.getAttribute("data-role");
+btn.className = "btn btn-sm " + (state.role === r ? "btn-primary" : "btn-ghost");
+});
+
+const strip = document.getElementById("gamesStrip");
+strip.innerHTML = GAMES.map((g) => &lt;button class="game-chip${state.activeGame === g.id ? "active" : ""}" onclick="selectGame({g.name}
+</button>
+`).join("");
+}
+
+function selectGame(id) {
+state.activeGame = id;
+state.timerRunning = false;
+state.frozenSeconds = 0;
+if (localTimerId) clearInterval(localTimerId);
+state.timerSeconds = defaultSecondsForGame(id);
+saveAndBroadcast();
+}
+
+function renderGameStage() {
+const g = GAMES.find((x) => x.id === state.activeGame) || GAMES[0];
+const stage = document.getElementById("mainStage");
+const seeHost = canSeeHostSecrets();
+
+let bodyHtml = "";
+
+// GAME 1: الأسماء السريعة
+if (g.id === 1) {
+const item = BANK.g1[state.g1Idx % BANK.g1.length];
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;الفئة المطلوبة (${(state.g1Idx % BANK.g1.length) + 1} من ${BANK.g1.length})&lt;/div&gt; &lt;div class="secret-value"&gt;${item.cat}</div>
+${seeHost ?
+<div style="margin-top:10px;font-size:0.8rem;color:var(--cyan);font-weight:700;">أمثلة سريعة للمضيف:</div>
+<div class="chips-list">latex
+{item.samples.map((s) =&gt; `<span class="tag-item"&gt;
+
+{s}</span>).join("")}&lt;/div&gt; : <div class="tv-notice" style="margin-top:8px;"&gt;أمثلة المضيف مخفية في وضع العرض الحالي&lt;/div>}
+</div>
+<div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
+<div class="pill">العدّاد الصحيح: <strong style="color:var(--green);font-size:1.1rem;">{renderTimerWidget(true)}
+</div>
+</div>
+`;
+}
+
+// GAME 2: اقشط واخسر
+else if (g.id === 2) {
+const item = BANK.g2[state.g2Idx % BANK.g2.length];
+bodyHtml = &lt;div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;"&gt; &lt;span class="pill"&gt;الفئة: &lt;strong style="color:var(--cyan);"&gt;${item.cat}</strong></span>
+<span class="pill">رصيد الجولة: <strong style="color:var(--gold);">${state.g2Points} نقطة&lt;/strong&gt;&lt;/span&gt; &lt;span class="pill"&gt;الأخطاء: &lt;strong style="color:var(--red);"&gt;${state.g2Wrong} / 3</strong></span>
+<button class="btn btn-red btn-sm" onclick="wrongGuessG2()">❌ تخمين خاطئ</button>
+<button class="btn btn-gold btn-sm" onclick="nextG2()">🔄 سؤال جديد</button>
+</div>
+${seeHost ?
+<div class="secret-box">
+<div class="secret-label">الإجابة الصحيحة (للمضيف)</div>
+<div class="secret-value">latex
+{item.answer}&lt;/div&gt; &lt;/div&gt; ` : ""} &lt;div class="hints-grid"&gt; 
+
+{item.hints.map((h, idx) => {
+const opened = state.g2HintsOpen.includes(idx);
+return &lt;div class="hint-tile ${opened ? "revealed" : ""}" onclick="openHintG2(${idx})"&gt; &lt;div class="hint-num"&gt;تلميح #${idx + 1} (-10 نقاط)</div>
+<div class="hint-text">${opened ? h : "اضغط للقشط والكشف"}&lt;/div&gt; &lt;/div&gt;;
+}).join("")}
+</div>
+`;
+}
+
+// GAME 3: ورّط خويك
+else if (g.id === 3) {
+const item = BANK.g3[state.g3Idx % BANK.g3.length];
+bodyHtml = &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;تحدي المزايدة&lt;/div&gt; &lt;div class="secret-value"&gt;${item.prompt}</div>
+</div>
+<div class="grid-2" style="margin-top:12px;">
+<div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+<span class="pill">أعلى مزايدة: <strong style="color:var(--gold);font-size:1.15rem;">${state.g3Bid}&lt;/strong&gt;&lt;/span&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g3Bid++;saveAndBroadcast();"&gt;+1 مزايدة&lt;/button&gt; &lt;button class="btn btn-ghost btn-sm" onclick="state.g3Bid=Math.max(1,state.g3Bid-1);saveAndBroadcast();"&gt;-1&lt;/button&gt; &lt;select style="max-width:190px;" onchange="state.g3Bidder=this.value;saveAndBroadcast();"&gt; &lt;option ${state.g3Bidder === state.team1Name ? "selected" : ""}>${state.team1Name}&lt;/option&gt; &lt;option ${state.g3Bidder === state.team2Name ? "selected" : ""}>${state.team2Name}&lt;/option&gt; &lt;/select&gt; &lt;/div&gt; &lt;div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;"&gt; &lt;span class="pill"&gt;المنجز: &lt;strong style="color:var(--green);"&gt;${state.g3DoneCount} / ${state.g3Bid}&lt;/strong&gt;&lt;/span&gt; &lt;button class="btn btn-green btn-sm" onclick="state.g3DoneCount++;saveAndBroadcast();"&gt;+1 عنصر&lt;/button&gt; &lt;button class="btn btn-cyan btn-sm" onclick="state.g3Idx=(state.g3Idx+1)%BANK.g3.length;state.g3DoneCount=0;resetTimer(30);"&gt;🎲 تحدٍّ جديد&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; ${renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 4: الشفرة
+else if (g.id === 4) {
+const item = BANK.g4[state.g4Idx % BANK.g4.length];
+const canSeeWord = seeHost || state.role === "p1" || state.role === "p3";
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt;${canSeeWord ? &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;الكلمة السرية&lt;/div&gt; &lt;div class="secret-value"&gt;${item.secret}</div>
+<div style="margin-top:8px;font-size:0.8rem;color:#fca5a5;font-weight:700;">
+كلمات ممنوعة: ${item.forbidden.join(" • ")} &lt;/div&gt; &lt;/div&gt; : <div class="tv-notice"&gt;الكلمة السرية مخصصة للسباي ماستر والمضيف فقط.&lt;/div>}
+<div style="display:flex;gap:8px;margin-top:12px;">
+<input type="text" id="clueInputG4" placeholder="اكتب تلميحاً من كلمة واحدة..." />
+<button class="btn btn-primary btn-sm" onclick="addClueG4()">إرسال</button>
+</div>
+<div class="chips-list">
+latex
+{state.g4Clues.map((c, i) =&gt; `<span class="tag-item"&gt;#
+
+{i + 1} latex
+{c}&lt;/span>`).join("")} &lt;/div&gt; &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-red btn-sm" onclick="state.g4Rejected=true;saveAndBroadcast();showToast('تم رفض التلميح لمخالفته القواعد')"&gt;🚫 رفض آخر تلميح&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g4Idx=(state.g4Idx+1)%BANK.g4.length;state.g4Clues=[];state.g4Rejected=false;resetTimer(30);"&gt;🎲 كلمة جديدة&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; 
+
+{renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 5: الأوسكاري
+else if (g.id === 5) {
+const canSeeWords = seeHost || state.role === "p1" || state.role === "p2" || state.role === "p3" || state.role === "p4";
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; ${canSeeWords ? &lt;div class="hints-grid" style="grid-template-columns:1fr;"&gt;${BANK.g5.words.map((w, idx) => {
+const solved = state.g5Solved[idx];
+return &lt;div class="hint-tile ${solved ? "revealed" : ""}" style="display:flex;justify-content:space-between;align-items:center;text-align:right;">
+<div>
+<div class="hint-num">كلمة #${idx + 1}&lt;/div&gt; &lt;div class="hint-text"&gt;${w}</div>
+</div>
+<div style="display:flex;gap:6px;">
+<button class="btn btn-green btn-sm" onclick="state.g5Solved[${idx}]=true;saveAndBroadcast();"&gt;✓ صح&lt;/button&gt; &lt;button class="btn btn-ghost btn-sm" onclick="state.g5Solved[${idx}]=false;saveAndBroadcast();">↩</button>
+</div>
+</div>
+; }).join("")} &lt;/div&gt; : <div class="tv-notice"&gt;كلمات التمثيل مخفية عن شاشة TV حتى لا يراها الجمهور أو الممثل أثناء العرض.&lt;/div>}
+<button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="state.g5Solved=[false,false,false,false,false,false,false,false,false,false];resetTimer(60);">🔄 جولة جديدة (60ث)</button>
+</div>
+<div style="display:flex;justify-content:center;">
+${renderTimerWidget(false)} &lt;/div&gt; &lt;/div&gt;;
+}
+
+// GAME 6: الجو المستخبي
+else if (g.id === 6) {
+const item = BANK.g6[state.g6Idx % BANK.g6.length];
+bodyHtml = ${seeHost ? &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;الإجابة المستهدفة&lt;/div&gt; &lt;div class="secret-value"&gt;${item.target}</div>
+</div>
+: ""} &lt;div style="margin:12px 0;"&gt; ${item.clues.slice(0, state.g6CluesShown).map((c) => &lt;div class="rule-item"&gt;&lt;strong&gt;${c}</strong></div>
+).join("")} &lt;/div&gt; &lt;div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"&gt; &lt;button class="btn btn-cyan btn-sm" onclick="state.g6CluesShown=Math.min(item.clues.length,state.g6CluesShown+1);saveAndBroadcast();" ${state.g6CluesShown >= item.clues.length ? "disabled" : ""}>💡 كشف دليل إضافي</button>
+<button class="btn btn-gold btn-sm" onclick="state.g6Idx=(state.g6Idx+1)%BANK.g6.length;state.g6CluesShown=1;state.g6BuzzerTeam=null;saveAndBroadcast();">🎲 سؤال جديد</button>
+</div>
+<button class="buzzer-btn" onclick="pressBuzzerG6()">🚨 اضغط الجرس (BUZZER)</button>
+${state.g6BuzzerTeam ?<div class="secret-box" style="margin-top:12px;text-align:center;"><div class="secret-value" style="color:var(--gold);">🔔 ضغط الجرس أولاً: ${state.g6BuzzerTeam}&lt;/div&gt;&lt;/div> : ""}
+`;
+}
+
+// GAME 7: التخاطر
+else if (g.id === 7) {
+const item = BANK.g7[state.g7Idx % BANK.g7.length];
+bodyHtml = &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;نمط الجولة:${item.mode}</div>
+<div class="secret-value">{state.p1Name})</label>
+<input type="text" value="{state.p2Name})</label>
+<input type="text" value="{(state.g7Revealed || seeHost) ? &lt;div class="secret-box" style="margin-top:12px;"&gt; &lt;div class="secret-label"&gt;الإجابات المسجلة&lt;/div&gt; &lt;div style="font-weight:800;"&gt;${state.p1Name}: <span style="color:var(--cyan);">${state.g7AnsA || "—"}&lt;/span&gt; | ${state.p2Name}: <span style="color:var(--gold);">${state.g7AnsB || "—"}&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; : ""}
+`;
+}
+
+// GAME 8: وزّع يا ذيبان
+else if (g.id === 8) {
+const item = BANK.g8[state.g8Idx % BANK.g8.length];
+const used = state.g8Alloc.reduce((a, b) => a + b, 0);
+const rem = 10 - used;
+bodyHtml = &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;القروش المتبقية للتوزيع: &lt;span style="color:var(--gold);"&gt;${rem} من 10</span></div>
+<div class="secret-value">${item.question}&lt;/div&gt; &lt;/div&gt; &lt;div class="grid-3"&gt; ${item.options.map((opt, i) => {
+const isRight = i === item.correctIndex;
+return &lt;div class="hint-tile${state.g8Revealed && isRight ? "revealed" : ""}">
+<div class="hint-text">{state.g8Revealed && isRight ? "✅" : ""}</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;">
+<button class="btn btn-ghost btn-sm" onclick="adjCoinG8({state.g8Alloc[i]} قرش</span>
+<button class="btn btn-cyan btn-sm" onclick="adjCoinG8(${i},1)"&gt;+&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;;
+}).join("")}
+</div>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+<button class="btn btn-green btn-sm" onclick="state.g8Revealed=true;saveAndBroadcast();">🔓 كشف الإجابة الصحيحة</button>
+<button class="btn btn-gold btn-sm" onclick="state.g8Idx=(state.g8Idx+1)%BANK.g8.length;state.g8Alloc=[0,0,0,0,0,0,0];state.g8Revealed=false;saveAndBroadcast();">🎲 سؤال جديد</button>
+</div>
+`;
+}
+
+// GAME 9: عون أو فرعون
+else if (g.id === 9) {
+const item = BANK.g9[state.g9Idx % BANK.g9.length];
+bodyHtml = &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;سؤال التقدير الرقمي&lt;/div&gt; &lt;div class="secret-value"&gt;${item.question}</div>
+latex
+{seeHost ? `<div style="margin-top:8px;color:var(--green);font-weight:800;"&gt;الرقم الصحيح: 
+
+{item.answerNum}</div>: ""} &lt;/div&gt; &lt;div class="grid-3" style="margin-top:12px;"&gt; &lt;div&gt; &lt;label&gt;تقدير اللاعب الأول&lt;/label&gt; &lt;input type="number" value="${state.g9BaseNum}" oninput="state.g9BaseNum=this.value;saveAndBroadcast();" placeholder="مثال: 2005" />
+</div>
+<div>
+<label>قرار الزميل (تثبيت أو تعديل)</label>
+<select onchange="state.g9Decision=this.value;saveAndBroadcast();">
+<option ${state.g9Decision === "تثبيت" ? "selected" : ""}&gt;تثبيت&lt;/option&gt; &lt;option ${state.g9Decision === "تعديل" ? "selected" : ""}>تعديل</option>
+</select>
+</div>
+<div>
+<label>الرقم النهائي بعد التعديل (إن وُجد)</label>
+<input type="number" value="${state.g9FinalNum}" oninput="state.g9FinalNum=this.value;saveAndBroadcast();" placeholder="الرقم النهائي" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-primary btn-sm" onclick="state.g9Revealed=true;saveAndBroadcast();"&gt;🔓 كشف النتيجة والرقم الحقيقي&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g9Idx=(state.g9Idx+1)%BANK.g9.length;state.g9BaseNum='';state.g9FinalNum='';state.g9Revealed=false;saveAndBroadcast();"&gt;🎲 سؤال جديد&lt;/button&gt; &lt;/div&gt; ${state.g9Revealed ? &lt;div class="secret-box" style="margin-top:12px;"&gt; &lt;div class="secret-value"&gt;الرقم الصحيح:${item.answerNum} • القرار: {state.g9FinalNum || state.g9BaseNum || "—"}</div>
+</div>
+: ""};
+}
+
+// GAME 10: شخلل
+else if (g.id === 10) {
+const item = BANK.g10[state.g10Idx % BANK.g10.length];
+const coinsSum = state.g10Coins.reduce((a, b) => a + b, 0);
+bodyHtml = &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;سؤال قراءة الأفكار (4 عملات = 25% لكل عملة، المجموع الآن: ${coinsSum}/4)</div>
+<div class="secret-value">${item.question}&lt;/div&gt; &lt;/div&gt; &lt;div class="grid-2" style="margin-top:12px;"&gt; &lt;div&gt; &lt;label&gt;اختيار اللاعب الأساسي (سري حتى الكشف)&lt;/label&gt; &lt;select onchange="state.g10PickIdx=Number(this.value);saveAndBroadcast();"&gt; ${item.options.map((o, idx) => <option value="${idx}" {o}</option>).join("")} &lt;/select&gt; ${seeHost ? <div style="margin-top:8px;color:var(--cyan);font-weight:800;"&gt;اختيار اللاعب:${item.options[state.g10PickIdx]}</div>: ""} &lt;/div&gt; &lt;div&gt; &lt;label&gt;توزيع الشريك لـ 4 عملات (كل عملة = 25%)&lt;/label&gt; ${item.options.map((o, idx) => &lt;div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;background:var(--bg-card-2);padding:6px 10px;border-radius:10px;"&gt; &lt;span style="font-size:0.85rem;font-weight:700;"&gt;${o}</span>
+<div style="display:flex;align-items:center;gap:6px;">
+<button class="btn btn-ghost btn-sm" onclick="adjCoinG10({state.g10Coins[idx]} ({idx},1)">+</button>
+</div>
+</div>
+).join("")} &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-green btn-sm" onclick="state.g10Revealed=true;saveAndBroadcast();"&gt;🔓 كشف التطابق والنسبة&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g10Idx=(state.g10Idx+1)%BANK.g10.length;state.g10Coins=[0,0,0,0,0];state.g10Revealed=false;saveAndBroadcast();"&gt;🎲 سؤال جديد&lt;/button&gt; &lt;/div&gt; ${state.g10Revealed ? &lt;div class="secret-box" style="margin-top:12px;"&gt; &lt;div class="secret-value"&gt;الخيار الصحيح:${item.options[state.g10PickIdx]} • نسبة التوقع: ${state.g10Coins[state.g10PickIdx]*25}%&lt;/div&gt; &lt;/div&gt; : ""}
+`;
+}
+
+// GAME 11: بدون كلام (المخاطرة)
+else if (g.id === 11) {
+const item = BANK.g11[state.g11Idx % BANK.g11.length];
+const canSeeWord = seeHost || state.role === "p1" || state.role === "p2" || state.role === "p3" || state.role === "p4";
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;"&gt; &lt;button class="btn${!state.g11Risk ? "btn-cyan" : "btn-ghost"} btn-sm" onclick="state.g11Risk=false;resetTimer(45);">عادي (45ث • 1 نقطة)</button>
+<button class="btn {canSeeWord ? &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;الكلمة / العبارة (${item.category})</div>
+<div class="secret-value">${item.word}&lt;/div&gt; &lt;div style="margin-top:6px;font-size:0.82rem;color:var(--muted);"&gt;ملاحظة التمثيل: ${item.hint}</div>
+</div>
+:<div class="tv-notice">الكلمة مخفية عن شاشة العرض الرئيسية أثناء التمثيل الصامت.</div>} &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-green btn-sm" onclick="awardG11(1)"&gt;✓ فوز الفريق الأول (+${state.g11Risk?2:1})</button>
+<button class="btn btn-red btn-sm" onclick="awardG11(2)">✓ فوز الفريق الثاني (+{renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 12: مواقف وحيرة
+else if (g.id === 12) {
+const item = BANK.g12[state.g12Idx % BANK.g12.length];
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;موقف #${(state.g12Idx % BANK.g12.length) + 1} من ${BANK.g12.length}&lt;/div&gt; &lt;div class="secret-value"&gt;${item.situation}</div>
+<div style="margin-top:8px;font-size:0.82rem;color:var(--cyan);font-weight:700;">توجيه النقاش: ${item.note}&lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-green btn-sm" onclick="state.score1++;saveAndBroadcast();"&gt;+1 ${state.team1Name}</button>
+<button class="btn btn-red btn-sm" onclick="state.score2++;saveAndBroadcast();">+1 ${state.team2Name}&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g12Idx=(state.g12Idx+1)%BANK.g12.length;resetTimer(30);"&gt;🎲 موقف جديد&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; ${renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 13: أمثال وعادات سعودية
+else if (g.id === 13) {
+const item = BANK.g13[state.g13Idx % BANK.g13.length];
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;مثل أو عبارة شعبية #${(state.g13Idx % BANK.g13.length) + 1} من {item.proverb}»</div>
+latex
+{(state.g13ShowMeaning || seeHost) ? ` &lt;div style="margin-top:10px;color:var(--gold);font-weight:800;"&gt;المعنى: 
+
+{item.meaning}</div>
+:<div class="tv-notice" style="margin-top:10px;">اضغط «كشف المعنى» بعد محاولة الفريق شرح المثل.</div>} &lt;/div&gt; &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-primary btn-sm" onclick="state.g13ShowMeaning=!state.g13ShowMeaning;saveAndBroadcast();"&gt;🔓 كشف / إخفاء المعنى&lt;/button&gt; &lt;button class="btn btn-green btn-sm" onclick="state.score1++;saveAndBroadcast();"&gt;+1 ${state.team1Name}</button>
+<button class="btn btn-red btn-sm" onclick="state.score2++;saveAndBroadcast();">+1 ${state.team2Name}&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g13Idx=(state.g13Idx+1)%BANK.g13.length;state.g13ShowMeaning=false;resetTimer(30);"&gt;🎲 مثل جديد&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; ${renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 14: أكل ومطبخ ونكهات
+else if (g.id === 14) {
+const item = BANK.g14[state.g14Idx % BANK.g14.length];
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;سؤال أكل ومطبخ #${(state.g14Idx % BANK.g14.length) + 1} من {item.q}</div>
+latex
+{(state.g14ShowAns || seeHost) ? ` &lt;div style="margin-top:10px;color:var(--green);font-weight:800;"&gt;الإجابة: 
+
+{item.a}</div>
+: ""} &lt;/div&gt; &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-primary btn-sm" onclick="state.g14ShowAns=!state.g14ShowAns;saveAndBroadcast();"&gt;🔓 كشف / إخفاء الإجابة&lt;/button&gt; &lt;button class="btn btn-green btn-sm" onclick="state.score1++;saveAndBroadcast();"&gt;+1 ${state.team1Name}</button>
+<button class="btn btn-red btn-sm" onclick="state.score2++;saveAndBroadcast();">+1 ${state.team2Name}&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g14Idx=(state.g14Idx+1)%BANK.g14.length;state.g14ShowAns=false;resetTimer(30);"&gt;🎲 سؤال جديد&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; ${renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 15: علوم وغرائب الحياة
+else if (g.id === 15) {
+const item = BANK.g15[state.g15Idx % BANK.g15.length];
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;علوم وغرائب #${(state.g15Idx % BANK.g15.length) + 1} من {item.q}</div>
+latex
+{(state.g15ShowAns || seeHost) ? ` &lt;div style="margin-top:10px;color:var(--cyan);font-weight:800;"&gt;الإجابة: 
+
+{item.a}</div>
+: ""} &lt;/div&gt; &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-primary btn-sm" onclick="state.g15ShowAns=!state.g15ShowAns;saveAndBroadcast();"&gt;🔓 كشف / إخفاء الإجابة&lt;/button&gt; &lt;button class="btn btn-green btn-sm" onclick="state.score1++;saveAndBroadcast();"&gt;+1 ${state.team1Name}</button>
+<button class="btn btn-red btn-sm" onclick="state.score2++;saveAndBroadcast();">+1 ${state.team2Name}&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g15Idx=(state.g15Idx+1)%BANK.g15.length;state.g15ShowAns=false;resetTimer(30);"&gt;🎲 سؤال جديد&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; ${renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+// GAME 16: تحديات السرعة والمنطق
+else if (g.id === 16) {
+const item = BANK.g16[state.g16Idx % BANK.g16.length];
+bodyHtml = &lt;div class="grid-2"&gt; &lt;div&gt; &lt;div class="secret-box"&gt; &lt;div class="secret-label"&gt;سرعة ومنطق #${(state.g16Idx % BANK.g16.length) + 1} من {item.q}</div>
+latex
+{(state.g16ShowAns || seeHost) ? ` &lt;div style="margin-top:10px;color:var(--gold);font-weight:800;"&gt;الإجابة: 
+
+{item.a}</div>
+: ""} &lt;/div&gt; &lt;div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"&gt; &lt;button class="btn btn-primary btn-sm" onclick="state.g16ShowAns=!state.g16ShowAns;saveAndBroadcast();"&gt;🔓 كشف / إخفاء الإجابة&lt;/button&gt; &lt;button class="btn btn-green btn-sm" onclick="state.score1++;saveAndBroadcast();"&gt;+1 ${state.team1Name}</button>
+<button class="btn btn-red btn-sm" onclick="state.score2++;saveAndBroadcast();">+1 ${state.team2Name}&lt;/button&gt; &lt;button class="btn btn-gold btn-sm" onclick="state.g16Idx=(state.g16Idx+1)%BANK.g16.length;state.g16ShowAns=false;resetTimer(25);"&gt;🎲 تحدٍّ جديد&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;div style="display:flex;justify-content:center;"&gt; ${renderTimerWidget(false)}
+</div>
+</div>
+`;
+}
+
+stage.innerHTML = &lt;div class="card"&gt; &lt;div class="card-header"&gt; &lt;div&gt; &lt;div class="game-title"&gt;${g.name}</div>
+<div class="game-desc">{bodyHtml}
+</div>
+`;
+}
+
+// Game action helpers
+function openHintG2(idx) {
+if (!state.g2HintsOpen.includes(idx)) {
+state.g2HintsOpen.push(idx);
+state.g2Points = Math.max(0, state.g2Points - 10);
+saveAndBroadcast();
+}
+}
+
+function wrongGuessG2() {
+state.g2Wrong += 1;
+if (state.g2Wrong >= 3) {
+state.g2Points = 0;
+showToast("انتهت المحاولات الثلاث وخُسرت نقاط الجولة!");
+}
+saveAndBroadcast();
+}
+
+function nextG2() {
+state.g2Idx = (state.g2Idx + 1) % BANK.g2.length;
+state.g2Points = 70;
+state.g2Wrong = 0;
+state.g2HintsOpen = [];
+saveAndBroadcast();
+}
+
+function addClueG4() {
+const inp = document.getElementById("clueInputG4");
+if (!inp) return;
+const val = inp.value.trim();
+if (!val) return;
+state.g4Clues.push(val);
+inp.value = "";
+saveAndBroadcast();
+}
+
+function pressBuzzerG6() {
+if (state.g6BuzzerTeam) return;
+const who = state.role === "p3" || state.role === "p4" ? state.team2Name : state.team1Name;
+state.g6BuzzerTeam = who;
+saveAndBroadcast();
+showToast("🚨 الجرس: " + who);
+}
+
+function adjCoinG8(idx, delta) {
+const cur = state.g8Alloc[idx];
+const next = cur + delta;
+if (next < 0) return;
+const sumOthers = state.g8Alloc.reduce((a, b, i) => i === idx ? a : a + b, 0);
+if (sumOthers + next > 10) {
+showToast("الحد الأقصى للتوزيع هو 10 قروش");
+return;
+}
+state.g8Alloc[idx] = next;
+saveAndBroadcast();
+}
+
+function adjCoinG10(idx, delta) {
+const cur = state.g10Coins[idx];
+const next = cur + delta;
+if (next < 0) return;
+const sumOthers = state.g10Coins.reduce((a, b, i) => i === idx ? a : a + b, 0);
+if (sumOthers + next > 4) {
+showToast("الحد الأقصى 4 عملات (100%)");
+return;
+}
+state.g10Coins[idx] = next;
+saveAndBroadcast();
+}
+
+function awardG11(teamNum) {
+const pts = state.g11Risk ? 2 : 1;
+if (teamNum === 1) state.score1 += pts;
+else state.score2 += pts;
+saveAndBroadcast();
+showToast(+${pts} نقطة للفريق ${teamNum === 1 ? state.team1Name : state.team2Name});
+}
+
+function renderAll() {
+renderHeaderAndScoreboard();
+renderGameStage();
+}
+
+// ==========================================
+// 5. MODALS & UI EVENTS
+// ==========================================
+function populateRulesModal() {
+document.getElementById("rulesContent").innerHTML = GAMES.map((g) => &lt;div class="rule-item"&gt; &lt;strong&gt;${g.name}</strong>
+<div style="font-size:0.88rem;color:var(--text);">${g.rule}&lt;/div&gt; &lt;/div&gt;).join("");
+}
+
+function syncLobbyInputs() {
+document.getElementById("inputHostName").value = state.hostName;
+document.getElementById("inputRoomCode").value = state.roomCode;
+document.getElementById("inputTeam1Name").value = state.team1Name;
+document.getElementById("inputTeam2Name").value = state.team2Name;
+document.getElementById("inputP1Name").value = state.p1Name;
+document.getElementById("inputP2Name").value = state.p2Name;
+document.getElementById("inputP3Name").value = state.p3Name;
+document.getElementById("inputP4Name").value = state.p4Name;
+document.getElementById("selectDeviceRole").value = state.role;
+}
+
+document.getElementById("s1Plus").onclick = () => { state.score1 += 1; saveAndBroadcast(); };
+document.getElementById("s1Minus").onclick = () => { state.score1 -= 1; saveAndBroadcast(); };
+document.getElementById("s2Plus").onclick = () => { state.score2 += 1; saveAndBroadcast(); };
+document.getElementById("s2Minus").onclick = () => { state.score2 -= 1; saveAndBroadcast(); };
+
+document.getElementById("btnToggleHostPeek").onclick = () => {
+state.hostPeek = !state.hostPeek;
+saveAndBroadcast();
+};
+
+document.querySelectorAll(".role-switcher button[data-role]").forEach((btn) => {
+btn.onclick = () => {
+state.role = btn.getAttribute("data-role");
+saveAndBroadcast();
+};
+});
+
+document.getElementById("roomCodePill").onclick = () => {
+navigator.clipboard?.writeText(state.roomCode);
+showToast("تم نسخ كود الغرفة: " + state.roomCode);
+};
+
+document.getElementById("btnOpenLobby").onclick = () => {
+syncLobbyInputs();
+document.getElementById("lobbyModal").classList.add("open");
+};
+document.getElementById("closeLobbyModal").onclick = () => {
+document.getElementById("lobbyModal").classList.remove("open");
+};
+
+document.getElementById("btnOpenRules").onclick = () => {
+populateRulesModal();
+document.getElementById("rulesModal").classList.add("open");
+};
+document.getElementById("closeRulesModal").onclick = () => {
+document.getElementById("rulesModal").classList.remove("open");
+};
+
+document.getElementById("btnRandomCode").onclick = () => {
+const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let code = "";
+for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+document.getElementById("inputRoomCode").value = code;
+};
+
+document.getElementById("btnSaveRoom").onclick = () => {
+state.hostName = document.getElementById("inputHostName").value.trim() || "أبو عمر";
+state.roomCode = (document.getElementById("inputRoomCode").value.trim().toUpperCase() || "MK26").slice(0, 6);
+state.team1Name = document.getElementById("inputTeam1Name").value.trim() || "فريق الديرة";
+state.team2Name = document.getElementById("inputTeam2Name").value.trim() || "فريق حبشتكات";
+state.p1Name = document.getElementById("inputP1Name").value.trim() || "مكسيكي";
+state.p2Name = document.getElementById("inputP2Name").value.trim() || "عزيز";
+state.p3Name = document.getElementById("inputP3Name").value.trim() || "عادل";
+state.p4Name = document.getElementById("inputP4Name").value.trim() || "كعيب";
+state.role = document.getElementById("selectDeviceRole").value;
+document.getElementById("lobbyModal").classList.remove("open");
+saveAndBroadcast();
+showToast("تم حفظ إعدادات الغرفة والدور");
+};
+
+document.getElementById("btnCopyInvite").onclick = () => {
+const code = (document.getElementById("inputRoomCode").value.trim().toUpperCase() || state.roomCode);
+const url = new URL(window.location.href);
+url.searchParams.set("room", code);
+navigator.clipboard?.writeText(url.toString());
+showToast("تم نسخ رابط الغرفة: " + code);
+};
+
+document.getElementById("btnConnectFirebase").onclick = () => {
+const txt = document.getElementById("firebaseConfigInput").value.trim();
+if (!txt) return showToast("الصق firebaseConfig أولاً");
+connectFirebase(txt);
+};
+
+document.getElementById("btnDisconnectFirebase").onclick = () => {
+disconnectFirebase();
+};
+
+// Init
+loadInitialState();
+renderAll();
+</script>
 </body>
 </html>
