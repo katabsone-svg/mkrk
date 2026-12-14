@@ -327,10 +327,10 @@
     }
 
     .quick-visual-box svg {
-      width: 132px;
-      height: 132px;
-      border-radius: 24px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      width: 148px;
+      height: 148px;
+      border-radius: 28px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
     }
 
     .hints-grid {
@@ -603,83 +603,104 @@
     const db = getFirestore(app);
 
     const GAMES = [
-      { id: 1, name: "1. الأسماء السريعة", rule: "50 واجهة وشعاراً في 40 ثانية؛ التخطي (باس) يجمّد 3 ثوانٍ قبل الانتقال للعنصر التالي." },
+      { id: 1, name: "1. الأسماء السريعة", rule: "أيقونات وواجهات فعلية لتطبيقات وأدوات في 40 ثانية؛ التخطي (باس) يجمّد 3 ثوانٍ." },
       { id: 2, name: "2. اقشط واخسر", rule: "رصيد الجولة 70 نقطة؛ فتح كل تلميح يخصم 10 نقاط مع 3 محاولات تخمين كحد أقصى." },
-      { id: 3, name: "3. ورّط خويك", rule: "مزايدة على عدد العناصر المطلوبة في 30 ثانية؛ أعلى رقم يلتزم بإتمام التحدي." },
+      { id: 3, name: "3. ورّط خويك", rule: "مزايدة متبادلة بين الطرفين على عدد العناصر؛ الأعلى يلتزم بالتنفيذ في 30 ثانية." },
       { id: 4, name: "4. الشفرة", rule: "تلميح من كلمة واحدة فقط في 30 ثانية لاكتشاف الكلمة السرية." },
       { id: 5, name: "5. الأوسكاري", rule: "60 ثانية لشرح 5 كلمات تمثيلاً بدون كلام مع التخطي والعودة للكلمات المؤجلة." },
-      { id: 6, name: "6. الجو المستخبي", rule: "أدلة متتالية تقود للهدف؛ أول من يضغط الجرس يجاوب." },
+      { id: 6, name: "6. الجو المستخبي", rule: "أدلة متدرجة تقود للهدف؛ أول من يضغط الجرس يجاوب." },
       { id: 7, name: "7. التخاطر", rule: "جولات تشابه (معي) وجولات اختلاف (ضدي)؛ تُكتب الإجابات وتُكشف معاً." },
       { id: 8, name: "8. وزّع يا ذيبان", rule: "توزيع 10 قروش على 7 خيارات وتُحتسب قروش الخيار الصحيح فقط." },
       { id: 9, name: "9. عون أو فرعون", rule: "تقدير رقمي ثم تثبيت أو تعديل لاكتشاف الأقرب للرقم الصحيح." },
-      { id: 10, name: "10. شخلل", rule: "سؤال من 5 خيارات؛ يختار لاعب خياراً ويوزع شريكه 4 عملات (25% لكل عملة)." },
+      { id: 10, name: "10. شخلل", rule: "اللاعب الأول يوزع 4 نقاط على الخيارات، ثم اللاعب الثاني يتوقع وش حط ويخمن على تخمينه." },
       { id: 11, name: "11. بدون كلام (المخاطرة)", rule: "تمثيل صامت بنقطة أو مخاطرة 20 ثانية بنقطتين." }
     ];
 
-    function makeIconSvg(bg, fg, mark, kind = "badge") {
-      if (kind === "play") {
-        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="${bg}"/><polygon points="44,34 86,60 44,86" fill="${fg}"/></svg>`;
+    function realAppArt(type, c1, c2, text) {
+      if (type === "whatsapp") {
+        return `<svg viewBox="0 0 140 140"><defs><linearGradient id="waG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#25d366"/><stop offset="100%" stop-color="#075e54"/></linearGradient></defs><rect width="140" height="140" rx="32" fill="url(#waG)"/><circle cx="70" cy="68" r="36" fill="#fff"/><polygon points="42,96 52,74 66,88" fill="#fff"/><path d="M56 54c2-4 6-4 8 0l4 8c1 2 0 5-2 6l-3 3c3 6 8 11 14 14l3-3c2-2 5-3 7-2l8 4c4 2 4 6 0 8-6 6-17 5-29-7s-13-23-7-29z" fill="#075e54"/></svg>`;
       }
-      if (kind === "chat") {
-        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="${bg}"/><path d="M26 32h68v44H52l-18 14V76H26z" fill="${fg}"/><circle cx="44" cy="54" r="5" fill="${bg}"/><circle cx="60" cy="54" r="5" fill="${bg}"/><circle cx="76" cy="54" r="5" fill="${bg}"/></svg>`;
+      if (type === "youtube") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#18181b"/><rect x="20" y="36" width="100" height="68" rx="18" fill="#ff0000"/><polygon points="60,54 84,70 60,86" fill="#fff"/></svg>`;
       }
-      if (kind === "cam") {
-        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="${bg}"/><rect x="26" y="26" width="68" height="68" rx="18" fill="none" stroke="${fg}" stroke-width="8"/><circle cx="60" cy="60" r="16" fill="none" stroke="${fg}" stroke-width="8"/><circle cx="80" cy="39" r="5" fill="${fg}"/></svg>`;
+      if (type === "instagram") {
+        return `<svg viewBox="0 0 140 140"><defs><linearGradient id="igG" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><rect width="140" height="140" rx="32" fill="url(#igG)"/><rect x="30" y="30" width="80" height="80" rx="22" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="70" r="19" fill="none" stroke="#fff" stroke-width="8"/><circle cx="91" cy="49" r="6" fill="#fff"/></svg>`;
       }
-      return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="${bg}"/><text x="60" y="70" text-anchor="middle" font-size="30" font-weight="900" fill="${fg}">${mark}</text></svg>`;
+      if (type === "snapchat") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#fffc00"/><path d="M70 30c-16 0-25 11-25 25 0 5 1 9 2 12-3 2-8 2-11 4-2 1-2 4 1 6 4 2 9 3 10 6-2 7-9 14-18 17-2 1-2 4 1 5 7 2 14 1 20 5 4 3 7 6 12 6s8-3 12-6c6-4 13-3 20-5 3-1 3-4 1-5-9-3-16-10-18-17 1-3 6-4 10-6 3-2 3-5 1-6-3-2-8-2-11-4 1-3 2-7 2-12 0-14-9-25-25-25z" fill="#fff" stroke="#111" stroke-width="4"/></svg>`;
+      }
+      if (type === "tiktok") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#09090b"/><path d="M78 32h12c2 10 9 17 19 18v12c-8 0-15-3-21-7v29c0 15-12 26-27 26s-26-11-26-26 11-26 26-26c2 0 5 0 7 1v13c-2-1-4-1-7-1-8 0-14 6-14 13s6 14 14 14 14-6 14-14V32z" fill="#ff0050"/><path d="M74 28h12c2 10 9 17 19 18v12c-8 0-15-3-21-7v29c0 15-12 26-27 26s-26-11-26-26 11-26 26-26c2 0 5 0 7 1v13c-2-1-4-1-7-1-8 0-14 6-14 13s6 14 14 14 14-6 14-14V28z" fill="#00f2ea" opacity="0.85"/></svg>`;
+      }
+      if (type === "discord") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#5865f2"/><rect x="30" y="42" width="80" height="56" rx="22" fill="#fff"/><circle cx="55" cy="70" r="8" fill="#5865f2"/><circle cx="85" cy="70" r="8" fill="#5865f2"/></svg>`;
+      }
+      if (type === "spotify") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#121212"/><circle cx="70" cy="70" r="42" fill="#1ed760"/><path d="M46 58c17-5 36-4 50 4" stroke="#121212" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M50 72c14-4 30-3 42 3" stroke="#121212" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M54 85c11-3 23-2 32 3" stroke="#121212" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
+      }
+      if (type === "netflix") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#141414"/><path d="M44 30h14l22 56V30h16v80H82L60 54v56H44V30z" fill="#e50914"/></svg>`;
+      }
+      if (type === "telegram") {
+        return `<svg viewBox="0 0 140 140"><defs><linearGradient id="tgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#37aee2"/><stop offset="100%" stop-color="#1e96c8"/></linearGradient></defs><rect width="140" height="140" rx="32" fill="url(#tgG)"/><polygon points="28,70 108,36 92,102 68,82 54,94" fill="#fff"/></svg>`;
+      }
+      if (type === "x") {
+        return `<svg viewBox="0 0 140 140"><rect width="140" height="140" rx="32" fill="#09090b"/><path d="M36 36h18l20 28 23-28h13L83 72l29 38H94L72 80 46 110H33l32-38L36 36z" fill="#fff"/></svg>`;
+      }
+      return `<svg viewBox="0 0 140 140"><defs><linearGradient id="g${text.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="140" height="140" rx="32" fill="url(#g${text.length})"/><circle cx="70" cy="64" r="34" fill="rgba(255,255,255,0.16)"/><text x="70" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">${text}</text><rect x="34" y="106" width="72" height="8" rx="4" fill="rgba(255,255,255,0.45)"/></svg>`;
     }
 
     const G1_ITEMS = [
-      { label: "واتساب", svg: makeIconSvg("#128c7e", "#fff", "WA", "chat") },
-      { label: "يوتيوب", svg: makeIconSvg("#dc2626", "#fff", "YT", "play") },
-      { label: "إنستغرام", svg: makeIconSvg("#be185d", "#fff", "IG", "cam") },
-      { label: "سناب شات", svg: makeIconSvg("#facc15", "#111827", "SC") },
-      { label: "تيك توك", svg: makeIconSvg("#0f172a", "#22d3ee", "TT") },
-      { label: "إكس (تويتر)", svg: makeIconSvg("#09090b", "#ffffff", "𝕏") },
-      { label: "نتفليكس", svg: makeIconSvg("#7f1d1d", "#ef4444", "N") },
-      { label: "سبوتيفاي", svg: makeIconSvg("#14532d", "#4ade80", "SP") },
-      { label: "ديسكورد", svg: makeIconSvg("#312e81", "#a5b4fc", "DC") },
-      { label: "تيليجرام", svg: makeIconSvg("#0369a1", "#e0f2fe", "TG") },
-      { label: "أمازون", svg: makeIconSvg("#1e293b", "#f59e0b", "a") },
-      { label: "نون", svg: makeIconSvg("#eab308", "#111827", "noon") },
-      { label: "جاهز", svg: makeIconSvg("#7c2d12", "#fdba74", "JZ") },
-      { label: "هنقرستيشن", svg: makeIconSvg("#ea580c", "#fff7ed", "HS") },
-      { label: "مرسول", svg: makeIconSvg("#0284c7", "#f0f9ff", "MR") },
-      { label: "أوبر", svg: makeIconSvg("#111827", "#ffffff", "UBER") },
-      { label: "كريم", svg: makeIconSvg("#065f46", "#6ee7b7", "CR") },
-      { label: "البيك", svg: makeIconSvg("#991b1b", "#fde047", "ALBAIK") },
-      { label: "ماكدونالدز", svg: makeIconSvg("#450a0a", "#facc15", "M") },
-      { label: "ستاربكس", svg: makeIconSvg("#14532d", "#ffffff", "★") },
-      { label: "بلايستيشن", svg: makeIconSvg("#1d4ed8", "#ffffff", "PS") },
-      { label: "إكس بوكس", svg: makeIconSvg("#15803d", "#dcfce7", "XBOX") },
-      { label: "ستيم", svg: makeIconSvg("#1e293b", "#38bdf8", "STEAM") },
-      { label: "فورتنايت", svg: makeIconSvg("#4c1d95", "#e9d5ff", "FN") },
-      { label: "ببجي موبايل", svg: makeIconSvg("#78350f", "#fde68a", "PUBG") },
-      { label: "ماينكرافت", svg: makeIconSvg("#365314", "#ecfccb", "MC") },
-      { label: "روبلوكس", svg: makeIconSvg("#18181b", "#f4f4f5", "RBLX") },
-      { label: "إلكترونيك آرتس", svg: makeIconSvg("#09090b", "#f97316", "EA") },
-      { label: "أبل", svg: makeIconSvg("#18181b", "#ffffff", "") },
-      { label: "جوجل", svg: makeIconSvg("#1e3a8a", "#93c5fd", "G") },
-      { label: "مايكروسوفت", svg: makeIconSvg("#0f172a", "#38bdf8", "MS") },
-      { label: "سامسونج", svg: makeIconSvg("#172554", "#60a5fa", "S") },
-      { label: "شاهد", svg: makeIconSvg("#064e3b", "#34d399", "SHAHID") },
-      { label: "أوسن", svg: makeIconSvg("#311042", "#f0abfc", "OSN") },
-      { label: "بين إن سبورتس", svg: makeIconSvg("#4a044e", "#e879f9", "beIN") },
-      { label: "توكلنا", svg: makeIconSvg("#0f766e", "#99f6e4", "T") },
-      { label: "أبشر", svg: makeIconSvg("#14532d", "#86efac", "AB") },
-      { label: "الراجحي", svg: makeIconSvg("#1e1b4b", "#c4b5fd", "ARB") },
-      { label: "إس تي سي", svg: makeIconSvg("#3b0764", "#d8b4fe", "stc") },
-      { label: "موبايلي", svg: makeIconSvg("#0c4a6e", "#7dd3fc", "MBL") },
-      { label: "زين", svg: makeIconSvg("#831843", "#f9a8d4", "ZAIN") },
-      { label: "تويتش", svg: makeIconSvg("#4c1d95", "#c4b5fd", "TV") },
-      { label: "كيك", svg: makeIconSvg("#052e16", "#4ade80", "KICK") },
-      { label: "بينترست", svg: makeIconSvg("#881337", "#fda4af", "P") },
-      { label: "لينكدإن", svg: makeIconSvg("#0c4a6e", "#bae6fd", "in") },
-      { label: "ريديت", svg: makeIconSvg("#7c2d12", "#fed7aa", "r/") },
-      { label: "زوم", svg: makeIconSvg("#1d4ed8", "#dbeafe", "ZOOM") },
-      { label: "كانفا", svg: makeIconSvg("#0e7490", "#cffafe", "Canva") },
-      { label: "شات جي بي تي", svg: makeIconSvg("#064e3b", "#a7f3d0", "AI") },
-      { label: "دومينوز بيتزا", svg: makeIconSvg("#7f1d1d", "#93c5fd", "DPZ") }
+      { label: "واتساب", svg: realAppArt("whatsapp") },
+      { label: "يوتيوب", svg: realAppArt("youtube") },
+      { label: "إنستغرام", svg: realAppArt("instagram") },
+      { label: "سناب شات", svg: realAppArt("snapchat") },
+      { label: "تيك توك", svg: realAppArt("tiktok") },
+      { label: "إكس (تويتر)", svg: realAppArt("x") },
+      { label: "نتفليكس", svg: realAppArt("netflix") },
+      { label: "سبوتيفاي", svg: realAppArt("spotify") },
+      { label: "ديسكورد", svg: realAppArt("discord") },
+      { label: "تيليجرام", svg: realAppArt("telegram") },
+      { label: "أمازون", svg: realAppArt("badge", "#1e293b", "#f59e0b", "amazon") },
+      { label: "نون", svg: realAppArt("badge", "#ca8a04", "#facc15", "noon") },
+      { label: "جاهز", svg: realAppArt("badge", "#9a3412", "#f97316", "جاهز") },
+      { label: "هنقرستيشن", svg: realAppArt("badge", "#c2410c", "#fb923c", "Hunger") },
+      { label: "مرسول", svg: realAppArt("badge", "#0369a1", "#38bdf8", "مرسول") },
+      { label: "أوبر", svg: realAppArt("badge", "#111827", "#374151", "UBER") },
+      { label: "كريم", svg: realAppArt("badge", "#047857", "#10b981", "Careem") },
+      { label: "البيك", svg: realAppArt("badge", "#991b1b", "#dc2626", "ALBAIK") },
+      { label: "ماكدونالدز", svg: realAppArt("badge", "#7f1d1d", "#b91c1c", "McD") },
+      { label: "ستاربكس", svg: realAppArt("badge", "#065f46", "#059669", "SBUX") },
+      { label: "بلايستيشن", svg: realAppArt("badge", "#1e40af", "#2563eb", "PS") },
+      { label: "إكس بوكس", svg: realAppArt("badge", "#166534", "#16a34a", "XBOX") },
+      { label: "ستيم", svg: realAppArt("badge", "#0f172a", "#1e293b", "STEAM") },
+      { label: "فورتنايت", svg: realAppArt("badge", "#4c1d95", "#6d28d9", "FN") },
+      { label: "ببجي موبايل", svg: realAppArt("badge", "#78350f", "#b45309", "PUBG") },
+      { label: "ماينكرافت", svg: realAppArt("badge", "#365314", "#4d7c0f", "MC") },
+      { label: "روبلوكس", svg: realAppArt("badge", "#18181b", "#3f3f46", "RBLX") },
+      { label: "جوجل مابس", svg: realAppArt("badge", "#1d4ed8", "#16a34a", "MAPS") },
+      { label: "جوجل كروم", svg: realAppArt("badge", "#dc2626", "#eab308", "CHROME") },
+      { label: "أبل ميوزك", svg: realAppArt("badge", "#be123c", "#f43f5e", "MUSIC") },
+      { label: "شاهد", svg: realAppArt("badge", "#064e3b", "#10b981", "SHAHID") },
+      { label: "أوسن+", svg: realAppArt("badge", "#3b0764", "#7e22ce", "OSN+") },
+      { label: "بين إن سبورتس", svg: realAppArt("badge", "#4a044e", "#86198f", "beIN") },
+      { label: "توكلنا", svg: realAppArt("badge", "#0f766e", "#14b8a6", "توكلنا") },
+      { label: "أبشر", svg: realAppArt("badge", "#14532d", "#22c55e", "أبشر") },
+      { label: "الراجحي", svg: realAppArt("badge", "#1e1b4b", "#3730a3", "الراجحي") },
+      { label: "إس تي سي", svg: realAppArt("badge", "#3b0764", "#581c87", "stc") },
+      { label: "موبايلي", svg: realAppArt("badge", "#075985", "#0284c7", "Mobily") },
+      { label: "زين", svg: realAppArt("badge", "#831843", "#db2777", "Zain") },
+      { label: "تويتش", svg: realAppArt("badge", "#4c1d95", "#7c3aed", "TWITCH") },
+      { label: "كيك", svg: realAppArt("badge", "#052e16", "#16a34a", "KICK") },
+      { label: "بينترست", svg: realAppArt("badge", "#881337", "#e11d48", "Pin") },
+      { label: "لينكدإن", svg: realAppArt("badge", "#0c4a6e", "#0284c7", "in") },
+      { label: "ريديت", svg: realAppArt("badge", "#7c2d12", "#ea580c", "r/") },
+      { label: "زوم", svg: realAppArt("badge", "#1d4ed8", "#3b82f6", "ZOOM") },
+      { label: "كانفا", svg: realAppArt("badge", "#0e7490", "#06b6d4", "Canva") },
+      { label: "شات جي بي تي", svg: realAppArt("badge", "#064e3b", "#059669", "ChatGPT") },
+      { label: "دومينوز", svg: realAppArt("badge", "#1e3a8a", "#dc2626", "DOMINO") },
+      { label: "كيت كات", svg: realAppArt("badge", "#7f1d1d", "#991b1b", "KitKat") },
+      { label: "ريد بول", svg: realAppArt("badge", "#1e3a8a", "#dc2626", "BULL") }
     ];
 
     const G2_ITEMS = [
@@ -692,17 +713,7 @@
       ["عنصر كيميائي", "الذهب", ["رمزه الكيميائي Au", "لون أصفر لامع لا يصدأ", "يُقاس عياره بـ 24 و21", "معدن نفيس قديم", "يُستخدم في الحلي والسبائك", "اسمه بالإنجليزية Gold"]],
       ["قارة", "أفريقيا", ["ثاني أكبر قارة مساحة", "فيها الصحراء الكبرى ونهر النيل", "تضم 54 دولة معترفاً بها", "تقع جنوب أوروبا وغرب آسيا", "غنية بالحياة البرية", "تضم هرم الجيزة"]],
       ["رياضة جماعية", "كرة القدم", ["تُلعب بـ 11 لاعباً لكل فريق", "كأس العالم أشهر بطولاتها", "فيها ركلات جزاء وبطاقات", "الشوط الواحد 45 دقيقة", "تُقام على ملعب عشبي", "الأكثر شعبية عالمياً"]],
-      ["حيوان بحري", "الدلفين", ["من الثدييات البحرية الذكية", "يستخدم تحديد الموقع بالصدى", "يحب اللعب والقفز فوق الماء", "يتنفس الهواء عبر فتحة أعلى رأسه", "يعيش في مجموعات", "يُعرف بودّه مع البشر"]],
-      ["عاصمة عالمية", "طوكيو", ["عاصمة اليابان", "من أكبر المدن المأهولة عالمياً", "تجمع بين ناطحات السحاب والمعابد", "استضافت أولمبياد 2020", "تقع على خليج طوكيو", "تشتهر بالقطارات فائقة السرعة"]],
-      ["آلة موسيقية", "العود", ["آلة وترية عربية أصيلة", "صندوقها الصوتي كمثري الشكل", "ليس له دساتين على الرقبة", "يُعزف بالمضراب أو الريشة", "حاضر بقوة في الطرب العربي", "يضم عادة 5 إلى 6 أزواج أوتار"]],
-      ["اختراع تاريخي", "المطبعة", ["أحدثت ثورة في نشر الكتب", "يرتبط اسمها بيوهان جوتنبرج", "ظهرت في أوروبا في القرن 15", "سهّلت انتشار المعرفة والتعليم", "اعتمدت على الحروف المتحركة", "غيّرت شكل الإعلام والصحافة"]],
-      ["مادة دراسية", "الكيمياء", ["تدرس المادة وتفاعلاتها", "الجدول الدوري مرجعها الأساسي", "تتعامل مع الذرات والجزيئات", "تُجرى تجاربها في المختبر", "تربط بين الفيزياء والأحياء", "فيها أحماض وقواعد ومعادلات"]],
-      ["ظاهرة طبيعية", "قوس المطر", ["يظهر بعد المطر مع أشعة الشمس", "يتكوّن من انكسار الضوء وانعكاسه", "له سبعة ألوان متدرجة", "يأخذ شكل قوس في السماء", "الأحمر في طرفه والبنفسجي في الآخر", "يُسمى أحياناً قوس قزح"]],
-      ["مدينة سعودية", "العُلا", ["تقع شمال غرب السعودية", "تشتهر بالحِجر والآثار الصخرية", "فيها صخرة الفيل الشهيرة", "مقصد سياحي وثقافي عالمي", "تتميز بالجبال الرملية والواحات", "تستضيف فعاليات وحفلات موسمية"]],
-      ["جهاز إلكتروني", "الراوتر", ["يوزع الإنترنت داخل المنزل", "يدعم الاتصال اللاسلكي Wi-Fi", "يربط الأجهزة بالشبكة المحلية", "له منافذ إيثرنت ومؤشرات ضوئية", "يعمل غالباً مع مودم الشبكة", "ضروري لتشغيل الأجهزة الذكية"]],
-      ["كوكب قزم أو جرم سماوي", "القمر", ["التابع الطبيعي الوحيد للأرض", "له أطوار مثل الهلال والبدر", "يؤثر على المد والجزر", "هبط عليه رواد الفضاء عام 1969", "سطحه مليء بالفوهات", "ينعكس عليه ضوء الشمس"]],
-      ["أكلة شعبية", "الكبسة", ["طبق رئيسي بالأرز واللحم أو الدجاج", "تُطهى مع البهارات واللومي", "تُقدّم غالباً في صينية كبيرة", "من أشهر الأطباق في الخليج", "تُزيّن بالزبيب أو المكسرات", "تُؤكل غالباً على الغداء"]],
-      ["لغة برمجة", "بايثون", ["اسمها مستوحى من فرقة كوميدية", "تُعرف ببساطة قراءة كودها", "تُستخدم بقوة في الذكاء الاصطناعي", "لها مكتبات ضخمة للبيانات والويب", "تعتمد على المسافات البادئة", "ظهرت أول مرة مطلع التسعينيات"]]
+      ["حيوان بحري", "الدلفين", ["من الثدييات البحرية الذكية", "يستخدم تحديد الموقع بالصدى", "يحب اللعب والقفز فوق الماء", "يتنفس الهواء عبر فتحة أعلى رأسه", "يعيش في مجموعات", "يُعرف بودّه مع البشر"]]
     ];
 
     function build50ForGame(gId) {
@@ -714,13 +725,7 @@
           out.push({ num: n, label: item.label, svg: item.svg, answer: item.label });
         } else if (gId === 2) {
           const base = G2_ITEMS[i % G2_ITEMS.length];
-          const suffix = i >= G2_ITEMS.length ? ` (جولة ${Math.floor(i / G2_ITEMS.length) + 1})` : "";
-          out.push({
-            num: n,
-            cat: `${base[0]}${suffix}`,
-            answer: base[1],
-            hints: base[2]
-          });
+          out.push({ num: n, cat: base[0], answer: base[1], hints: base[2] });
         } else if (gId === 3) {
           const topics = [
             ["اذكر أكبر عدد من أندية الدوري السعودي", "الهلال، النصر، الاتحاد، الأهلي، الشباب، التعاون، الاتفاق، الفتح..."],
@@ -758,14 +763,14 @@
           out.push({ num: n, words: s, answer: s.join(" — ") });
         } else if (gId === 6) {
           const hidden = [
-            ["شيء يومي لا يستغني عنه أحد", ["يبدأ بحرف الميم من 3 حروف", "مهم جداً للاتصال والبحث", "يكون أحياناً بطيئاً أو مقطوعاً"], "النت"],
-            ["مكان يجمع الحماس والصياح", ["فيه خطوط ومرمى وعشب", "تُرفع فيه رايات وبطاقات", "يستضيف النهائيات الكبرى"], "الملعب"],
-            ["رحلة تطلع النفس من الروتين", ["فيها بر أو بحر أو سفر", "تحتاج عدة وتجهيز مسبق", "أجواؤها تبقى في الذاكرة"], "الكشتة"],
-            ["شخص يقلب مجرى الجولة", ["قراره في لحظة يفرق", "يضبط الوقت والعدالة", "يدير المشهد من البداية للنهاية"], "المضيف"],
-            ["لحظة حسم ما تحتمل التردد", ["الوقت يضغط والكل يترقب", "الخطأ فيها يكلف نقاطاً", "التركيز فيها يفرق"], "الثواني الأخيرة"]
+            ["شيء يومي لا يستغني عنه أحد", ["الدليل الأول: يبدأ بحرف الميم من 3 حروف", "الدليل الثاني: مهم جداً للاتصال والبحث والسوشال ميديا", "الدليل الثالث: يكون أحياناً بطيئاً أو مقطوعاً وقت الذروة"], "النت"],
+            ["مكان يجمع الحماس والصياح", ["الدليل الأول: فيه خطوط واضحة ومرمى وعشب", "الدليل الثاني: تُرفع فيه رايات وبطاقات وصفارات", "الدليل الثالث: يستضيف المباريات والنهائيات الكبرى"], "الملعب"],
+            ["طلعة تطلع النفس من الروتين", ["الدليل الأول: فيها بر أو بحر أو تغيير جو", "الدليل الثاني: تحتاج عدة وتجهيز وجلسة حلوة", "الدليل الثالث: سوالفها وأجواؤها تبقى في الذاكرة"], "الكشتة"],
+            ["شخص يقلب مجرى الجولة", ["الدليل الأول: قراره في لحظة يفرق مع الفرق", "الدليل الثاني: يضبط الوقت والعدالة والقوانين", "الدليل الثالث: يدير المشهد من البداية للنهاية"], "المضيف"],
+            ["لحظة حسم ما تحتمل التردد", ["الدليل الأول: الوقت يضغط والكل يترقب", "الدليل الثاني: الخطأ فيها يكلف نقاطاً ثمينة", "الدليل الثالث: التركيز فيها يفرق عن أي وقت ثاني"], "الثواني الأخيرة"]
           ];
           const h = hidden[i % hidden.length];
-          out.push({ num: n, target: `${h[0]} (${n})`, clues: h[1], answer: `${h[3]} (${h[0]})` });
+          out.push({ num: n, target: `${h[0]}`, clues: h[1], answer: `${h[3]} (${h[0]})` });
         } else if (gId === 7) {
           const qList = [
             "أكثر أكلة تخطر ببالك جوعان؟",
@@ -804,14 +809,14 @@
           out.push({ num: n, question: e[0], answerNum: e[1], answer: String(e[1]) });
         } else if (gId === 10) {
           const fiveQ = [
-            ["أي خيار تتوقع يختاره زميلك الآن؟", ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع", "الاختيار الخامس"]],
-            ["ما هو أنسب خيار للموقف الحالي؟", ["هجوم مباشر", "دفاع متوازن", "مفاجأة سريعة", "تأجيل للآخر", "مخاطرة محسوبة"]],
-            ["أي عنصر تختاره لو معك خيار واحد فقط؟", ["السرعة", "الدقة", "الذكاء", "الهدوء", "الحظ"]],
-            ["ما هو الخيار الأفضل للجولة؟", ["الخيار A", "الخيار B", "الخيار C", "الخيار D", "الخيار E"]],
-            ["أي خيار تتفقون عليه بأسرع وقت؟", ["الأول", "الثاني", "الثالث", "الرابع", "الخامس"]]
+            ["لو بتختار بداية الهجمة في الجيم، وش تختار؟", ["الضغط العالي من البداية", "اللعب الآمن والانتظار", "المخاطرة السريعة", "تغيير الخطة فجأة", "ترك المبادرة للخصم"]],
+            ["في جلسة ألعاب مع أخوياك، وش أكثر شي يضمن الفوز؟", ["التفاهم السريع", "التركيز العالي", "استغلال أخطاء الخصم", "الهدوء وقت الضغط", "الحظ والسرعة"]],
+            ["لو معك 4 نقاط تبي توزّعها على أسلوب اللعب، وش تركز عليه؟", ["الهجوم المباشر", "الدفاع المحكم", "المرتدات السريعة", "السيطرة على الوسط", "المفاجأة"]],
+            ["في جولة حاسمة، وش الخيار الأكثر منطقية؟", ["التمسك بالخطة المتفق عليها", "رفع الإيقاع فوراً", "لعب مضمون بدون أخطاء", "مباغتة الخصم", "تأجيل الحسم للنهاية"]],
+            ["لو خيروك بين 5 خيارات لإنهاء الجولة، وش تختار؟", ["حسم مبكر", "ضغط متواصل", "رد فعل سريع", "لعب جماعي منسق", "خطة بديلة جاهزة"]]
           ];
           const fq = fiveQ[i % fiveQ.length];
-          out.push({ num: n, question: fq[0], options: fq[1], answer: "تُحسب نسبة العملات الموضوعة على الخيار المطابق" });
+          out.push({ num: n, question: fq[0], options: fq[1], answer: "تُحسب نقاط اللاعب الثاني حسب مطابقته لتوزيع صاحبه" });
         } else {
           const acts = [
             "إطفاء حريق مفاجئ",
@@ -821,7 +826,7 @@
             "صياد يرمي سنارة وينتظر سمكة"
           ];
           const act = acts[i % acts.length];
-          out.push({ num: n, word: `${act} #${n}`, category: "تمثيل بدون كلام", hint: `وضّح الحركة بوضوح بدون صوت`, answer: `${act} #${n}` });
+          out.push({ num: n, word: `${act} #${n}`, category: "تمثيل بدون كلام", hint: "وضّح الحركة بوضوح بدون صوت", answer: `${act} #${n}` });
         }
       }
       return out;
@@ -850,14 +855,17 @@
       frozenSeconds: 0,
       g1Count: 0,
       g2Points: 70, g2Wrong: 0, g2HintsOpen: [],
-      g3Bid: 5, g3DoneCount: 0,
+      g3Bid1: 3, g3Bid2: 3, g3Leader: "متعادل", g3DoneCount: 0,
       g4Clues: [],
       g5Solved: [false, false, false, false, false],
       g6CluesShown: 1, g6BuzzerTeam: null,
       g7AnsA: "", g7AnsB: "",
       g8Alloc: [0, 0, 0, 0, 0, 0, 0],
       g9BaseNum: "", g9FinalNum: "", g9Decision: "تثبيت",
-      g10PickIdx: 0, g10Coins: [0, 0, 0, 0, 0],
+      g10Coins1: [0, 0, 0, 0, 0],
+      g10Coins2: [0, 0, 0, 0, 0],
+      g10Guess1: 0,
+      g10Guess2: 0,
       g11Risk: false
     };
 
@@ -905,7 +913,9 @@
           g2Points: state.g2Points,
           g2Wrong: state.g2Wrong,
           g2HintsOpen: state.g2HintsOpen,
-          g3Bid: state.g3Bid,
+          g3Bid1: state.g3Bid1,
+          g3Bid2: state.g3Bid2,
+          g3Leader: state.g3Leader,
           g3DoneCount: state.g3DoneCount,
           g4Clues: state.g4Clues,
           g5Solved: state.g5Solved,
@@ -917,8 +927,10 @@
           g9BaseNum: state.g9BaseNum,
           g9FinalNum: state.g9FinalNum,
           g9Decision: state.g9Decision,
-          g10PickIdx: state.g10PickIdx,
-          g10Coins: state.g10Coins,
+          g10Coins1: state.g10Coins1,
+          g10Coins2: state.g10Coins2,
+          g10Guess1: state.g10Guess1,
+          g10Guess2: state.g10Guess2,
           g11Risk: state.g11Risk
         }, { merge: true });
         document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
@@ -1039,10 +1051,14 @@
         timerSeconds: defaultSecondsForGame(id),
         g1Count: 0,
         g2Points: 70, g2Wrong: 0, g2HintsOpen: [],
-        g3DoneCount: 0,
+        g3Bid1: 3, g3Bid2: 3, g3Leader: "متعادل", g3DoneCount: 0,
         g4Clues: [],
         g5Solved: [false, false, false, false, false],
-        g6CluesShown: 1, g6BuzzerTeam: null
+        g6CluesShown: 1, g6BuzzerTeam: null,
+        g10Coins1: [0, 0, 0, 0, 0],
+        g10Coins2: [0, 0, 0, 0, 0],
+        g10Guess1: 0,
+        g10Guess2: 0
       });
     }
 
@@ -1055,10 +1071,14 @@
         revealAnswer: false,
         frozenSeconds: 0,
         g2Points: 70, g2Wrong: 0, g2HintsOpen: [],
-        g3DoneCount: 0,
+        g3Bid1: 3, g3Bid2: 3, g3Leader: "متعادل", g3DoneCount: 0,
         g4Clues: [],
         g5Solved: [false, false, false, false, false],
-        g6CluesShown: 1, g6BuzzerTeam: null
+        g6CluesShown: 1, g6BuzzerTeam: null,
+        g10Coins1: [0, 0, 0, 0, 0],
+        g10Coins2: [0, 0, 0, 0, 0],
+        g10Guess1: 0,
+        g10Guess2: 0
       });
     }
 
@@ -1118,7 +1138,7 @@
             <div>
               <div class="quick-visual-box">
                 ${q.svg}
-                ${seeHost ? `<div style="font-weight:900;color:var(--cyan);font-size:1.15rem;">الاسم: ${q.label}</div>` : `<div class="tv-notice">ما اسم التطبيق / البراند / اللعبة في الواجهة؟</div>`}
+                ${seeHost ? `<div style="font-weight:900;color:var(--cyan);font-size:1.15rem;">${q.label}</div>` : `<div class="tv-notice">وش اسم التطبيق أو الأداة الظاهرة؟</div>`}
               </div>
               <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
                 <span class="pill">العدّاد: <strong style="color:var(--green);">${state.g1Count}</strong></span>
@@ -1152,17 +1172,28 @@
           </div>
         `;
       } else if (g.id === 3) {
+        const highBid = Math.max(state.g3Bid1, state.g3Bid2);
         bodyHtml = `
           <div class="grid-2">
             <div>
               <div class="secret-box"><div class="secret-value">${q.prompt}</div></div>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div class="hint-tile">
+                  <div class="hint-num">${state.team1Name}</div>
+                  <div class="hint-text" style="color:var(--team1);font-size:1.3rem;">${state.g3Bid1}</div>
+                  ${isHost() ? `<button class="btn btn-cyan btn-sm" style="margin-top:8px;" onclick="bidTeamG3(1)">زايد (+1)</button>` : ""}
+                </div>
+                <div class="hint-tile">
+                  <div class="hint-num">${state.team2Name}</div>
+                  <div class="hint-text" style="color:var(--team2);font-size:1.3rem;">${state.g3Bid2}</div>
+                  ${isHost() ? `<button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="bidTeamG3(2)">زايد (+1)</button>` : ""}
+                </div>
+              </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-                <span class="pill">المزايدة: <strong style="color:var(--gold);">${state.g3Bid}</strong></span>
+                <span class="pill">الالتزام الحالي: <strong style="color:var(--gold);">${highBid}</strong></span>
+                <span class="pill">صاحب أعلى مزايدة: <strong style="color:var(--cyan);">${state.g3Leader}</strong></span>
                 <span class="pill">المنجز: <strong style="color:var(--green);">${state.g3DoneCount}</strong></span>
-                ${isHost() ? `
-                  <button class="btn btn-gold btn-sm" onclick="pushRoomState({ g3Bid: state.g3Bid + 1 })">+1 مزايدة</button>
-                  <button class="btn btn-green btn-sm" onclick="pushRoomState({ g3DoneCount: state.g3DoneCount + 1 })">+1 منجز</button>
-                ` : ""}
+                ${isHost() ? `<button class="btn btn-green btn-sm" onclick="pushRoomState({ g3DoneCount: state.g3DoneCount + 1 })">+1 منجز</button>` : ""}
               </div>
             </div>
             <div style="display:flex;justify-content:center;">${renderTimerWidget(false)}</div>
@@ -1207,7 +1238,12 @@
           <div style="margin-bottom:12px;">
             ${q.clues.slice(0, state.g6CluesShown).map((c) => `<div class="rule-item"><strong>${c}</strong></div>`).join("")}
           </div>
-          ${isHost() ? `<button class="btn btn-cyan btn-sm" style="margin-bottom:12px;" onclick="pushRoomState({ g6CluesShown: Math.min(q.clues.length, state.g6CluesShown + 1) })">كشف دليل إضافي</button>` : ""}
+          ${isHost() ? `
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+              <button class="btn btn-cyan btn-sm" onclick="pushRoomState({ g6CluesShown: Math.min(q.clues.length, state.g6CluesShown + 1) })" ${state.g6CluesShown >= q.clues.length ? "disabled" : ""}>كشف دليل إضافي</button>
+              <span class="pill">الأدلة الظاهرة: ${state.g6CluesShown} / ${q.clues.length}</span>
+            </div>
+          ` : ""}
           <button class="buzzer-btn" onclick="pressBuzzerG6()">🚨 اضغط الجرس</button>
           ${state.g6BuzzerTeam ? `<div class="secret-box" style="margin-top:12px;text-align:center;"><div class="secret-value">🔔 ضغط الجرس: ${state.g6BuzzerTeam}</div></div>` : ""}
         `;
@@ -1246,27 +1282,49 @@
           </div>
         `;
       } else if (g.id === 10) {
-        const sum4 = state.g10Coins.reduce((a, b) => a + b, 0);
+        const rem1 = 4 - state.g10Coins1.reduce((a, b) => a + b, 0);
+        const rem2 = 4 - state.g10Coins2.reduce((a, b) => a + b, 0);
         bodyHtml = `
-          <div class="secret-box"><div class="secret-label">الأسهم الموزعة: ${sum4} / 4 (25% لكل سهم)</div><div class="secret-value">${q.question}</div></div>
+          <div class="secret-box"><div class="secret-value">${q.question}</div></div>
           <div class="grid-2">
-            <div>
-              <label>اختيار اللاعب الأول</label>
-              <select onchange="pushRoomState({ g10PickIdx: Number(this.value) })">
-                ${q.options.map((o, idx) => `<option value="${idx}" ${state.g10PickIdx === idx ? "selected" : ""}>${o}</option>`).join("")}
-              </select>
-            </div>
-            <div>
+            <div class="hint-tile" style="text-align:right;">
+              <div class="hint-num">الخطوة 1: توزيع نقاط ${state.p1Name} (${state.team1Name}) — متبقي: ${rem1}</div>
               ${q.options.map((o, idx) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;background:var(--bg-card-2);padding:6px 10px;border-radius:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:var(--bg-card);padding:6px 10px;border-radius:10px;">
                   <span>${o}</span>
                   <div style="display:flex;gap:6px;align-items:center;">
-                    <button class="btn btn-ghost btn-sm" onclick="adjCoinG10(${idx}, -1)">-</button>
-                    <strong>${state.g10Coins[idx]} (${state.g10Coins[idx] * 25}%)</strong>
-                    <button class="btn btn-cyan btn-sm" onclick="adjCoinG10(${idx}, 1)">+</button>
+                    <button class="btn btn-ghost btn-sm" onclick="adjCoinsG10(1, ${idx}, -1)">-</button>
+                    <strong>${state.g10Coins1[idx]}</strong>
+                    <button class="btn btn-cyan btn-sm" onclick="adjCoinsG10(1, ${idx}, 1)">+</button>
                   </div>
                 </div>
               `).join("")}
+              <div style="margin-top:10px;">
+                <label>الخطوة 2: تخمين ${state.p2Name} على توزيع ${state.p1Name}</label>
+                <select onchange="pushRoomState({ g10Guess1: Number(this.value) })">
+                  ${q.options.map((o, idx) => `<option value="${idx}" ${state.g10Guess1 === idx ? "selected" : ""}>${o} (نقاط ${state.p1Name}: ${state.g10Coins1[idx]})</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div class="hint-tile" style="text-align:right;">
+              <div class="hint-num">الخطوة 1: توزيع نقاط ${state.p3Name} (${state.team2Name}) — متبقي: ${rem2}</div>
+              ${q.options.map((o, idx) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:var(--bg-card);padding:6px 10px;border-radius:10px;">
+                  <span>${o}</span>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <button class="btn btn-ghost btn-sm" onclick="adjCoinsG10(2, ${idx}, -1)">-</button>
+                    <strong>${state.g10Coins2[idx]}</strong>
+                    <button class="btn btn-cyan btn-sm" onclick="adjCoinsG10(2, ${idx}, 1)">+</button>
+                  </div>
+                </div>
+              `).join("")}
+              <div style="margin-top:10px;">
+                <label>الخطوة 2: تخمين ${state.p4Name} على توزيع ${state.p3Name}</label>
+                <select onchange="pushRoomState({ g10Guess2: Number(this.value) })">
+                  ${q.options.map((o, idx) => `<option value="${idx}" ${state.g10Guess2 === idx ? "selected" : ""}>${o} (نقاط ${state.p3Name}: ${state.g10Coins2[idx]})</option>`).join("")}
+                </select>
+              </div>
             </div>
           </div>
         `;
@@ -1329,6 +1387,17 @@
       pushRoomState({ g2Wrong: nextW, g2Points: nextW >= 3 ? 0 : state.g2Points });
     };
 
+    window.bidTeamG3 = (teamNum) => {
+      if (!isHost()) return;
+      if (teamNum === 1) {
+        const next1 = Math.max(state.g3Bid1 + 1, state.g3Bid2 + 1);
+        pushRoomState({ g3Bid1: next1, g3Leader: state.team1Name });
+      } else {
+        const next2 = Math.max(state.g3Bid2 + 1, state.g3Bid1 + 1);
+        pushRoomState({ g3Bid2: next2, g3Leader: state.team2Name });
+      }
+    };
+
     window.addClueG4 = () => {
       const inp = document.getElementById("clueInputG4");
       const val = (inp?.value || "").trim();
@@ -1360,14 +1429,15 @@
       pushRoomState({ g8Alloc: copy });
     };
 
-    window.adjCoinG10 = (idx, delta) => {
-      const next = state.g10Coins[idx] + delta;
+    window.adjCoinsG10 = (teamNum, idx, delta) => {
+      const arr = teamNum === 1 ? [...state.g10Coins1] : [...state.g10Coins2];
+      const next = arr[idx] + delta;
       if (next < 0) return;
-      const sumOthers = state.g10Coins.reduce((a, b, i) => (i === idx ? a : a + b), 0);
+      const sumOthers = arr.reduce((a, b, i) => (i === idx ? a : a + b), 0);
       if (sumOthers + next > 4) return;
-      const copy = [...state.g10Coins];
-      copy[idx] = next;
-      pushRoomState({ g10Coins: copy });
+      arr[idx] = next;
+      if (teamNum === 1) pushRoomState({ g10Coins1: arr });
+      else pushRoomState({ g10Coins2: arr });
     };
 
     window.setRisk11 = (flag) => {
