@@ -177,19 +177,39 @@
       border: 1px solid rgba(168, 85, 247, 0.4);
     }
 
-    .role-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 16, 28, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 10px 14px;
+    .join-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px;
       margin-bottom: 16px;
     }
 
-    .role-switcher-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 780px) {
+      .join-grid { grid-template-columns: 1fr; }
+    }
+
+    .player-stage-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .player-stage-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
 
     .games-strip {
       display: flex;
@@ -457,15 +477,28 @@
       </div>
     </header>
 
-    <div class="role-switcher">
-      <span class="role-switcher-label">تبديل الدور على هذا الجهاز:</span>
-      <button class="btn btn-sm btn-primary" data-role="host">🎙️ المضيف (أبو عمر)</button>
-      <button class="btn btn-sm btn-ghost" data-role="tv">📺 شاشة العرض (TV)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p1">🔵 لاعب 1 (مكسيكي)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p2">🔵 لاعب 2 (عزيز)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p3">🔴 لاعب 3 (عادل)</button>
-      <button class="btn btn-sm btn-ghost" data-role="p4">🔴 لاعب 4 (كعيب)</button>
-    </div>
+    <section class="join-card" id="entryBar">
+      <div class="join-grid">
+        <div>
+          <label>اسمك للدخول إلى الغرفة</label>
+          <input type="text" id="quickJoinName" placeholder="اكتب اسمك..." />
+        </div>
+        <div>
+          <label>اختر مكانك في الجلسة</label>
+          <select id="quickJoinSlot">
+            <option value="host">🎙️ المضيف (تحكم كامل باللعبة والأسئلة)</option>
+            <option value="tv">📺 شاشة العرض (TV)</option>
+            <option value="p1">🔵 مقعد لاعب 1 — الفريق الأول</option>
+            <option value="p2">🔵 مقعد لاعب 2 — الفريق الأول</option>
+            <option value="p3">🔴 مقعد لاعب 3 — الفريق الثاني</option>
+            <option value="p4">🔴 مقعد لاعب 4 — الفريق الثاني</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="btnQuickJoin">دخول بالاسم</button>
+        </div>
+      </div>
+    </section>
 
     <section class="scoreboard">
       <div class="team-box t1">
@@ -555,16 +588,22 @@
         </div>
       </div>
 
-      <div style="margin-top:14px;">
-        <label>دور هذا الجهاز في الغرفة</label>
-        <select id="selectDeviceRole">
-          <option value="host">المضيف (تحكم كامل، مؤقتات، كشف إجابات، نقاط)</option>
-          <option value="tv">الشاشة الرئيسية (عرض مرئي بدون حرق الإجابات السرية)</option>
-          <option value="p1">لاعب 1 — الفريق الأول</option>
-          <option value="p2">لاعب 2 — الفريق الأول</option>
-          <option value="p3">لاعب 3 — الفريق الثاني</option>
-          <option value="p4">لاعب 4 — الفريق الثاني</option>
-        </select>
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <label>اسمك الحالي</label>
+          <input type="text" id="inputMyDisplayName" placeholder="اكتب اسمك..." />
+        </div>
+        <div>
+          <label>مقعدك في الغرفة</label>
+          <select id="selectDeviceRole">
+            <option value="host">المضيف (تحكم كامل، مؤقتات، كشف إجابات، نقاط)</option>
+            <option value="tv">الشاشة الرئيسية (عرض مرئي بدون حرق الإجابات السرية)</option>
+            <option value="p1">لاعب 1 — الفريق الأول</option>
+            <option value="p2">لاعب 2 — الفريق الأول</option>
+            <option value="p3">لاعب 3 — الفريق الثاني</option>
+            <option value="p4">لاعب 4 — الفريق الثاني</option>
+          </select>
+        </div>
       </div>
 
       <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap;">
@@ -810,7 +849,8 @@
 
     let state = {
       roomCode: "MK26",
-      role: "host",
+      role: "p1",
+      myName: "مكسيكي",
       hostPeek: false,
       hostName: "أبو عمر",
       team1Name: "فريق الديرة",
@@ -946,14 +986,23 @@
       showToast._t = setTimeout(() => { box.style.display = "none"; }, 2200);
     }
 
+    function isPlayerRole() {
+      return ["p1", "p2", "p3", "p4"].includes(state.role);
+    }
+
+    function getPlayerIndex(role = state.role) {
+      return { p1: 0, p2: 1, p3: 2, p4: 3 }[role] ?? -1;
+    }
+
     function getRoleLabel(role) {
+      const display = (state.myName || "").trim();
       const map = {
-        host: `المضيف (${state.hostName})`,
-        tv: "الشاشة الرئيسية (TV)",
-        p1: `${state.p1Name} — ${state.team1Name}`,
-        p2: `${state.p2Name} — ${state.team1Name}`,
-        p3: `${state.p3Name} — ${state.team2Name}`,
-        p4: `${state.p4Name} — ${state.team2Name}`
+        host: `المضيف (${display || state.hostName})`,
+        tv: `شاشة العرض (${display || "TV"})`,
+        p1: `${display || state.p1Name} — ${state.team1Name}`,
+        p2: `${display || state.p2Name} — ${state.team1Name}`,
+        p3: `${display || state.p3Name} — ${state.team2Name}`,
+        p4: `${display || state.p4Name} — ${state.team2Name}`
       };
       return map[role] || role;
     }
@@ -1082,12 +1131,13 @@
       });
 
       const peekBtn = document.getElementById("btnToggleHostPeek");
+      peekBtn.style.display = isHost() ? "inline-flex" : "none";
       peekBtn.textContent = state.hostPeek ? "👁️ كشف الهوست: ظاهر" : "👁️ كشف الهوست: مخفي";
 
-      document.querySelectorAll(".role-switcher button[data-role]").forEach((btn) => {
-        const r = btn.getAttribute("data-role");
-        btn.className = "btn btn-sm " + (state.role === r ? "btn-primary" : "btn-ghost");
-      });
+      const qName = document.getElementById("quickJoinName");
+      const qSlot = document.getElementById("quickJoinSlot");
+      if (qName && document.activeElement !== qName) qName.value = state.myName;
+      if (qSlot && document.activeElement !== qSlot) qSlot.value = state.role;
 
       const strip = document.getElementById("gamesStrip");
       strip.innerHTML = GAMES.map((g) => `
@@ -1103,6 +1153,7 @@
       const q = list[Math.max(0, Math.min(list.length - 1, state.qIndex))];
       const stage = document.getElementById("mainStage");
       const seeHost = canSeeHostSecrets();
+      const pIdx = getPlayerIndex();
 
       const hostToolbar = isHost() ? `
         <div class="host-toolbar">
@@ -1112,7 +1163,7 @@
           <button class="btn btn-green btn-sm" onclick="pushRoomState({ revealAnswer: true })">كشف الإجابة</button>
           <button class="btn btn-ghost btn-sm" onclick="pushRoomState({ revealAnswer: false })">إخفاء الإجابة</button>
         </div>
-      ` : `<div style="margin-bottom:10px;"><span class="pill">سؤال ${q.num} من ${list.length}</span></div>`;
+      ` : `<div style="margin-bottom:10px;"><span class="pill">سؤال ${q.num} من ${list.length}</span> • <span class="pill">بإدارة المضيف: ${state.hostName}</span></div>`;
 
       let bodyHtml = "";
 
@@ -1147,7 +1198,7 @@
             ${q.hints.map((h, idx) => {
               const opened = state.g2HintsOpen.includes(idx);
               return `
-                <div class="hint-tile ${opened ? "revealed" : ""}" onclick="openHintG2(${idx})">
+                <div class="hint-tile ${opened ? "revealed" : ""}" ${isHost() ? `onclick="openHintG2(${idx})"` : ""}>
                   <div class="hint-num">تلميح #${idx + 1} (-10)</div>
                   <div class="hint-text">${opened ? h : "اضغط لفتح التلميح"}</div>
                 </div>
@@ -1185,14 +1236,17 @@
         `;
       } else if (g.id === 4) {
         const canSeeSecret = seeHost || state.role === "p1" || state.role === "p3";
+        const canSendClue = isHost() || state.role === "p1" || state.role === "p3";
         bodyHtml = `
           <div class="grid-2">
             <div>
               ${canSeeSecret ? `<div class="secret-box"><div class="secret-label">الشفرة السرية</div><div class="secret-value">${q.secret}</div></div>` : `<div class="tv-notice">الشفرة مخفية عن هذا الدور</div>`}
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <input type="text" id="clueInputG4" placeholder="اكتب تلميحاً من كلمة واحدة..." />
-                <button class="btn btn-primary btn-sm" onclick="addClueG4()">إرسال</button>
-              </div>
+              ${canSendClue ? `
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <input type="text" id="clueInputG4" placeholder="اكتب تلميحاً من كلمة واحدة..." />
+                  <button class="btn btn-primary btn-sm" onclick="addClueG4()">إرسال</button>
+                </div>
+              ` : `<div class="tv-notice" style="margin-top:10px;">إرسال التلميحات متاح للمعطي أو المضيف فقط</div>`}
               <div class="chips-list">${state.g4Clues.map((c, i) => `<span class="tag-item">#${i + 1} ${c}</span>`).join("")}</div>
             </div>
             <div style="display:flex;justify-content:center;">${renderTimerWidget(false)}</div>
@@ -1232,15 +1286,26 @@
           ${state.g6BuzzerTeam ? `<div class="secret-box" style="margin-top:12px;text-align:center;"><div class="secret-value">🔔 ضغط الجرس: ${state.g6BuzzerTeam}</div></div>` : ""}
         `;
       } else if (g.id === 7) {
+        const canEditA = isHost() || state.role === "p1" || state.role === "p2";
+        const canEditB = isHost() || state.role === "p3" || state.role === "p4";
         bodyHtml = `
           <div class="secret-box"><div class="secret-label">${q.mode}</div><div class="secret-value">${q.question}</div></div>
           <div class="grid-2">
-            <div><label>إجابة 1</label><input type="text" value="${state.g7AnsA}" oninput="pushRoomState({ g7AnsA: this.value })" /></div>
-            <div><label>إجابة 2</label><input type="text" value="${state.g7AnsB}" oninput="pushRoomState({ g7AnsB: this.value })" /></div>
+            <div class="player-stage-card">
+              <div class="player-stage-title">واجهة ${state.team1Name} (${state.p1Name} • ${state.p2Name})</div>
+              <label>إجابة ${state.team1Name}</label>
+              <input type="text" value="${state.g7AnsA}" ${canEditA ? `oninput="pushRoomState({ g7AnsA: this.value })"` : "disabled"} placeholder="${canEditA ? "اكتب إجابة فريقك..." : "إجابة خاصة بـ " + state.team1Name}" />
+            </div>
+            <div class="player-stage-card">
+              <div class="player-stage-title">واجهة ${state.team2Name} (${state.p3Name} • ${state.p4Name})</div>
+              <label>إجابة ${state.team2Name}</label>
+              <input type="text" value="${state.g7AnsB}" ${canEditB ? `oninput="pushRoomState({ g7AnsB: this.value })"` : "disabled"} placeholder="${canEditB ? "اكتب إجابة فريقك..." : "إجابة خاصة بـ " + state.team2Name}" />
+            </div>
           </div>
         `;
       } else if (g.id === 8) {
         const rem = 10 - state.g8Alloc.reduce((a, b) => a + b, 0);
+        const canAlloc8 = isHost() || isPlayerRole();
         bodyHtml = `
           <div class="secret-box"><div class="secret-label">المتبقي: ${rem} قروش</div><div class="secret-value">${q.question}</div></div>
           <div class="grid-3">
@@ -1248,63 +1313,69 @@
               <div class="hint-tile ${state.revealAnswer && i === q.correctIndex ? "revealed" : ""}">
                 <div class="hint-text">${opt}</div>
                 <div style="display:flex;justify-content:center;gap:8px;margin-top:8px;">
-                  <button class="btn btn-ghost btn-sm" onclick="adjCoinG8(${i}, -1)">-</button>
+                  ${canAlloc8 ? `<button class="btn btn-ghost btn-sm" onclick="adjCoinG8(${i}, -1)">-</button>` : ""}
                   <span class="pill">${state.g8Alloc[i]}</span>
-                  <button class="btn btn-cyan btn-sm" onclick="adjCoinG8(${i}, 1)">+</button>
+                  ${canAlloc8 ? `<button class="btn btn-cyan btn-sm" onclick="adjCoinG8(${i}, 1)">+</button>` : ""}
                 </div>
               </div>
             `).join("")}
           </div>
         `;
       } else if (g.id === 9) {
+        const canEdit9 = isHost() || isPlayerRole();
         bodyHtml = `
           <div class="secret-box"><div class="secret-value">${q.question}</div></div>
           <div class="grid-3">
-            <div><label>الرقم المبدئي</label><input type="number" value="${state.g9BaseNum}" oninput="pushRoomState({ g9BaseNum: this.value })" /></div>
-            <div><label>القرار</label><select onchange="pushRoomState({ g9Decision: this.value })"><option ${state.g9Decision === "تثبيت" ? "selected" : ""}>تثبيت</option><option ${state.g9Decision === "تعديل" ? "selected" : ""}>تعديل</option></select></div>
-            <div><label>الرقم النهائي</label><input type="number" value="${state.g9FinalNum}" oninput="pushRoomState({ g9FinalNum: this.value })" /></div>
+            <div><label>الرقم المبدئي</label><input type="number" value="${state.g9BaseNum}" ${canEdit9 ? `oninput="pushRoomState({ g9BaseNum: this.value })"` : "disabled"} /></div>
+            <div><label>القرار</label><select ${canEdit9 ? `onchange="pushRoomState({ g9Decision: this.value })"` : "disabled"}><option ${state.g9Decision === "تثبيت" ? "selected" : ""}>تثبيت</option><option ${state.g9Decision === "تعديل" ? "selected" : ""}>تعديل</option></select></div>
+            <div><label>الرقم النهائي</label><input type="number" value="${state.g9FinalNum}" ${canEdit9 ? `oninput="pushRoomState({ g9FinalNum: this.value })"` : "disabled"} /></div>
           </div>
         `;
       } else if (g.id === 10) {
         const playersMeta = [
-          { idx: 0, name: state.p1Name, mateName: state.p2Name, team: state.team1Name },
-          { idx: 1, name: state.p2Name, mateName: state.p1Name, team: state.team1Name },
-          { idx: 2, name: state.p3Name, mateName: state.p4Name, team: state.team2Name },
-          { idx: 3, name: state.p4Name, mateName: state.p3Name, team: state.team2Name }
+          { idx: 0, roleKey: "p1", mateRoleKey: "p2", name: state.p1Name, mateName: state.p2Name, team: state.team1Name },
+          { idx: 1, roleKey: "p2", mateRoleKey: "p1", name: state.p2Name, mateName: state.p1Name, team: state.team1Name },
+          { idx: 2, roleKey: "p3", mateRoleKey: "p4", name: state.p3Name, mateName: state.p4Name, team: state.team2Name },
+          { idx: 3, roleKey: "p4", mateRoleKey: "p3", name: state.p4Name, mateName: state.p3Name, team: state.team2Name }
         ];
+
+        const visiblePlayers = isHost() || state.role === "tv"
+          ? playersMeta
+          : playersMeta.filter((pm) => pm.idx === pIdx);
 
         bodyHtml = `
           <div class="secret-box"><div class="secret-value">${q.question}</div></div>
           <div class="grid-2">
-            ${playersMeta.map((pm) => {
+            ${visiblePlayers.map((pm) => {
               const pCoins = state.g10Coins[pm.idx] || [0, 0, 0, 0, 0];
               const rem = 4 - pCoins.reduce((a, b) => a + b, 0);
               const myPick = state.g10Pick[pm.idx] || 0;
               const guessOnMe = state.g10MateGuess[pm.idx] || 0;
+              const canEditOwnBox = isHost() || state.role === pm.roleKey;
               return `
-                <div class="hint-tile" style="text-align:right;">
-                  <div class="hint-num">${pm.name} (${pm.team}) — متبقي للتوزيع: ${rem} من 4</div>
+                <div class="player-stage-card" style="text-align:right;">
+                  <div class="player-stage-title">${pm.name} (${pm.team}) — متبقي للتوزيع: ${rem} من 4</div>
                   ${q.options.map((opt, oIdx) => `
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;background:var(--bg-card);padding:6px 10px;border-radius:10px;">
                       <span>${opt}</span>
                       <div style="display:flex;gap:6px;align-items:center;">
-                        <button class="btn btn-ghost btn-sm" onclick="adjCoinsG10(${pm.idx}, ${oIdx}, -1)">-</button>
+                        ${canEditOwnBox ? `<button class="btn btn-ghost btn-sm" onclick="adjCoinsG10(${pm.idx}, ${oIdx}, -1)">-</button>` : ""}
                         <strong>${pCoins[oIdx]}</strong>
-                        <button class="btn btn-cyan btn-sm" onclick="adjCoinsG10(${pm.idx}, ${oIdx}, 1)">+</button>
+                        ${canEditOwnBox ? `<button class="btn btn-cyan btn-sm" onclick="adjCoinsG10(${pm.idx}, ${oIdx}, 1)">+</button>` : ""}
                       </div>
                     </div>
                   `).join("")}
 
                   <div style="margin-top:10px;">
                     <label>اختيار ${pm.name} الأساسي</label>
-                    <select onchange="setPickG10(${pm.idx}, Number(this.value))">
+                    <select ${canEditOwnBox ? `onchange="setPickG10(${pm.idx}, Number(this.value))"` : "disabled"}>
                       ${q.options.map((opt, oIdx) => `<option value="${oIdx}" ${myPick === oIdx ? "selected" : ""}>${opt}</option>`).join("")}
                     </select>
                   </div>
 
                   <div style="margin-top:8px;">
                     <label>توقع ${pm.mateName} لخيار ${pm.name}</label>
-                    <select onchange="setMateGuessG10(${pm.idx}, Number(this.value))">
+                    <select ${canEditOwnBox ? `onchange="setMateGuessG10(${pm.idx}, Number(this.value))"` : "disabled"}>
                       ${q.options.map((opt, oIdx) => `<option value="${oIdx}" ${guessOnMe === oIdx ? "selected" : ""}>${opt}</option>`).join("")}
                     </select>
                   </div>
@@ -1384,6 +1455,7 @@
     };
 
     window.addClueG4 = () => {
+      if (!isHost() && state.role !== "p1" && state.role !== "p3") return;
       const inp = document.getElementById("clueInputG4");
       const val = (inp?.value || "").trim();
       if (!val) return;
@@ -1405,6 +1477,7 @@
     };
 
     window.adjCoinG8 = (idx, delta) => {
+      if (!isHost() && !isPlayerRole()) return;
       const next = state.g8Alloc[idx] + delta;
       if (next < 0) return;
       const sumOthers = state.g8Alloc.reduce((a, b, i) => (i === idx ? a : a + b), 0);
@@ -1414,7 +1487,13 @@
       pushRoomState({ g8Alloc: copy });
     };
 
+    function canControlPlayerIndex(playerIdx) {
+      if (isHost()) return true;
+      return getPlayerIndex() === playerIdx;
+    }
+
     window.adjCoinsG10 = (playerIdx, optIdx, delta) => {
+      if (!canControlPlayerIndex(playerIdx)) return;
       const allCoins = state.g10Coins.map((row) => [...row]);
       const row = allCoins[playerIdx];
       const next = row[optIdx] + delta;
@@ -1426,12 +1505,14 @@
     };
 
     window.setPickG10 = (playerIdx, val) => {
+      if (!canControlPlayerIndex(playerIdx)) return;
       const copy = [...state.g10Pick];
       copy[playerIdx] = val;
       pushRoomState({ g10Pick: copy });
     };
 
     window.setMateGuessG10 = (playerIdx, val) => {
+      if (!canControlPlayerIndex(playerIdx)) return;
       const copy = [...state.g10MateGuess];
       copy[playerIdx] = val;
       pushRoomState({ g10MateGuess: copy });
@@ -1458,12 +1539,31 @@
       renderAll();
     };
 
-    document.querySelectorAll(".role-switcher button[data-role]").forEach((btn) => {
-      btn.onclick = () => {
-        state.role = btn.getAttribute("data-role");
+    function applyPlayerNameToSlot(nameVal, roleVal) {
+      const cleanName = (nameVal || "").trim();
+      state.myName = cleanName;
+      state.role = roleVal;
+      const patch = {};
+      if (cleanName) {
+        if (roleVal === "host") patch.hostName = cleanName;
+        else if (roleVal === "p1") patch.p1Name = cleanName;
+        else if (roleVal === "p2") patch.p2Name = cleanName;
+        else if (roleVal === "p3") patch.p3Name = cleanName;
+        else if (roleVal === "p4") patch.p4Name = cleanName;
+      }
+      if (Object.keys(patch).length > 0) {
+        pushRoomState(patch);
+      } else {
         renderAll();
-      };
-    });
+      }
+    }
+
+    document.getElementById("btnQuickJoin").onclick = () => {
+      const nameVal = document.getElementById("quickJoinName").value;
+      const slotVal = document.getElementById("quickJoinSlot").value;
+      applyPlayerNameToSlot(nameVal, slotVal);
+      showToast("تم الدخول باسم: " + (nameVal.trim() || getRoleLabel(slotVal)));
+    };
 
     document.getElementById("roomCodePill").onclick = () => {
       navigator.clipboard?.writeText(state.roomCode);
@@ -1479,6 +1579,7 @@
       document.getElementById("inputP2Name").value = state.p2Name;
       document.getElementById("inputP3Name").value = state.p3Name;
       document.getElementById("inputP4Name").value = state.p4Name;
+      document.getElementById("inputMyDisplayName").value = state.myName;
       document.getElementById("selectDeviceRole").value = state.role;
       document.getElementById("lobbyModal").classList.add("open");
     };
@@ -1504,6 +1605,7 @@
     document.getElementById("btnSaveRoom").onclick = () => {
       const nextCode = (document.getElementById("inputRoomCode").value.trim().toUpperCase() || "MK26").slice(0, 10);
       state.role = document.getElementById("selectDeviceRole").value;
+      state.myName = document.getElementById("inputMyDisplayName").value.trim();
       document.getElementById("lobbyModal").classList.remove("open");
       pushRoomState({
         roomCode: nextCode,
