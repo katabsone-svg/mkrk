@@ -847,10 +847,15 @@
 
     const BANK_50 = Object.fromEntries(GAMES.map((g) => [g.id, build50ForGame(g.id)]));
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialRoomCode = (urlParams.get("room") || "MK26").trim().toUpperCase().slice(0, 10) || "MK26";
+    const savedRole = sessionStorage.getItem("mkrk_role_" + initialRoomCode) || "host";
+    const savedName = sessionStorage.getItem("mkrk_name_" + initialRoomCode) || "";
+
     let state = {
-      roomCode: "MK26",
-      role: "p1",
-      myName: "مكسيكي",
+      roomCode: initialRoomCode,
+      role: savedRole,
+      myName: savedName,
       hostPeek: false,
       hostName: "أبو عمر",
       team1Name: "فريق الديرة",
@@ -906,76 +911,159 @@
       return 30;
     }
 
+    const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("mkrk_sync_channel") : null;
+    let isRemoteApplying = false;
+
+    function serializeRoomPayload() {
+      return {
+        roomCode: state.roomCode,
+        hostName: state.hostName,
+        team1Name: state.team1Name,
+        team2Name: state.team2Name,
+        p1Name: state.p1Name,
+        p2Name: state.p2Name,
+        p3Name: state.p3Name,
+        p4Name: state.p4Name,
+        score1: state.score1,
+        score2: state.score2,
+        activeGame: state.activeGame,
+        qIndex: state.qIndex,
+        revealAnswer: state.revealAnswer,
+        timerSeconds: state.timerSeconds,
+        timerRunning: state.timerRunning,
+        frozenSeconds: state.frozenSeconds,
+        g1Count: state.g1Count,
+        g2Points: state.g2Points,
+        g2Wrong: state.g2Wrong,
+        g2HintsOpen: state.g2HintsOpen,
+        g3Bid1: state.g3Bid1,
+        g3Bid2: state.g3Bid2,
+        g3Leader: state.g3Leader,
+        g3DoneCount: state.g3DoneCount,
+        g4Clues: state.g4Clues,
+        g5Solved: state.g5Solved,
+        g6CluesShown: state.g6CluesShown,
+        g6BuzzerTeam: state.g6BuzzerTeam,
+        g7AnsA: state.g7AnsA,
+        g7AnsB: state.g7AnsB,
+        g8Alloc: state.g8Alloc,
+        g9BaseNum: state.g9BaseNum,
+        g9FinalNum: state.g9FinalNum,
+        g9Decision: state.g9Decision,
+        g10Coins: state.g10Coins,
+        g10Pick: state.g10Pick,
+        g10MateGuess: state.g10MateGuess,
+        g11Risk: state.g11Risk,
+        _updatedAt: Date.now()
+      };
+    }
+
+    function applyIncomingRoomData(data) {
+      if (!data || typeof data !== "object") return;
+      if (data.roomCode && data.roomCode !== state.roomCode) return;
+      const keepRole = state.role;
+      const keepMyName = state.myName;
+      const keepPeek = state.hostPeek;
+      const prevGame = state.activeGame;
+      const prevTimerRunning = state.timerRunning;
+
+      isRemoteApplying = true;
+      state = {
+        ...state,
+        ...data,
+        activeGame: Number(data.activeGame) || state.activeGame,
+        qIndex: Number.isFinite(Number(data.qIndex)) ? Number(data.qIndex) : state.qIndex,
+        score1: Number.isFinite(Number(data.score1)) ? Number(data.score1) : state.score1,
+        score2: Number.isFinite(Number(data.score2)) ? Number(data.score2) : state.score2,
+        timerSeconds: Number.isFinite(Number(data.timerSeconds)) ? Number(data.timerSeconds) : state.timerSeconds,
+        g10Coins: Array.isArray(data.g10Coins) && data.g10Coins.length === 4 ? data.g10Coins : state.g10Coins,
+        g10Pick: Array.isArray(data.g10Pick) && data.g10Pick.length === 4 ? data.g10Pick : state.g10Pick,
+        g10MateGuess: Array.isArray(data.g10MateGuess) && data.g10MateGuess.length === 4 ? data.g10MateGuess : state.g10MateGuess,
+        role: keepRole,
+        myName: keepMyName,
+        hostPeek: keepPeek
+      };
+      isRemoteApplying = false;
+
+      if (!isHost()) {
+        if (localTimerId) {
+          clearInterval(localTimerId);
+          localTimerId = null;
+        }
+      } else if (state.timerRunning && !prevTimerRunning && !localTimerId) {
+        startTimer();
+      }
+
+      if (prevGame !== state.activeGame && !isHost()) {
+        const gObj = GAMES.find((x) => x.id === state.activeGame);
+        if (gObj) showToast("المضيف انتقل إلى: " + gObj.name);
+      }
+
+      renderAll();
+    }
+
     async function pushRoomState(patch = {}) {
       state = { ...state, ...patch };
+      sessionStorage.setItem("mkrk_role_" + state.roomCode, state.role);
+      sessionStorage.setItem("mkrk_name_" + state.roomCode, state.myName || "");
       renderAll();
+
+      const payload = serializeRoomPayload();
       try {
-        await setDoc(doc(db, "mkrk_rooms", state.roomCode), {
-          roomCode: state.roomCode,
-          hostName: state.hostName,
-          team1Name: state.team1Name,
-          team2Name: state.team2Name,
-          p1Name: state.p1Name,
-          p2Name: state.p2Name,
-          p3Name: state.p3Name,
-          p4Name: state.p4Name,
-          score1: state.score1,
-          score2: state.score2,
-          activeGame: state.activeGame,
-          qIndex: state.qIndex,
-          revealAnswer: state.revealAnswer,
-          timerSeconds: state.timerSeconds,
-          timerRunning: state.timerRunning,
-          frozenSeconds: state.frozenSeconds,
-          g1Count: state.g1Count,
-          g2Points: state.g2Points,
-          g2Wrong: state.g2Wrong,
-          g2HintsOpen: state.g2HintsOpen,
-          g3Bid1: state.g3Bid1,
-          g3Bid2: state.g3Bid2,
-          g3Leader: state.g3Leader,
-          g3DoneCount: state.g3DoneCount,
-          g4Clues: state.g4Clues,
-          g5Solved: state.g5Solved,
-          g6CluesShown: state.g6CluesShown,
-          g6BuzzerTeam: state.g6BuzzerTeam,
-          g7AnsA: state.g7AnsA,
-          g7AnsB: state.g7AnsB,
-          g8Alloc: state.g8Alloc,
-          g9BaseNum: state.g9BaseNum,
-          g9FinalNum: state.g9FinalNum,
-          g9Decision: state.g9Decision,
-          g10Coins: state.g10Coins,
-          g10Pick: state.g10Pick,
-          g10MateGuess: state.g10MateGuess,
-          g11Risk: state.g11Risk
-        }, { merge: true });
+        localStorage.setItem("mkrk_room_" + state.roomCode, JSON.stringify(payload));
+      } catch (_) {}
+      try {
+        roomChannel?.postMessage({ type: "room_state", roomCode: state.roomCode, data: payload });
+      } catch (_) {}
+
+      try {
+        await setDoc(doc(db, "mkrk_rooms", state.roomCode), payload, { merge: true });
         document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
       } catch (e) {
-        document.getElementById("syncBadge").textContent = "🟡 مزامنة محلية مؤقتة";
+        document.getElementById("syncBadge").textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
       }
     }
 
     function bindRoomSnapshot() {
       if (unsubFirestore) unsubFirestore();
-      unsubFirestore = onSnapshot(doc(db, "mkrk_rooms", state.roomCode), (snap) => {
-        if (snap.exists()) {
-          const keepRole = state.role;
-          const keepPeek = state.hostPeek;
-          const data = snap.data();
-          state = {
-            ...state,
-            ...data,
-            g10Coins: Array.isArray(data.g10Coins) && data.g10Coins.length === 4 ? data.g10Coins : state.g10Coins,
-            g10Pick: Array.isArray(data.g10Pick) && data.g10Pick.length === 4 ? data.g10Pick : state.g10Pick,
-            g10MateGuess: Array.isArray(data.g10MateGuess) && data.g10MateGuess.length === 4 ? data.g10MateGuess : state.g10MateGuess,
-            role: keepRole,
-            hostPeek: keepPeek
-          };
-          document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
-          renderAll();
+
+      try {
+        const cachedRaw = localStorage.getItem("mkrk_room_" + state.roomCode);
+        if (cachedRaw) {
+          applyIncomingRoomData(JSON.parse(cachedRaw));
+        }
+      } catch (_) {}
+
+      if (roomChannel) {
+        roomChannel.onmessage = (ev) => {
+          if (ev.data && ev.data.type === "room_state" && ev.data.roomCode === state.roomCode) {
+            applyIncomingRoomData(ev.data.data);
+          }
+        };
+      }
+
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === "mkrk_room_" + state.roomCode && ev.newValue) {
+          try {
+            applyIncomingRoomData(JSON.parse(ev.newValue));
+          } catch (_) {}
         }
       });
+
+      unsubFirestore = onSnapshot(
+        doc(db, "mkrk_rooms", state.roomCode),
+        (snap) => {
+          if (snap.exists()) {
+            applyIncomingRoomData(snap.data());
+            document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
+          } else if (isHost()) {
+            pushRoomState({ roomCode: state.roomCode });
+          }
+        },
+        () => {
+          document.getElementById("syncBadge").textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
+        }
+      );
     }
 
     function showToast(msg) {
@@ -1343,8 +1431,23 @@
           ? playersMeta
           : playersMeta.filter((pm) => pm.idx === pIdx);
 
+        const hostSummary10 = isHost() ? `
+          <div class="player-stage-card" style="margin-bottom:12px;">
+            <div class="player-stage-title">ملخص مشاركات اللاعبين (يظهر للمضيف)</div>
+            <div class="grid-2">
+              ${playersMeta.map((pm) => {
+                const coinsRow = state.g10Coins[pm.idx] || [0,0,0,0,0];
+                const pickLabel = q.options[state.g10Pick[pm.idx] || 0] || "-";
+                const guessLabel = q.options[state.g10MateGuess[pm.idx] || 0] || "-";
+                return `<div class="tag-item"><strong>${pm.name}</strong> (${pm.team}): اختياره «${pickLabel}» • توقعه لزميله «${guessLabel}» • توزيعه [${coinsRow.join(", ")}]</div>`;
+              }).join("")}
+            </div>
+          </div>
+        ` : "";
+
         bodyHtml = `
           <div class="secret-box"><div class="secret-value">${q.question}</div></div>
+          ${hostSummary10}
           <div class="grid-2">
             ${visiblePlayers.map((pm) => {
               const pCoins = state.g10Coins[pm.idx] || [0, 0, 0, 0, 0];
@@ -1543,6 +1646,8 @@
       const cleanName = (nameVal || "").trim();
       state.myName = cleanName;
       state.role = roleVal;
+      sessionStorage.setItem("mkrk_role_" + state.roomCode, state.role);
+      sessionStorage.setItem("mkrk_name_" + state.roomCode, state.myName);
       const patch = {};
       if (cleanName) {
         if (roleVal === "host") patch.hostName = cleanName;
@@ -1606,6 +1711,8 @@
       const nextCode = (document.getElementById("inputRoomCode").value.trim().toUpperCase() || "MK26").slice(0, 10);
       state.role = document.getElementById("selectDeviceRole").value;
       state.myName = document.getElementById("inputMyDisplayName").value.trim();
+      sessionStorage.setItem("mkrk_role_" + nextCode, state.role);
+      sessionStorage.setItem("mkrk_name_" + nextCode, state.myName);
       document.getElementById("lobbyModal").classList.remove("open");
       pushRoomState({
         roomCode: nextCode,
