@@ -634,12 +634,13 @@
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyD-mkrk-placeholder-key",
+      apiKey: "AIzaSyAHfBDodi9Iz05lD4jQDuZnyVtJHwkuYME",
       authDomain: "mkrk-28f54.firebaseapp.com",
       projectId: "mkrk-28f54",
-      storageBucket: "mkrk-28f54.appspot.com",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:mkrk28f54"
+      storageBucket: "mkrk-28f54.firebasestorage.app",
+      messagingSenderId: "833152139670",
+      appId: "1:833152139670:web:ef05b9289bcea3463c9db7",
+      measurementId: "G-0WLS4D62SB"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -879,6 +880,10 @@
       g5Solved: [false, false, false, false, false],
       g6CluesShown: 1, g6BuzzerTeam: null,
       g7AnsA: "", g7AnsB: "",
+      g7PlayerAns: ["", "", "", ""],
+      g7PlayerSent: [false, false, false, false],
+      g4TeamGuess: { t1: "", t2: "", t1Sent: false, t2Sent: false },
+      roomAnswers: {},
       g8Alloc: [0, 0, 0, 0, 0, 0, 0],
       g9BaseNum: "", g9FinalNum: "", g9Decision: "تثبيت",
       g10Coins: [
@@ -946,6 +951,10 @@
         g6BuzzerTeam: state.g6BuzzerTeam,
         g7AnsA: state.g7AnsA,
         g7AnsB: state.g7AnsB,
+        g7PlayerAns: state.g7PlayerAns,
+        g7PlayerSent: state.g7PlayerSent,
+        g4TeamGuess: state.g4TeamGuess,
+        roomAnswers: state.roomAnswers,
         g8Alloc: state.g8Alloc,
         g9BaseNum: state.g9BaseNum,
         g9FinalNum: state.g9FinalNum,
@@ -976,6 +985,10 @@
         score1: Number.isFinite(Number(data.score1)) ? Number(data.score1) : state.score1,
         score2: Number.isFinite(Number(data.score2)) ? Number(data.score2) : state.score2,
         timerSeconds: Number.isFinite(Number(data.timerSeconds)) ? Number(data.timerSeconds) : state.timerSeconds,
+        g7PlayerAns: Array.isArray(data.g7PlayerAns) && data.g7PlayerAns.length === 4 ? data.g7PlayerAns : state.g7PlayerAns,
+        g7PlayerSent: Array.isArray(data.g7PlayerSent) && data.g7PlayerSent.length === 4 ? data.g7PlayerSent : state.g7PlayerSent,
+        g4TeamGuess: data.g4TeamGuess && typeof data.g4TeamGuess === "object" ? { ...state.g4TeamGuess, ...data.g4TeamGuess } : state.g4TeamGuess,
+        roomAnswers: data.roomAnswers && typeof data.roomAnswers === "object" ? data.roomAnswers : state.roomAnswers,
         g10Coins: Array.isArray(data.g10Coins) && data.g10Coins.length === 4 ? data.g10Coins : state.g10Coins,
         g10Pick: Array.isArray(data.g10Pick) && data.g10Pick.length === 4 ? data.g10Pick : state.g10Pick,
         g10MateGuess: Array.isArray(data.g10MateGuess) && data.g10MateGuess.length === 4 ? data.g10MateGuess : state.g10MateGuess,
@@ -1030,7 +1043,11 @@
       try {
         const cachedRaw = localStorage.getItem("mkrk_room_" + state.roomCode);
         if (cachedRaw) {
-          applyIncomingRoomData(JSON.parse(cachedRaw));
+          const parsedCache = JSON.parse(cachedRaw);
+          if (parsedCache && Number(parsedCache.activeGame) === 10) {
+            parsedCache.activeGame = 1;
+          }
+          applyIncomingRoomData(parsedCache);
         }
       } catch (_) {}
 
@@ -1178,6 +1195,11 @@
         g4Clues: [],
         g5Solved: [false, false, false, false, false],
         g6CluesShown: 1, g6BuzzerTeam: null,
+        g7AnsA: "", g7AnsB: "",
+        g7PlayerAns: ["", "", "", ""],
+        g7PlayerSent: [false, false, false, false],
+        g4TeamGuess: { t1: "", t2: "", t1Sent: false, t2Sent: false },
+        roomAnswers: {},
         g10Coins: [[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],
         g10Pick: [0, 0, 0, 0],
         g10MateGuess: [0, 0, 0, 0]
@@ -1197,6 +1219,11 @@
         g4Clues: [],
         g5Solved: [false, false, false, false, false],
         g6CluesShown: 1, g6BuzzerTeam: null,
+        g7AnsA: "", g7AnsB: "",
+        g7PlayerAns: ["", "", "", ""],
+        g7PlayerSent: [false, false, false, false],
+        g4TeamGuess: { t1: "", t2: "", t1Sent: false, t2Sent: false },
+        roomAnswers: {},
         g10Coins: [[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],
         g10Pick: [0, 0, 0, 0],
         g10MateGuess: [0, 0, 0, 0]
@@ -1323,19 +1350,43 @@
           </div>
         `;
       } else if (g.id === 4) {
-        const canSeeSecret = seeHost || state.role === "p1" || state.role === "p3";
-        const canSendClue = isHost() || state.role === "p1" || state.role === "p3";
+        const isSpymaster = state.role === "p1" || state.role === "p3";
+        const isGuesser = state.role === "p2" || state.role === "p4";
+        const canSeeSecret = seeHost || isSpymaster;
+        const canSendClue = isHost() || isSpymaster;
+        const canGuessT1 = isHost() || state.role === "p2";
+        const canGuessT2 = isHost() || state.role === "p4";
+        const g4Guesses = state.g4TeamGuess || { t1: "", t2: "", t1Sent: false, t2Sent: false };
         bodyHtml = `
           <div class="grid-2">
             <div>
-              ${canSeeSecret ? `<div class="secret-box"><div class="secret-label">الشفرة السرية</div><div class="secret-value">${q.secret}</div></div>` : `<div class="tv-notice">الشفرة مخفية عن هذا الدور</div>`}
+              ${canSeeSecret ? `<div class="secret-box"><div class="secret-label">الشفرة السرية (السباي ماستر)</div><div class="secret-value">${q.secret}</div></div>` : `<div class="tv-notice">${isGuesser ? "أنت بانتظار تلميح السباي ماستر لإرسال الجواب" : "الشفرة مخفية عن هذا الدور"}</div>`}
               ${canSendClue ? `
                 <div style="display:flex;gap:8px;margin-top:10px;">
-                  <input type="text" id="clueInputG4" placeholder="اكتب تلميحاً من كلمة واحدة..." />
-                  <button class="btn btn-primary btn-sm" onclick="addClueG4()">إرسال</button>
+                  <input type="text" id="clueInputG4" placeholder="اكتب تلميحاً من كلمة واحدة..." onkeydown="if(event.key==='Enter'){event.preventDefault();addClueG4();}" />
+                  <button class="btn btn-primary btn-sm" onclick="addClueG4()">إرسال التلميح</button>
                 </div>
-              ` : `<div class="tv-notice" style="margin-top:10px;">إرسال التلميحات متاح للمعطي أو المضيف فقط</div>`}
+              ` : `<div class="tv-notice" style="margin-top:10px;">إرسال التلميحات متاح للسباي ماستر (${state.p1Name} / ${state.p3Name}) أو المضيف</div>`}
               <div class="chips-list">${state.g4Clues.map((c, i) => `<span class="tag-item">#${i + 1} ${c}</span>`).join("")}</div>
+
+              <div class="grid-2" style="margin-top:14px;">
+                <div class="player-stage-card">
+                  <div class="player-stage-title">إجابة ${state.team1Name} (${state.p2Name})</div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" id="g4GuessInputT1" value="${escapeHtmlAttr(g4Guesses.t1)}" ${canGuessT1 ? "" : "disabled"} placeholder="اكتب جواب الفريق الأول..." />
+                    ${canGuessT1 ? `<button class="btn btn-green btn-sm" onclick="submitG4Guess('t1')">إرسال الجواب</button>` : ""}
+                  </div>
+                  ${g4Guesses.t1Sent ? `<div class="pill" style="margin-top:8px;border-color:var(--green);color:var(--green);">✅ تم إرسال الجواب: ${escapeHtmlAttr(g4Guesses.t1)}</div>` : ""}
+                </div>
+                <div class="player-stage-card">
+                  <div class="player-stage-title">إجابة ${state.team2Name} (${state.p4Name})</div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" id="g4GuessInputT2" value="${escapeHtmlAttr(g4Guesses.t2)}" ${canGuessT2 ? "" : "disabled"} placeholder="اكتب جواب الفريق الثاني..." />
+                    ${canGuessT2 ? `<button class="btn btn-green btn-sm" onclick="submitG4Guess('t2')">إرسال الجواب</button>` : ""}
+                  </div>
+                  ${g4Guesses.t2Sent ? `<div class="pill" style="margin-top:8px;border-color:var(--green);color:var(--green);">✅ تم إرسال الجواب: ${escapeHtmlAttr(g4Guesses.t2)}</div>` : ""}
+                </div>
+              </div>
             </div>
             <div style="display:flex;justify-content:center;">${renderTimerWidget(false)}</div>
           </div>
@@ -1374,21 +1425,36 @@
           ${state.g6BuzzerTeam ? `<div class="secret-box" style="margin-top:12px;text-align:center;"><div class="secret-value">🔔 ضغط الجرس: ${state.g6BuzzerTeam}</div></div>` : ""}
         `;
       } else if (g.id === 7) {
-        const canEditA = isHost() || state.role === "p1" || state.role === "p2";
-        const canEditB = isHost() || state.role === "p3" || state.role === "p4";
+        const g7Players = [
+          { idx: 0, roleKey: "p1", name: state.p1Name, team: state.team1Name },
+          { idx: 1, roleKey: "p2", name: state.p2Name, team: state.team1Name },
+          { idx: 2, roleKey: "p3", name: state.p3Name, team: state.team2Name },
+          { idx: 3, roleKey: "p4", name: state.p4Name, team: state.team2Name }
+        ];
+        const visibleG7 = isPlayerRole() ? g7Players.filter((x) => x.roleKey === state.role) : g7Players;
         bodyHtml = `
-          <div class="secret-box"><div class="secret-label">${q.mode}</div><div class="secret-value">${q.question}</div></div>
+          <div class="secret-box"><div class="secret-label">${q.mode} — سؤال منفصل لكل لاعب</div><div class="secret-value">${q.question}</div></div>
           <div class="grid-2">
-            <div class="player-stage-card">
-              <div class="player-stage-title">واجهة ${state.team1Name} (${state.p1Name} • ${state.p2Name})</div>
-              <label>إجابة ${state.team1Name}</label>
-              <input type="text" value="${state.g7AnsA}" ${canEditA ? `oninput="pushRoomState({ g7AnsA: this.value })"` : "disabled"} placeholder="${canEditA ? "اكتب إجابة فريقك..." : "إجابة خاصة بـ " + state.team1Name}" />
-            </div>
-            <div class="player-stage-card">
-              <div class="player-stage-title">واجهة ${state.team2Name} (${state.p3Name} • ${state.p4Name})</div>
-              <label>إجابة ${state.team2Name}</label>
-              <input type="text" value="${state.g7AnsB}" ${canEditB ? `oninput="pushRoomState({ g7AnsB: this.value })"` : "disabled"} placeholder="${canEditB ? "اكتب إجابة فريقك..." : "إجابة خاصة بـ " + state.team2Name}" />
-            </div>
+            ${visibleG7.map((pl) => {
+              const canSendPl = isHost() || state.role === pl.roleKey;
+              const pVal = state.g7PlayerAns[pl.idx] || "";
+              const pSent = Boolean(state.g7PlayerSent[pl.idx]);
+              return `
+                <div class="player-stage-card" style="text-align:right;">
+                  <div class="player-stage-title">${pl.name} (${pl.team})</div>
+                  <div class="secret-box" style="padding:10px;margin-bottom:10px;">
+                    <div class="secret-label">السؤال الخاص بـ ${pl.name}</div>
+                    <div style="font-weight:800;font-size:1rem;">${q.question}</div>
+                  </div>
+                  <label>إجابة ${pl.name}</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" id="g7Input_${pl.idx}" value="${escapeHtmlAttr(pVal)}" ${canSendPl ? "" : "disabled"} placeholder="${canSendPl ? "اكتب إجابتك ثم اضغط إرسال الجواب..." : "إجابة خاصة بـ " + pl.name}" />
+                    ${canSendPl ? `<button class="btn btn-green btn-sm" onclick="submitG7PlayerAnswer(${pl.idx})">إرسال الجواب</button>` : ""}
+                  </div>
+                  ${pSent ? `<div class="pill" style="margin-top:8px;border-color:var(--green);color:var(--green);">✅ تم إرسال الجواب: ${escapeHtmlAttr(pVal)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
           </div>
         `;
       } else if (g.id === 8) {
@@ -1505,6 +1571,34 @@
         `;
       }
 
+      const canSubmitGeneral = ![4, 7, 10].includes(g.id) && (isHost() || isPlayerRole());
+      const myRoleKey = state.role || "guest";
+      const existingGeneralAns = (state.roomAnswers && state.roomAnswers[myRoleKey]) ? state.roomAnswers[myRoleKey] : "";
+      const allSubmittedEntries = Object.entries(state.roomAnswers || {}).filter(([, v]) => v && String(v.text || "").trim());
+
+      const generalSubmitHtml = canSubmitGeneral ? `
+        <div class="player-stage-card" style="margin-top:14px;text-align:right;">
+          <div class="player-stage-title">إرسال الجواب (${getRoleLabel(state.role)})</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="generalAnswerInput" value="${escapeHtmlAttr(existingGeneralAns.text || "")}" placeholder="اكتب إجابتك هنا واضغط إرسال الجواب..." style="flex:1;min-width:200px;" />
+            <button class="btn btn-green btn-sm" onclick="submitGeneralAnswer()">إرسال الجواب</button>
+          </div>
+          ${existingGeneralAns.text ? `<div class="pill" style="margin-top:8px;border-color:var(--green);color:var(--green);">✅ الجواب المرسل: ${escapeHtmlAttr(existingGeneralAns.text)}</div>` : ""}
+          ${isHost() && allSubmittedEntries.length > 0 ? `
+            <div class="chips-list" style="margin-top:10px;">
+              ${allSubmittedEntries.map(([, item]) => `<span class="tag-item"><strong>${escapeHtmlAttr(item.sender)}:</strong> ${escapeHtmlAttr(item.text)}</span>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      ` : (isHost() && ![4, 7, 10].includes(g.id) && allSubmittedEntries.length > 0 ? `
+        <div class="player-stage-card" style="margin-top:14px;text-align:right;">
+          <div class="player-stage-title">إجابات اللاعبين المرسلة</div>
+          <div class="chips-list">
+            ${allSubmittedEntries.map(([, item]) => `<span class="tag-item"><strong>${escapeHtmlAttr(item.sender)}:</strong> ${escapeHtmlAttr(item.text)}</span>`).join("")}
+          </div>
+        </div>
+      ` : "");
+
       const answerHtml = (state.revealAnswer || seeHost)
         ? `<div class="answer-reveal-box">الإجابة: ${q.answer}</div>`
         : "";
@@ -1519,6 +1613,7 @@
           </div>
           ${hostToolbar}
           ${bodyHtml}
+          ${generalSubmitHtml}
           ${answerHtml}
         </div>
       `;
@@ -1619,6 +1714,76 @@
       const copy = [...state.g10MateGuess];
       copy[playerIdx] = val;
       pushRoomState({ g10MateGuess: copy });
+    };
+
+    function escapeHtmlAttr(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    window.submitG7PlayerAnswer = (playerIdx) => {
+      const roleMap = ["p1", "p2", "p3", "p4"];
+      if (!isHost() && state.role !== roleMap[playerIdx]) return;
+      const inp = document.getElementById("g7Input_" + playerIdx);
+      const val = (inp ? inp.value : (state.g7PlayerAns[playerIdx] || "")).trim();
+      if (!val) {
+        showToast("اكتب الجواب أولاً قبل الإرسال");
+        return;
+      }
+      const nextAns = [...state.g7PlayerAns];
+      const nextSent = [...state.g7PlayerSent];
+      nextAns[playerIdx] = val;
+      nextSent[playerIdx] = true;
+      const patch = { g7PlayerAns: nextAns, g7PlayerSent: nextSent };
+      if (playerIdx === 0 || playerIdx === 1) patch.g7AnsA = val;
+      if (playerIdx === 2 || playerIdx === 3) patch.g7AnsB = val;
+      pushRoomState(patch);
+      showToast("تم إرسال الجواب بنجاح");
+    };
+
+    window.submitG4Guess = (teamKey) => {
+      if (teamKey === "t1" && !isHost() && state.role !== "p2") return;
+      if (teamKey === "t2" && !isHost() && state.role !== "p4") return;
+      const inputId = teamKey === "t1" ? "g4GuessInputT1" : "g4GuessInputT2";
+      const inp = document.getElementById(inputId);
+      const currentGuess = state.g4TeamGuess || { t1: "", t2: "", t1Sent: false, t2Sent: false };
+      const val = (inp ? inp.value : (currentGuess[teamKey] || "")).trim();
+      if (!val) {
+        showToast("اكتب الجواب أولاً قبل الإرسال");
+        return;
+      }
+      const nextGuess = {
+        ...currentGuess,
+        [teamKey]: val,
+        [teamKey + "Sent"]: true
+      };
+      pushRoomState({ g4TeamGuess: nextGuess });
+      showToast("تم إرسال الجواب بنجاح");
+    };
+
+    window.submitGeneralAnswer = () => {
+      if (!isHost() && !isPlayerRole()) return;
+      const inp = document.getElementById("generalAnswerInput");
+      const val = (inp ? inp.value : "").trim();
+      if (!val) {
+        showToast("اكتب الجواب أولاً قبل الإرسال");
+        return;
+      }
+      const key = state.role || "player";
+      const nextAnswers = {
+        ...(state.roomAnswers || {}),
+        [key]: {
+          sender: getRoleLabel(state.role),
+          text: val,
+          at: Date.now()
+        }
+      };
+      pushRoomState({ roomAnswers: nextAnswers });
+      showToast("تم إرسال الجواب بنجاح");
     };
 
     window.setRisk11 = (flag) => {
