@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>مكرك (MKRK) — استوديو أبو عمر | النسخة الكاملة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1031,9 +1032,14 @@
 
       try {
         await setDoc(doc(db, "mkrk_rooms", state.roomCode), payload, { merge: true });
-        document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
+        const badge = document.getElementById("syncBadge");
+        if (badge) badge.textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
       } catch (e) {
-        document.getElementById("syncBadge").textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
+        console.warn("Firestore setDoc fallback:", e);
+        const badge = document.getElementById("syncBadge");
+        if (badge && !badge.textContent.startsWith("🟢")) {
+          badge.textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
+        }
       }
     }
 
@@ -1070,15 +1076,18 @@
       unsubFirestore = onSnapshot(
         doc(db, "mkrk_rooms", state.roomCode),
         (snap) => {
+          const badge = document.getElementById("syncBadge");
+          if (badge) badge.textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
           if (snap.exists()) {
             applyIncomingRoomData(snap.data());
-            document.getElementById("syncBadge").textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
           } else if (isHost()) {
             pushRoomState({ roomCode: state.roomCode });
           }
         },
-        () => {
-          document.getElementById("syncBadge").textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
+        (err) => {
+          console.warn("Firestore onSnapshot fallback:", err);
+          const badge = document.getElementById("syncBadge");
+          if (badge) badge.textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
         }
       );
     }
