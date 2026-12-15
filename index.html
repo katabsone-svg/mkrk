@@ -546,7 +546,7 @@
       <div class="card-header">
         <div>
           <div class="game-title">إعداد الغرفة والأدوار والمزامنة</div>
-          <div class="game-desc">المزامنة عبر Firebase Firestore (mkrk-28f54 / mkrk_rooms/{roomCode})</div>
+          <div class="game-desc">المزامنة عبر Firebase Realtime Database (mkrk_rooms/{roomCode})</div>
         </div>
         <button class="btn btn-ghost btn-sm" id="closeLobbyModal">✕ إغلاق</button>
       </div>
@@ -632,11 +632,12 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAHfBDodi9Iz05lD4jQDuZnyVtJHwkuYME",
       authDomain: "mkrk-28f54.firebaseapp.com",
+      databaseURL: "https://mkrk-28f54-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "mkrk-28f54",
       storageBucket: "mkrk-28f54.firebasestorage.app",
       messagingSenderId: "833152139670",
@@ -645,7 +646,7 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const rtdb = getDatabase(app);
 
     const GAMES = [
       { id: 1, name: "1. الأسماء السريعة", rule: "صور التطبيقات والبراندات والأدوات في 40 ثانية؛ التخطي (باس) يجمّد 3 ثوانٍ." },
@@ -898,7 +899,7 @@
       g11Risk: false
     };
 
-    let unsubFirestore = null;
+    let unsubRtdb = null;
     let localTimerId = null;
 
     function isHost() {
@@ -1072,11 +1073,11 @@
       } catch (_) {}
 
       try {
-        await setDoc(doc(db, "mkrk_rooms", state.roomCode), payload, { merge: true });
+        await set(ref(rtdb, "mkrk_rooms/" + state.roomCode), payload);
         const badge = document.getElementById("syncBadge");
-        if (badge) badge.textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
+        if (badge) badge.textContent = "🟢 Realtime DB (" + state.roomCode + ")";
       } catch (e) {
-        console.warn("Firestore setDoc fallback:", e);
+        console.warn("Realtime DB set fallback:", e);
         const badge = document.getElementById("syncBadge");
         if (badge && !badge.textContent.startsWith("🟢")) {
           badge.textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
@@ -1085,7 +1086,10 @@
     }
 
     function bindRoomSnapshot() {
-      if (unsubFirestore) unsubFirestore();
+      if (typeof unsubRtdb === "function") {
+        try { unsubRtdb(); } catch (_) {}
+        unsubRtdb = null;
+      }
 
       if (roomChannel) {
         roomChannel.onmessage = (ev) => {
@@ -1103,28 +1107,20 @@
         }
       });
 
-      unsubFirestore = onSnapshot(
-        doc(db, "mkrk_rooms", state.roomCode),
-        { includeMetadataChanges: true },
+      const roomRef = ref(rtdb, "mkrk_rooms/" + state.roomCode);
+      unsubRtdb = onValue(
+        roomRef,
         (snap) => {
           const badge = document.getElementById("syncBadge");
+          if (badge) badge.textContent = "🟢 Realtime DB (" + state.roomCode + ")";
           if (snap.exists()) {
-            const fromCache = snap.metadata && snap.metadata.fromCache;
-            if (badge) {
-              badge.textContent = fromCache
-                ? "🟢 متصل بـ Firebase (" + state.roomCode + ")"
-                : "🟢 متصل بـ Firebase (" + state.roomCode + ")";
-            }
-            applyIncomingRoomData(snap.data(), { fromFirestore: true });
-          } else {
-            if (badge) badge.textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
-            if (isHost()) {
-              pushRoomState({ roomCode: state.roomCode });
-            }
+            applyIncomingRoomData(snap.val(), { fromFirestore: true });
+          } else if (isHost()) {
+            pushRoomState({ roomCode: state.roomCode });
           }
         },
         (err) => {
-          console.warn("Firestore onSnapshot fallback:", err);
+          console.warn("Realtime DB onValue fallback:", err);
           const badge = document.getElementById("syncBadge");
           if (badge) badge.textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
           try {
