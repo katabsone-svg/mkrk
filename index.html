@@ -1954,6 +1954,17 @@
       showToast("تم نسخ رابط الغرفة");
     };
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        bindRoomSnapshot();
+      }
+    });
+
+    window.addEventListener("online", () => {
+      bindRoomSnapshot();
+      showToast("عاد الاتصال بالشبكة، جاري مزامنة الغرفة");
+    });
+
     renderAll();
     bindRoomSnapshot();
   </script>
