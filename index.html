@@ -918,9 +918,13 @@
     }
 
     const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("mkrk_sync_channel") : null;
+    const clientId = "mkrk_" + Math.random().toString(36).slice(2, 10);
     let isRemoteApplying = false;
+    let lastLocalTs = 0;
 
     function serializeRoomPayload() {
+      const ts = Date.now();
+      lastLocalTs = ts;
       return {
         roomCode: state.roomCode,
         hostName: state.hostName,
@@ -964,18 +968,48 @@
         g10Pick: state.g10Pick,
         g10MateGuess: state.g10MateGuess,
         g11Risk: state.g11Risk,
-        _updatedAt: Date.now()
+        _senderId: clientId,
+        _updatedAt: ts
       };
     }
 
-    function applyIncomingRoomData(data) {
+    function captureFocusedInput() {
+      const active = document.activeElement;
+      if (!active || !active.id) return null;
+      if (!["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return null;
+      return {
+        id: active.id,
+        value: active.value,
+        selectionStart: typeof active.selectionStart === "number" ? active.selectionStart : null,
+        selectionEnd: typeof active.selectionEnd === "number" ? active.selectionEnd : null
+      };
+    }
+
+    function restoreFocusedInput(snapFocus) {
+      if (!snapFocus || !snapFocus.id) return;
+      const el = document.getElementById(snapFocus.id);
+      if (!el || el.disabled) return;
+      if (document.activeElement !== el) {
+        try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (_) {} }
+      }
+      if (snapFocus.selectionStart !== null && snapFocus.selectionEnd !== null && typeof el.setSelectionRange === "function") {
+        try { el.setSelectionRange(snapFocus.selectionStart, snapFocus.selectionEnd); } catch (_) {}
+      }
+    }
+
+    function applyIncomingRoomData(data, opts = {}) {
       if (!data || typeof data !== "object") return;
       if (data.roomCode && data.roomCode !== state.roomCode) return;
+      const fromFirestore = Boolean(opts.fromFirestore);
+      if (!fromFirestore && data._senderId && data._senderId === clientId) return;
+      if (fromFirestore && data._senderId === clientId && Number(data._updatedAt || 0) < lastLocalTs) return;
+
       const keepRole = state.role;
       const keepMyName = state.myName;
       const keepPeek = state.hostPeek;
       const prevGame = state.activeGame;
       const prevTimerRunning = state.timerRunning;
+      const focusedSnap = captureFocusedInput();
 
       isRemoteApplying = true;
       state = {
@@ -1014,6 +1048,13 @@
       }
 
       renderAll();
+      if (focusedSnap && focusedSnap.id === "generalAnswerInput") {
+        const inp = document.getElementById("generalAnswerInput");
+        if (inp && document.activeElement !== inp && inp.value !== focusedSnap.value) {
+          inp.value = focusedSnap.value;
+        }
+      }
+      restoreFocusedInput(focusedSnap);
     }
 
     async function pushRoomState(patch = {}) {
@@ -1046,21 +1087,10 @@
     function bindRoomSnapshot() {
       if (unsubFirestore) unsubFirestore();
 
-      try {
-        const cachedRaw = localStorage.getItem("mkrk_room_" + state.roomCode);
-        if (cachedRaw) {
-          const parsedCache = JSON.parse(cachedRaw);
-          if (parsedCache && Number(parsedCache.activeGame) === 10) {
-            parsedCache.activeGame = 1;
-          }
-          applyIncomingRoomData(parsedCache);
-        }
-      } catch (_) {}
-
       if (roomChannel) {
         roomChannel.onmessage = (ev) => {
           if (ev.data && ev.data.type === "room_state" && ev.data.roomCode === state.roomCode) {
-            applyIncomingRoomData(ev.data.data);
+            applyIncomingRoomData(ev.data.data, { fromFirestore: false });
           }
         };
       }
@@ -1068,26 +1098,41 @@
       window.addEventListener("storage", (ev) => {
         if (ev.key === "mkrk_room_" + state.roomCode && ev.newValue) {
           try {
-            applyIncomingRoomData(JSON.parse(ev.newValue));
+            applyIncomingRoomData(JSON.parse(ev.newValue), { fromFirestore: false });
           } catch (_) {}
         }
       });
 
       unsubFirestore = onSnapshot(
         doc(db, "mkrk_rooms", state.roomCode),
+        { includeMetadataChanges: true },
         (snap) => {
           const badge = document.getElementById("syncBadge");
-          if (badge) badge.textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
           if (snap.exists()) {
-            applyIncomingRoomData(snap.data());
-          } else if (isHost()) {
-            pushRoomState({ roomCode: state.roomCode });
+            const fromCache = snap.metadata && snap.metadata.fromCache;
+            if (badge) {
+              badge.textContent = fromCache
+                ? "🟢 متصل بـ Firebase (" + state.roomCode + ")"
+                : "🟢 متصل بـ Firebase (" + state.roomCode + ")";
+            }
+            applyIncomingRoomData(snap.data(), { fromFirestore: true });
+          } else {
+            if (badge) badge.textContent = "🟢 متصل بـ Firebase (" + state.roomCode + ")";
+            if (isHost()) {
+              pushRoomState({ roomCode: state.roomCode });
+            }
           }
         },
         (err) => {
           console.warn("Firestore onSnapshot fallback:", err);
           const badge = document.getElementById("syncBadge");
           if (badge) badge.textContent = "🟡 مزامنة محلية (" + state.roomCode + ")";
+          try {
+            const cachedRaw = localStorage.getItem("mkrk_room_" + state.roomCode);
+            if (cachedRaw) {
+              applyIncomingRoomData(JSON.parse(cachedRaw), { fromFirestore: false });
+            }
+          } catch (_) {}
         }
       );
     }
