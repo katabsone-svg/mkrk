@@ -1818,6 +1818,61 @@
       `).join("");
     }
 
+
+    function categoryBadgeColor(cat) {
+      const palette = {
+        "تطبيقات": ["#2563eb", "#06b6d4"],
+        "حيوانات": ["#15803d", "#84cc16"],
+        "ألعاب": ["#7c3aed", "#ec4899"],
+        "أطعمة ومشروبات": ["#c2410c", "#f59e0b"],
+        "معالم وطبيعة": ["#0f766e", "#38bdf8"],
+        "براندات ورياضة": ["#334155", "#eab308"]
+      };
+      return palette[cat] || ["#4f46e5", "#22d3ee"];
+    }
+
+    function buildItemFallbackDataUrl(item) {
+      const [c1, c2] = categoryBadgeColor(item.cat);
+      const label = String(item.label || "").replace(/[<>&"']/g, "");
+      const cat = String(item.cat || "").replace(/[<>&"']/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="340" height="340" rx="44" fill="url(#bg)"/>
+        <circle cx="170" cy="135" r="68" fill="rgba(6,6,11,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+        <text x="170" y="148" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="44" font-weight="900">${cat.slice(0, 2)}</text>
+        <rect x="34" y="222" width="272" height="74" rx="20" fill="rgba(6,6,11,0.55)"/>
+        <text x="170" y="254" text-anchor="middle" fill="#facc15" font-family="Cairo, Arial, sans-serif" font-size="16" font-weight="800">${cat}</text>
+        <text x="170" y="282" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="900">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function handleQuickImgError(imgEl, idx) {
+      if (!imgEl || !imgEl.dataset) return;
+      const item = G1_ITEMS[idx] || { cat: "مكرك", label: "صورة" };
+      const fallbackUrl = buildItemFallbackDataUrl(item);
+      if (imgEl.dataset.fallbackApplied === "1") return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.style.objectFit = "cover";
+      imgEl.style.padding = "0";
+      imgEl.src = fallbackUrl;
+    }
+
+    function prefetchG1Images() {
+      if (!Array.isArray(G1_ITEMS)) return;
+      G1_ITEMS.forEach((it) => {
+        if (!it || !it.img) return;
+        const pre = new Image();
+        pre.referrerPolicy = "no-referrer";
+        pre.src = it.img;
+      });
+    }
+
     function renderGameStage() {
       const g = GAMES.find((x) => x.id === state.activeGame) || GAMES[0];
       const list = BANK_15[g.id] || [];
@@ -1846,7 +1901,7 @@
             <div>
               <div class="quick-visual-box">
                 <span class="pill" style="border-color:var(--cyan);color:var(--cyan);">القسم: ${q.cat} • #${q.num} من ${list.length}</span>
-                <img class="app-real-img" src="${q.img}" alt="${q.label}" referrerpolicy="no-referrer" />
+                <img id="g1MainImg" class="app-real-img" src="${q.img}" alt="${q.label}" referrerpolicy="no-referrer" loading="eager" decoding="async" onerror="handleQuickImgError(this, ${state.qIndex})" />
                 ${seeHost ? `<div style="font-weight:900;color:var(--cyan);font-size:1.2rem;">${q.label}</div>` : `<div class="tv-notice">وش اسم اللي في الصورة؟</div>`}
               </div>
               <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
@@ -2509,6 +2564,7 @@
       showToast("عاد الاتصال بالشبكة، جاري مزامنة الغرفة");
     });
 
+    prefetchG1Images();
     renderAll();
     bindRoomSnapshot();
   </script>
