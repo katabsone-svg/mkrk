@@ -663,539 +663,479 @@
     ];
 
     const G1_ITEMS = [
-          {
-                "cat": "تطبيقات",
-                "label": "واتساب",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%231%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "يوتيوب",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%232%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "إنستغرام",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%233%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A5%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "تيك توك",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%234%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "تيليجرام",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%235%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%AA%D9%8A%D9%84%D9%8A%D8%AC%D8%B1%D8%A7%D9%85%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "ديسكورد",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%236%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%AF%D9%8A%D8%B3%D9%83%D9%88%D8%B1%D8%AF%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "سبوتيفاي",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%237%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%B3%D8%A8%D9%88%D8%AA%D9%8A%D9%81%D8%A7%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "نتفليكس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%238%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "جوجل كروم",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%239%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%AC%D9%88%D8%AC%D9%84%20%D9%83%D8%B1%D9%88%D9%85%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "ويكيبيديا",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2310%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D9%88%D9%8A%D9%83%D9%8A%D8%A8%D9%8A%D8%AF%D9%8A%D8%A7%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "جيت هب",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2311%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%AC%D9%8A%D8%AA%20%D9%87%D8%A8%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "لينكس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2312%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%84%D9%8A%D9%86%D9%83%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "أندرويد",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2313%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "تطبيقات",
-                "label": "فايرفوكس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2314%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%81%D8%A7%D9%8A%D8%B1%D9%81%D9%88%D9%83%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الأسد",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2315%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A3%D8%B3%D8%AF%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الفهد",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2316%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%81%D9%87%D8%AF%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "النمر",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2317%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%86%D9%85%D8%B1%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الفيل",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2318%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%81%D9%8A%D9%84%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الزرافة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2319%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D9%81%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الذئب",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2320%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%B0%D8%A6%D8%A8%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الدب البني",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2321%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%AF%D8%A8%20%D8%A7%D9%84%D8%A8%D9%86%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الباندا",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2322%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A8%D8%A7%D9%86%D8%AF%D8%A7%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الدلفين",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2323%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%AF%D9%84%D9%81%D9%8A%D9%86%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "البطريق",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2324%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A8%D8%B7%D8%B1%D9%8A%D9%82%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "البومة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2325%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A8%D9%88%D9%85%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الحصان",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2326%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%AD%D8%B5%D8%A7%D9%86%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الجمل",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2327%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%AC%D9%85%D9%84%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "حيوانات",
-                "label": "الأخطبوط",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2328%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A3%D8%AE%D8%B7%D8%A8%D9%88%D8%B7%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "بلايستيشن",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2329%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A8%D9%84%D8%A7%D9%8A%D8%B3%D8%AA%D9%8A%D8%B4%D9%86%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "إكس بوكس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2330%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A5%D9%83%D8%B3%20%D8%A8%D9%88%D9%83%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "نينتندو سويتش",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2331%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D9%86%D9%8A%D9%86%D8%AA%D9%86%D8%AF%D9%88%20%D8%B3%D9%88%D9%8A%D8%AA%D8%B4%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "ستيم",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2332%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%B3%D8%AA%D9%8A%D9%85%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "ماينكرافت",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2333%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D9%85%D8%A7%D9%8A%D9%86%D9%83%D8%B1%D8%A7%D9%81%D8%AA%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "فورتنايت",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2334%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%81%D9%88%D8%B1%D8%AA%D9%86%D8%A7%D9%8A%D8%AA%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "ببجي",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2335%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A8%D8%A8%D8%AC%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "روبلوكس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2336%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%B1%D9%88%D8%A8%D9%84%D9%88%D9%83%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "ليغ أوف ليجيندز",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2337%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22900%22%3E%D9%84%D9%8A%D8%BA%20%D8%A3%D9%88%D9%81%20%D9%84%D9%8A%D8%AC%D9%8A%D9%86%D8%AF%D8%B2%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "فالورانت",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2338%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%81%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%86%D8%AA%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "إي إيه سبورتس إف سي",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2339%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22900%22%3E%D8%A5%D9%8A%20%D8%A5%D9%8A%D9%87%20%D8%B3%D8%A8%D9%88%D8%B1%D8%AA%D8%B3%20%D8%A5%D9%81%20%D8%B3%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "ريزيدنت إيفل",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2340%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%B1%D9%8A%D8%B2%D9%8A%D8%AF%D9%86%D8%AA%20%D8%A5%D9%8A%D9%81%D9%84%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "دارك سولز",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2341%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%AF%D8%A7%D8%B1%D9%83%20%D8%B3%D9%88%D9%84%D8%B2%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "ألعاب",
-                "label": "سيكيرو",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2342%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%B3%D9%8A%D9%83%D9%8A%D8%B1%D9%88%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "البيتزا",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2343%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "البرجر",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2344%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A8%D8%B1%D8%AC%D8%B1%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "السوشي",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2345%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الكرواسون",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2346%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%83%D8%B1%D9%88%D8%A7%D8%B3%D9%88%D9%86%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الأفوكادو",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2347%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A3%D9%81%D9%88%D9%83%D8%A7%D8%AF%D9%88%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الأناناس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2348%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%86%D8%A7%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الفراولة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2349%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D9%88%D9%84%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "البطيخ",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2350%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A8%D8%B7%D9%8A%D8%AE%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الكركديه",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2351%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%83%D8%B1%D9%83%D8%AF%D9%8A%D9%87%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "القهوة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2352%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "التمر",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2353%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%AA%D9%85%D8%B1%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الرمان",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2354%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D9%86%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "المانجو",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2355%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%85%D8%A7%D9%86%D8%AC%D9%88%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "أطعمة ومشروبات",
-                "label": "الليمون",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2356%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "برج إيفل",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2357%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A8%D8%B1%D8%AC%20%D8%A5%D9%8A%D9%81%D9%84%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "أهرامات الجيزة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2358%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22900%22%3E%D8%A3%D9%87%D8%B1%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "برج خليفة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2359%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A8%D8%B1%D8%AC%20%D8%AE%D9%84%D9%8A%D9%81%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "الكعبة المشرفة",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2360%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%81%D8%A9%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "جبل فوجي",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2361%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%AC%D8%A8%D9%84%20%D9%81%D9%88%D8%AC%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "كوكب زحل",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2362%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%83%D9%88%D9%83%D8%A8%20%D8%B2%D8%AD%D9%84%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "كوكب المريخ",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2363%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D9%83%D9%88%D9%83%D8%A8%20%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%AE%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "الأرض من الفضاء",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2364%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20%D9%85%D9%86%20%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "الشفق القطبي",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2365%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A7%D9%84%D8%B4%D9%81%D9%82%20%D8%A7%D9%84%D9%82%D8%B7%D8%A8%D9%8A%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "معالم وطبيعة",
-                "label": "شلالات نياغارا",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e1b4b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2366%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2338bdf8%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D9%85%D8%B9%D8%A7%D9%84%D9%85%20%D9%88%D8%B7%D8%A8%D9%8A%D8%B9%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22900%22%3E%D8%B4%D9%84%D8%A7%D9%84%D8%A7%D8%AA%20%D9%86%D9%8A%D8%A7%D8%BA%D8%A7%D8%B1%D8%A7%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "براندات ورياضة",
-                "label": "نايك",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2367%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23a855f7%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D9%86%D8%A7%D9%8A%D9%83%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "براندات ورياضة",
-                "label": "أديداس",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f43f5e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2338bdf8%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2368%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f43f5e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%3E%D8%A3%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "براندات ورياضة",
-                "label": "مرسيدس بنز",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23172554%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%2322c55e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%23facc15%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2369%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%2322c55e%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D9%85%D8%B1%D8%B3%D9%8A%D8%AF%D8%B3%20%D8%A8%D9%86%D8%B2%3C/text%3E%0A%3C/svg%3E"
-          },
-          {
-                "cat": "براندات ورياضة",
-                "label": "بي إم دبليو",
-                "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306060b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22320%22%20rx%3D%2236%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22115%22%20r%3D%2254%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%3E%2370%3C/text%3E%0A%20%20%3Crect%20x%3D%2275%22%20y%3D%22182%22%20width%3D%22170%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.22%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22201%22%20text-anchor%3D%22middle%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%3E%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9%3C/text%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22252%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Cairo%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22900%22%3E%D8%A8%D9%8A%20%D8%A5%D9%85%20%D8%AF%D8%A8%D9%84%D9%8A%D9%88%3C/text%3E%0A%3C/svg%3E"
-          }
-    ];
+      {
+            "cat": "تطبيقات",
+            "label": "واتساب",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "يوتيوب",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "إنستغرام",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "تيك توك",
+            "img": "https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "تيليجرام",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "ديسكورد",
+            "img": "https://assets-global.website-files.com/6257adef93867e50d84d30e2/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "سبوتيفاي",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "نتفليكس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "جوجل كروم",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "ويكيبيديا",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wikipedia-logo-v2.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "جيت هب",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "لينكس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "أندرويد",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Android_robot.svg"
+      },
+      {
+            "cat": "تطبيقات",
+            "label": "فايرفوكس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الأسد",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الفهد",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/09/TheCheetah.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "النمر",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Walking_tiger_female.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الفيل",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الزرافة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Giraffe_Mikumi_National_Park.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الذئب",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Kolm%C3%A5rden_Wolf.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الدب البني",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/7/71/2010-kodiak-bear-1.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الباندا",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Grosser_Panda.JPG"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الدلفين",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/1/10/Tursiops_truncatus_01.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "البطريق",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/08/South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_%28Pygoscelis_antarctica%29_04.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "البومة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Turul_owl.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الحصان",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/d/de/Nokota_Horses_cropped.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الجمل",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/4/43/07._Camel_profile%2C_near_Silverton%2C_NSW%2C_07.07.2007.jpg"
+      },
+      {
+            "cat": "حيوانات",
+            "label": "الأخطبوط",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/5/53/Octopus2.jpg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "بلايستيشن",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/00/PlayStation_logo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "إكس بوكس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Xbox_one_logo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "نينتندو سويتش",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Nintendo_Switch_Logo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "ستيم",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "ماينكرافت",
+            "img": "https://upload.wikimedia.org/wikipedia/en/b/b6/Minecraft_2024_cover_art.png"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "فورتنايت",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/7/71/FortniteLogo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "ببجي",
+            "img": "https://upload.wikimedia.org/wikipedia/en/4/44/PlayerUnknown%27s_Battlegrounds_mobile.png"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "روبلوكس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Roblox_player_icon_black.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "ليغ أوف ليجيندز",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/d/d8/League_of_Legends_2019_vector.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "فالورانت",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "إي إيه سبورتس إف سي",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/2/2d/EA_Sports_FC_24_logo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "ريزيدنت إيفل",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Resident_Evil_logo.svg"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "دارك سولز",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/93/Dark_Souls_logo.png"
+      },
+      {
+            "cat": "ألعاب",
+            "label": "سيكيرو",
+            "img": "https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "البيتزا",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/91/Pizza-300739.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "البرجر",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/0b/RedDot_Burger.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "السوشي",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/6/60/Sushi_platter.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الكرواسون",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/2/28/Croissant-Petr_Kratochvil.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الأفوكادو",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Avocado_Hass_-_single_and_halved.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الأناناس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Pineapple_and_cross_section.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الفراولة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "البطيخ",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Watermelon_cross_BNC.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الكركديه",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Hibiscus_sabdariffa_flowers.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "القهوة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/4/45/A_small_cup_of_coffee.JPG"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "التمر",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Dates_on_a_plate.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الرمان",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Pomegranate_fruit_and_arils.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "المانجو",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg"
+      },
+      {
+            "cat": "أطعمة ومشروبات",
+            "label": "الليمون",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Lemon.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "برج إيفل",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "أهرامات الجيزة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Kheops-Pyramid.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "برج خليفة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/93/Burj_Khalifa.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "الكعبة المشرفة",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/2/29/Kaaba_in_Mecca.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "جبل فوجي",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/1/1b/080103-F-2230W-001_Mt._Fuji.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "كوكب زحل",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "كوكب المريخ",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "الأرض من الفضاء",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "الشفق القطبي",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Polarlicht_2.jpg"
+      },
+      {
+            "cat": "معالم وطبيعة",
+            "label": "شلالات نياغارا",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Niagara_Falls%2C_New_York.jpg"
+      },
+      {
+            "cat": "براندات ورياضة",
+            "label": "نايك",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg"
+      },
+      {
+            "cat": "براندات ورياضة",
+            "label": "أديداس",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg"
+      },
+      {
+            "cat": "براندات ورياضة",
+            "label": "مرسيدس بنز",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg"
+      },
+      {
+            "cat": "براندات ورياضة",
+            "label": "بي إم دبليو",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg"
+      }
+];
 
     const G2_ITEMS = [
-          [
-                "عملات قديمة وحديثة",
-                "الدينار",
-                [
-                      "عملة تاريخية عريقة استخدمتها حضارات قديمة ولا تزال حاضرة في دول عربية اليوم",
-                      "ارتبطت عبر التاريخ بالذهب والفضة وكانت لها مكانة مالية بارزة",
-                      "مشتقة من أصل لاتيني قديم (ديناريوس)",
-                      "يُستخدم في عدة دول عربية مثل الكويت والأردن والعراق",
-                      "يُقسم في بعض هذه الدول إلى ألف وحدة صغيرة (فلس)",
-                      "يُعد الدينار الكويتي من أعلى العملات قيمة في العالم"
-                ]
-          ],
-          [
-                "ظواهر فلكية",
-                "الكلف",
-                [
-                      "مصطلح فلكي يرتبط بحركة الأجرام في مداراتها حول الشمس",
-                      "يصف موقعاً محدداً في المسار المداري بالنسبة للجرم المركزي",
-                      "يمثل أقرب نقطة يصل إليها الكوكب أو الجسم السماوي من الشمس",
-                      "تبلغ فيه السرعة المدارية ذروتها وفق قوانين كبلر للحركة",
-                      "تصل فيه الأرض إلى هذه النقطة مطلع شهر يناير تقريباً",
-                      "يقابله في المدار مصطلح «الأوج» الذي يمثل أبعد نقطة"
-                ]
-          ],
-          [
-                "أدوات رياضية وفنية",
-                "الصولجان",
-                [
-                      "أداة قديمة ذات طابع احتفالي أو رمزي وليست للاستخدام اليومي العادي",
-                      "تظهر غالباً في المشاهد التاريخية أو المراسم الرسمية",
-                      "عصا رمزية أو تشريفية ذات رأس مزخرف أو مميز",
-                      "استُخدمت عبر العصور كرمز للسلطة أو المكانة أو السيادة",
-                      "تُصنع عادةً من مواد ثمينة أو فاخرة كالمعادن أو الخشب المصقول",
-                      "تُرى في بعض المراسم الملكية أو الجامعية أو اللوحات التراثية"
-                ]
-          ],
-          [
-                "معالم جغرافية نادرة",
-                "سقطرى",
-                [
-                      "وجهة جغرافية طبيعية نادرة تتسم بتنوع بيئي لافت",
-                      "تشتهر بوجود كائنات ونباتات نادرة لا توجد في أي مكان آخر على الأرض",
-                      "أرخبيل جُزري يقع في المحيط الهندي قرب خليج عدن",
-                      "تُعرف عالمياً بشجرة «دم الأخوين» ذات الشكل الفريد",
-                      "مُدرجة ضمن قائمة التراث العالمي لليونسكو",
-                      "تجمع بين السواحل والجبال والهضاب ببيئة فريدة"
-                ]
-          ],
-          [
-                "أجهزة قياس علمية",
-                "البارومتر",
-                [
-                      "جهاز علمي قديم نسبياً وما زال يُستخدم حتى اليوم",
-                      "له دور مهم في متابعة الأحوال الجوية والتغيرات المناخية",
-                      "يُستخدم لقياس الضغط الجوي بدقة",
-                      "من أنواعه الشائعة الزئبقي والمعدني (أنيرويد)",
-                      "يرتبط اسمه بتجارب العالم الإيطالي توريتشيلي",
-                      "يساعد ارتفاعه أو انخفاضه السريع على توقع استقرار الجو أو تغيره"
-                ]
-          ],
-          [
-                "مصطلحات بحرية وملاحية",
-                "الأرخبيل",
-                [
-                      "مصطلح جغرافي وبحري يرتبط بالمسطحات المائية",
-                      "يتكون من عناصر طبيعية متقاربة تفصل بينها المياه",
-                      "مجموعة من الجزر المتقاربة أو المترابطة في بحر أو محيط",
-                      "قد ينشأ بفعل النشاط البركاني أو الترسب أو ارتفاع منسوب المياه",
-                      "يعود أصل التسمية إلى منطقة بحر إيجة قديماً",
-                      "تُعد إندونيسيا من أبرز الأمثلة العالمية عليه لكثرة جزرها"
-                ]
-          ],
-          [
-                "معادن وعناصر",
-                "التنجستن",
-                [
-                      "عنصر كيميائي فلزي له خصائص حرارية وفيزيائية استثنائية",
-                      "يدخل في تطبيقات صناعية وعلمية تتطلب تحملاً عالياً",
-                      "يمتلك أعلى درجة انصهار بين جميع المعادن النقية المعروفة",
-                      "رمزه الكيميائي W ويعرف أيضاً باسم «ولفرام»",
-                      "يُستخدم في فتائل المصابيح وأقطاب اللحام والسبائك فائقة الصلابة",
-                      "تتجاوز درجة انصهاره 3400 درجة مئوية وكثافته عالية جداً"
-                ]
-          ],
-          [
-                "ألعاب استراتيجية قديمة",
-                "الشطرنج",
-                [
-                      "لعبة ذهنية عريقة تقوم على التفكير والمنطق دون الاعتماد على الحظ",
-                      "تُمارس بين لاعبين على لوحة مقسمة بنظام منتظم",
-                      "تُلعب على رقعة من 64 مربعاً بألوان متناوبة",
-                      "يمتلك كل طرف 16 قطعة تختلف كل منها في طريقة حركتها",
-                      "يعتمد فيها اللاعبون على الحسابات والأنماط وتقييمات مثل «إيلو»",
-                      "ينتهي الدور الأساسي فيها بمحاصرة ملك الخصم (كش مات)"
-                ]
-          ],
-          [
-                "مصطلحات أدبية وشعرية",
-                "البديع",
-                [
-                      "مصطلح عربي أصيل يرتبط باللغة والأدب وجماليات التعبير",
-                      "يُعنى بالصياغة الفنية للكلام وإبراز رونقه",
-                      "أحد علوم البلاغة العربية الثلاثة إلى جانب المعاني والبيان",
-                      "يهتم بتحسين الكلام لفظاً ومعنى",
-                      "يشمل فنوناً معروفة مثل الجناس والطباق والمقابلة والتورية",
-                      "برز فيه أدباء وشعراء قدامى مثل أبي تمام والبديع الهمذاني"
-                ]
-          ],
-          [
-                "ظواهر جيولوجية",
-                "الصدع",
-                [
-                      "ظاهرة طبيعية تحدث في باطن الأرض وقشرتها",
-                      "ترتبط غالباً بحركة الصفائح والنشاط الزلزالي",
-                      "كسر أو تشقق في القشرة الأرضية يصاحبه حركة نسبية للصخور",
-                      "قد يكون عادياً أو عكسياً أو انزلاقياً جانبياً",
-                      "قد يمتد لمسافات طويلة تحت اليابسة أو قاع البحر",
-                      "من أشهر أمثلته في الجيولوجيا «صدع سان أندرياس»"
-                ]
-          ],
-          [
-                "آلات موسيقية",
-                "الكمان",
-                [
-                      "آلة موسيقية كلاسيكية ذات صوت تعبيري مميز",
-                      "تُعد من العناصر الأساسية في الفرق الموسيقية الكبرى",
-                      "آلة وترية تُعزف غالباً بواسطة قوس مشدود على أوتارها",
-                      "تتكوّن عادةً من أربعة أوتار وصندوق صوتي خشبي مجوف",
-                      "تتطلب دقة عالية في موضع الأصابع لخلوها من الدساتين",
-                      "اشتهرت مدينة كريمونا الإيطالية بتاريخ عريق في صناعتها"
-                ]
-          ],
-          [
-                "مفاهيم حوسبة وشبكات",
-                "التشفير",
-                [
-                      "مفهوم تقني وأمني أساسي في العصر الرقمي والاتصالات",
-                      "يُستخدم لحماية المعلومات من الوصول غير المصرح به",
-                      "تحويل البيانات المقروءة إلى صيغة مشفرة يصعب فهمها بدون مفتاح",
-                      "ينقسم إلى أنواع مثل المتماثل بمفتاح واحد وغير المتماثل بمفتاحين",
-                      "يعتمد على خوارزميات رياضية متقدمة مثل AES و RSA",
-                      "يُعد ركيزة أساسية لأمن الرسائل والبيانات والمعاملات الرقمية"
-                ]
-          ],
-          [
-                "ألقاب ومناصب تاريخية",
-                "الوزير",
-                [
-                      "منصب أو لقب إداري وسياسي معروف عبر التاريخ واليوم",
-                      "يرتبط بتنظيم شؤون الدولة وتنفيذ المهام العامة",
-                      "معاون للحاكم أو عضو في الجهاز الحكومي يتولى ملفات أو دواوين",
-                      "عرف في دول وحضارات تاريخية مثل العباسية والأندلسية والعثمانية",
-                      "تتنوع مهامه بين الإدارة والمالية والعلاقات وغيرها",
-                      "لا يزال المصطلح مستخدماً في الحكومات المعاصرة"
-                ]
-          ],
-          [
-                "أحجار كريمة ومعادن",
-                "الزمرد",
-                [
-                      "مادة طبيعية نادرة وثمينة عُرفت منذ القدم",
-                      "يرتبط بلونه المميز وبريقه في عالم المجوهرات",
-                      "حجر كريم أخضر اللون ينتمي إلى عائلة البريل",
-                      "يستمد لونه الأخضر غالباً من آثار الكروم أو الفاناديوم",
-                      "تتراوح صلابته بين 7.5 و8 على مقياس موس",
-                      "عُرف واستُخرج قديماً في مناطق مثل مصر وأمريكا الجنوبية"
-                ]
-          ],
-          [
-                "مفاهيم اقتصادية",
-                "التضخم",
-                [
-                      "مفهوم اقتصادي يظهر تأثيره في الأسعار والقدرة الشرائية",
-                      "تتابعه البنوك المركزية والمحللون الاقتصاديون باستمرار",
-                      "ارتفاع عام ومستمر في المستوى العام للأسعار خلال فترة زمنية",
-                      "يؤدي إلى انخفاض القوة الشرائية لوحدة العملة مع مرور الوقت",
-                      "قد ينشأ نتيجة زيادة الطلب أو ارتفاع تكاليف الإنتاج",
-                      "يُقاس غالباً كنسبة مئوية سنوية عبر مؤشرات الأسعار"
-                ]
-          ]
+      ["عملات قديمة وحديثة", "الدينار", [
+        "عملة رومانية فضية قديمة ثم إسلامية ذهبية",
+        "تُستخدم حالياً في الكويت والأردن والعراق",
+        "مشتقة من كلمة ديناريوس اللاتينية",
+        "أول دينار إسلامي ضرب في عهد عبدالملك بن مروان",
+        "يُقسم في بعض الدول إلى ألف فلس",
+        "الدينار الكويتي يُعد من أعلى العملات قيمة عالمياً"
+      ]],
+      ["ظواهر فلكية", "الكلف", [
+        "يُعرف في الفلك باسم السمت أو الحضيض الشمسي",
+        "نقطة في مدار الجرم السماوي تكون الأقرب للشمس",
+        "تزداد فيه السرعة المدارية للكوكب حسب قانون كبلر",
+        "يحدث للأرض مطلع شهر يناير تقريباً",
+        "عكسه في المدار يُسمى الأوج",
+        "مرتبط بحسابات المدارات الإهليلجية"
+      ]],
+      ["أدوات رياضية وفنية", "الصولجان", [
+        "عصا احتفالية أو رمزية ذات رأس مزخرف",
+        "استُخدمت قديماً كرمز للسلطة والسيادة",
+        "تظهر في بعض المراسم الملكية والجامعية",
+        "تُصنع غالباً من معادن ثمينة أو خشب فاخر",
+        "تُرى أحياناً في اللوحات التاريخية القديمة",
+        "مختلفة عن السيف أو التاج رغم ارتباطها بالرمزية"
+      ]],
+      ["معالم جغرافية نادرة", "سقطرى", [
+        "أرخبيل يقع في المحيط الهندي قرب خليج عدن",
+        "تشتهر بشجرة دم الأخوين ذات الشكل الفريد",
+        "تضم نباتات وحيوانات متوطنة لا توجد في غيرها",
+        "مُدرجة ضمن مواقع التراث العالمي لليونسكو",
+        "تتكون من جزيرة رئيسية وعدة جزر صغيرة",
+        "تتميز ببيئة صحراوية وساحلية وجبلية متداخلة"
+      ]],
+      ["أجهزة قياس علمية", "البارومتر", [
+        "يُستخدم لقياس الضغط الجوي",
+        "يساعد في التنبؤ بتغيرات الطقس",
+        "من أنواعه الزئبقي والمعدني (أنيرويد)",
+        "يرتبط اسمه باكتشافات العالم توريتشيلي",
+        "ارتفاع قراءته يشير غالباً إلى استقرار جوي",
+        "انخفاضه السريع قد ينذر بمنخفض أو عاصفة"
+      ]],
+      ["مصطلحات بحرية وملاحية", "الأرخبيل", [
+        "مجموعة متقاربة من الجزر في مسطح مائي",
+        "قد يتكون بفعل النشاط البركاني أو الترسب",
+        "أصل التسمية يعود إلى بحر إيجة قديماً",
+        "إندونيسيا تُعد من أكبر الدول الأرخبيلية عدداً للجزر",
+        "تحتاج الملاحة فيه إلى خرائط دقيقة للممرات",
+        "يجمع بين جزر كبيرة وجزر صخرية صغيرة"
+      ]],
+      ["معادن وعناصر", "التنجستن", [
+        "رمزه الكيميائي W من اسمه الألماني ولفرام",
+        "يمتلك أعلى درجة انصهار بين جميع المعادن النقية",
+        "يُستخدم في فتائل المصابيح المتوهجة وأقطاب اللحام",
+        "كثافته عالية جداً تقارب كثافة الذهب",
+        "يدخل في صناعة السبائك فائقة الصلابة",
+        "يتحمل درجات حرارة تتجاوز 3400 درجة مئوية"
+      ]],
+      ["ألعاب استراتيجية قديمة", "الشطرنج", [
+        "تُلعب على رقعة من 64 مربعاً بألوان متناوبة",
+        "لكل لاعب 16 قطعة بوظائف وحركات مختلفة",
+        "هدفها الأساسي محاصرة ملك الخصم (كش مات)",
+        "تُحسب فيها تقييمات دولية مثل تصنيف إيلو",
+        "تعتمد على التخطيط والأنماط بعيداً عن الحظ",
+        "لها جذور تاريخية قديمة انتقلت إلى فارس وأوروبا"
+      ]],
+      ["مصطلحات أدبية وشعرية", "البديع", [
+        "أحد علوم البلاغة العربية الثلاثة مع المعاني والبيان",
+        "يُعنى بتحسين الكلام لفظاً ومعنى",
+        "يشمل الجناس والطباق والمقابلة والتورية",
+        "برز فيه شعراء وأدباء مثل أبي تمام والبديع الهمذاني",
+        "يُستخدم لإبراز الجرس الموسيقي أو المفارقة الذكية",
+        "يوازن بين الزخرف اللفظي ووضوح المعنى"
+      ]],
+      ["ظواهر جيولوجية", "الصدع", [
+        "كسر أو تشقق في القشرة الأرضية مع حركة نسبية",
+        "قد يكون عادياً أو عكسياً أو انزلاقياً جانبياً",
+        "يرتبط غالباً بالنشاط الزلزالي وحركة الصفائح",
+        "قد يمتد لمئات الكيلومترات تحت الأرض أو البحر",
+        "يُدرس في علم الجيولوجيا التركيبية والزلازل",
+        "من أشهر أمثلته صدع سان أندرياس"
+      ]],
+      ["آلات موسيقية", "الكمان", [
+        "آلة وترية تُعزف غالباً بواسطة قوس مشدود",
+        "تتكوّن عادة من أربعة أوتار مضبوطة بخماسيات",
+        "صندوقها الصوتي خشبي مجوف بفتحتين تشبهان f",
+        "تُعد من الأعمدة الأساسية للأوركسترا الكلاسيكية",
+        "تحتاج إلى دقة عالية في وضع الأصابع لعدم وجود دساتين",
+        "اشتهرت مدارس صناعتها في كريمونا الإيطالية"
+      ]],
+      ["مفاهيم حوسبة وشبكات", "التشفير", [
+        "تحويل البيانات المقروءة إلى صيغة غير مفهومة لغير المخولين",
+        "ينقسم إلى متماثل يستخدم مفتاحاً واحداً وغير متماثل بمفتاحين",
+        "أساسي لحماية الرسائل والمعاملات البنكية والملفات",
+        "يعتمد على خوارزميات رياضية مثل AES و RSA",
+        "فكه بدون المفتاح الصحيح يتطلب جهداً وحساباً هائلاً",
+        "يختلف عن الترميز البسيط الذي يسهل عكسه"
+      ]],
+      ["ألقاب ومناصب تاريخية", "الوزير", [
+        "منصب إداري وسياسي يعاون الحاكم في شؤون الدولة",
+        "عرف في التاريخ العباسي والأندلسي والعثماني",
+        "تتنوع اختصاصاته بين المالية والخارجية والديوان",
+        "قد يتولى الإشراف على الكتّاب والعمال والخراج",
+        "يُستخدم المصطلح اليوم في الحكومات المعاصرة",
+        "يجمع بين التنظيم الإداري وتنفيذ السياسات العامة"
+      ]],
+      ["أحجار كريمة ومعادن", "الزمرد", [
+        "حجر كريم أخضر اللون من عائلة البريل",
+        "يكتسب لونه الأخضر غالباً لوجود آثار الكروم أو الفاناديوم",
+        "عُرف واستُخرج منذ العصور القديمة في مصر وأمريكا الجنوبية",
+        "صلادته تتراوح بين 7.5 و8 على مقياس موس",
+        "غالباً ما يحتوي على شوائب طبيعية تُسمى الحديقة",
+        "يُعد من الأحجار الكريمة الكلاسيكية النفيسة"
+      ]],
+      ["مفاهيم اقتصادية", "التضخم", [
+        "ارتفاع عام ومستمر في المستوى العام للأسعار",
+        "يؤدي إلى انخفاض القوة الشرائية لوحدة النقد",
+        "قد ينتج عن زيادة الطلب أو ارتفاع تكاليف الإنتاج",
+        "تراقبه البنوك المركزية عبر مؤشرات مثل أسعار المستهلك",
+        "يُقاس غالباً كنسبة مئوية سنوية",
+        "يختلف عن الركود أو الانكماش العام في الأسعار"
+      ]]
     ];
 
     const G6_HIDDEN = [
@@ -1361,11 +1301,12 @@
     ];
 
     function build15ForGame(gId) {
+      const count = gId === 1 ? G1_ITEMS.length : 15;
       const out = [];
-      for (let i = 0; i < 15; i++) {
+      for (let i = 0; i < count; i++) {
         const n = i + 1;
         if (gId === 1) {
-          const item = G1_ITEMS[i % G1_ITEMS.length];
+          const item = G1_ITEMS[i];
           out.push({ num: n, cat: item.cat, label: item.label, img: item.img, answer: item.label });
         } else if (gId === 2) {
           const base = G2_ITEMS[i % G2_ITEMS.length];
@@ -2042,11 +1983,6 @@
       } else if (g.id === 6) {
         const threeClues = (q.clues || []).slice(0, 3);
         const shownCount = Math.max(0, Math.min(3, Number(state.g6CluesShown ?? 0)));
-        const hostAnswerBox = isHost() ? `
-          <div class="answer-reveal-box" style="margin-top:0;margin-bottom:12px;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.5);color:#fef08a;">
-            🎯 إجابة الهوست السرية (كلمة واحدة): <span style="font-size:1.12rem;color:#ffffff;">${escapeHtmlAttr(q.answer)}</span>
-          </div>
-        ` : "";
         const nextClueBtn = isHost() ? `
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
             <button class="btn btn-cyan btn-sm" onclick="revealNextClueG6()" ${shownCount >= 3 ? "disabled" : ""}>كشف الدليل التالي (${shownCount}/3)</button>
@@ -2054,7 +1990,6 @@
           </div>
         ` : `<div class="pill" style="margin-bottom:10px;">الأدلة المكشوفة: ${shownCount} من 3</div>`;
         bodyHtml = `
-          ${hostAnswerBox}
           <div style="margin-bottom:12px;">
             ${nextClueBtn}
             ${threeClues.map((c, cIdx) => {
