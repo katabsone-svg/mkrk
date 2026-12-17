@@ -1819,6 +1819,7 @@
     }
 
 
+
     function categoryBadgeColor(cat) {
       const palette = {
         "تطبيقات": ["#2563eb", "#06b6d4"],
@@ -1831,10 +1832,10 @@
       return palette[cat] || ["#4f46e5", "#22d3ee"];
     }
 
-    function buildItemFallbackDataUrl(item) {
+    function buildItemFallbackDataUrl(item, idx = 0) {
       const [c1, c2] = categoryBadgeColor(item.cat);
-      const label = String(item.label || "").replace(/[<>&"']/g, "");
-      const cat = String(item.cat || "").replace(/[<>&"']/g, "");
+      const cat = String(item.cat || "مكرك").replace(/[<>&"']/g, "");
+      const num = Number(idx) + 1;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340">
         <defs>
           <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1843,19 +1844,20 @@
           </linearGradient>
         </defs>
         <rect width="340" height="340" rx="44" fill="url(#bg)"/>
-        <circle cx="170" cy="135" r="68" fill="rgba(6,6,11,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
-        <text x="170" y="148" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="44" font-weight="900">${cat.slice(0, 2)}</text>
-        <rect x="34" y="222" width="272" height="74" rx="20" fill="rgba(6,6,11,0.55)"/>
-        <text x="170" y="254" text-anchor="middle" fill="#facc15" font-family="Cairo, Arial, sans-serif" font-size="16" font-weight="800">${cat}</text>
-        <text x="170" y="282" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="900">${label}</text>
+        <circle cx="170" cy="142" r="74" fill="rgba(6,6,11,0.32)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+        <text x="170" y="158" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="48" font-weight="900">#${num}</text>
+        <rect x="34" y="232" width="272" height="64" rx="18" fill="rgba(6,6,11,0.58)"/>
+        <text x="170" y="271" text-anchor="middle" fill="#facc15" font-family="Cairo, Arial, sans-serif" font-size="20" font-weight="900">${cat}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    let g1ForceSafeCards = false;
+
     function handleQuickImgError(imgEl, idx) {
       if (!imgEl || !imgEl.dataset) return;
       const item = G1_ITEMS[idx] || { cat: "مكرك", label: "صورة" };
-      const fallbackUrl = buildItemFallbackDataUrl(item);
+      const fallbackUrl = buildItemFallbackDataUrl(item, idx);
       if (imgEl.dataset.fallbackApplied === "1") return;
       imgEl.dataset.fallbackApplied = "1";
       imgEl.style.objectFit = "cover";
@@ -1863,8 +1865,19 @@
       imgEl.src = fallbackUrl;
     }
 
+    function armQuickImgWatchdog(idx) {
+      clearTimeout(window._g1ImgTimer);
+      window._g1ImgTimer = setTimeout(() => {
+        const el = document.getElementById("g1MainImg");
+        if (!el) return;
+        if (!el.complete || el.naturalWidth === 0) {
+          handleQuickImgError(el, idx);
+        }
+      }, 2200);
+    }
+
     function prefetchG1Images() {
-      if (!Array.isArray(G1_ITEMS)) return;
+      if (g1ForceSafeCards || !Array.isArray(G1_ITEMS)) return;
       G1_ITEMS.forEach((it) => {
         if (!it || !it.img) return;
         const pre = new Image();
@@ -1901,7 +1914,7 @@
             <div>
               <div class="quick-visual-box">
                 <span class="pill" style="border-color:var(--cyan);color:var(--cyan);">القسم: ${q.cat} • #${q.num} من ${list.length}</span>
-                <img id="g1MainImg" class="app-real-img" src="${q.img}" alt="${q.label}" referrerpolicy="no-referrer" loading="eager" decoding="async" onerror="handleQuickImgError(this, ${state.qIndex})" />
+                <img id="g1MainImg" class="app-real-img" src="${g1ForceSafeCards ? buildItemFallbackDataUrl(q, state.qIndex) : q.img}" alt="${q.label}" referrerpolicy="no-referrer" loading="eager" decoding="async" onload="clearTimeout(window._g1ImgTimer)" onerror="handleQuickImgError(this, ${state.qIndex})" /><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><button class="btn btn-ghost btn-sm" onclick="toggleSafeCardsMode()">${g1ForceSafeCards ? "العودة للروابط الخارجية" : "وضع البطاقات المضمونة (سريع)"}</button><button class="btn btn-ghost btn-sm" onclick="retryCurrentQuickImg(${state.qIndex})">إعادة تحميل الصورة</button></div>
                 ${seeHost ? `<div style="font-weight:900;color:var(--cyan);font-size:1.2rem;">${q.label}</div>` : `<div class="tv-notice">وش اسم اللي في الصورة؟</div>`}
               </div>
               <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
@@ -2250,6 +2263,9 @@
         ? `<div class="answer-reveal-box">الإجابة: ${q.answer}</div>`
         : "";
 
+      if (g.id === 1 && !g1ForceSafeCards) {
+        setTimeout(() => armQuickImgWatchdog(state.qIndex), 20);
+      }
       stage.innerHTML = `
         <div class="card">
           <div class="card-header">
@@ -2439,6 +2455,15 @@
       showToast("تم إرسال الجواب بنجاح");
     };
 
+    window.toggleSafeCardsMode = () => {
+      g1ForceSafeCards = !g1ForceSafeCards;
+      renderAll();
+    };
+    window.retryCurrentQuickImg = (idx) => {
+      g1ForceSafeCards = false;
+      renderAll();
+      armQuickImgWatchdog(idx);
+    };
     window.setRisk11 = (flag) => {
       if (!isHost()) return;
       if (localTimerId) clearInterval(localTimerId);
